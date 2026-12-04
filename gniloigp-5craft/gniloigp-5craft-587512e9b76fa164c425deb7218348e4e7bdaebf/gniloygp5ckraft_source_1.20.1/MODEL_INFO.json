@@ -1,0 +1,12 @@
+{
+  "format": "custom Java HumanoidModel geometry",
+  "minecraft": "1.20.1",
+  "loader": "Forge 47.2.0",
+  "items": [
+    "pbf_hamster",
+    "gp5"
+  ],
+  "wear_slot": "head",
+  "model_source": "src/main/java/com/gniloygp5ckraft/client/GasMaskModel.java",
+  "texture": "assets/gniloygp5ckraft/textures/models/armor/gasmask_layer_1.png"
+}

@@ -1,0 +1,266 @@
+package com.gniloygp5ckraft.client;
+
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.model.geom.ModelLayerLocation;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.geom.PartPose;
+import net.minecraft.client.model.geom.builders.*;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
+
+public class GasMaskModel extends HumanoidModel<LivingEntity> {
+    public static final ModelLayerLocation LAYER = new ModelLayerLocation(
+            new ResourceLocation("gniloygp5ckraft", "gas_mask"), "main");
+    private final int maskType;
+    private final int installedFilters;
+    private final boolean hasOzkHood;
+    private final int filterStyle;
+
+    public GasMaskModel(ModelPart root, int maskType, int installedFilters, boolean hasOzkHood, int filterStyle) {
+        super(root);
+        this.maskType = maskType;
+        this.installedFilters = installedFilters;
+        this.hasOzkHood = hasOzkHood;
+        this.filterStyle = filterStyle;
+        this.body.visible = false;
+        this.rightArm.visible = false;
+        this.leftArm.visible = false;
+        this.rightLeg.visible = false;
+        this.leftLeg.visible = false;
+        this.hat.visible = false;
+        updatePartVisibility();
+    }
+
+    private void updatePartVisibility() {
+        boolean isPbf1 = (maskType == 0);
+        boolean isGp5 = (maskType == 1);
+        boolean isPbf2 = (maskType == 2);
+        boolean isGp4u = (maskType == 3);
+        boolean isShms = (maskType == 4);
+        boolean isPmg = (maskType == 5);
+
+        boolean has1Filter = (installedFilters >= 1);
+        boolean has2Filters = (installedFilters >= 2);
+
+        head.getChild("helmet_dome").visible = !isGp4u && !isPmg;
+        head.getChild("hood_back").visible = !isGp4u && !isPmg;
+        head.getChild("facepiece").visible = !isGp4u && !isShms && !isPmg;
+        head.getChild("lens_rim_-1").visible = !isShms && !isPmg;
+        head.getChild("lens_rim_1").visible = !isShms && !isPmg;
+        head.getChild("lens_glass_-1").visible = !isShms && !isPmg;
+        head.getChild("lens_glass_1").visible = !isShms && !isPmg;
+
+        // Капюшон ОЗК (лицо спереди полностью открыто!)
+        head.getChild("ozk_hood_top").visible = hasOzkHood;
+        head.getChild("ozk_hood_back").visible = hasOzkHood;
+        head.getChild("ozk_hood_left").visible = hasOzkHood;
+        head.getChild("ozk_hood_right").visible = hasOzkHood;
+        head.getChild("ozk_hood_cape").visible = hasOzkHood;
+
+        // ПМГ Нерехта
+        head.getChild("pmg_top_hood").visible = isPmg;
+        head.getChild("pmg_forehead").visible = isPmg;
+        head.getChild("pmg_back_strip").visible = isPmg;
+        head.getChild("pmg_neck_strap").visible = isPmg;
+        head.getChild("pmg_neck_buckle").visible = isPmg;
+        head.getChild("pmg_face").visible = isPmg;
+        head.getChild("pmg_eye_rim_l").visible = isPmg;
+        head.getChild("pmg_eye_rim_r").visible = isPmg;
+        head.getChild("pmg_eye_glass_l").visible = isPmg;
+        head.getChild("pmg_eye_glass_r").visible = isPmg;
+        head.getChild("pmg_talker_ring").visible = isPmg;
+        head.getChild("pmg_talker_mesh").visible = isPmg;
+        head.getChild("pmg_bottom_valve").visible = isPmg;
+        head.getChild("pmg_side_socket").visible = isPmg;
+        head.getChild("pmg_filter_green").visible = isPmg && has1Filter && filterStyle == 1;
+        head.getChild("pmg_filter_turq").visible = isPmg && has1Filter && filterStyle == 2;
+        head.getChild("pmg_filter_sock").visible = isPmg && has1Filter && filterStyle == 3;
+
+        head.getChild("pbf_filter").visible = isPbf1;
+        head.getChild("side_valve_left").visible = isPbf1;
+        head.getChild("side_valve_right").visible = isPbf1;
+        head.getChild("pbf1_black_filter_l").visible = isPbf1 && has1Filter;
+        head.getChild("pbf1_black_filter_r").visible = isPbf1 && has2Filters;
+
+        head.getChild("gp5_neck").visible = isGp5;
+        head.getChild("gp5_filter").visible = isGp5 && has1Filter;
+        head.getChild("gp5_filter_rim").visible = isGp5 && has1Filter;
+
+        head.getChild("pbf2_cheek_left").visible = isPbf2;
+        head.getChild("pbf2_cheek_right").visible = isPbf2;
+        head.getChild("pbf2_cheek_outer_l").visible = isPbf2 && has1Filter;
+        head.getChild("pbf2_cheek_outer_r").visible = isPbf2 && has2Filters;
+        head.getChild("pbf2_cap_left").visible = isPbf2 && has1Filter;
+        head.getChild("pbf2_cap_right").visible = isPbf2 && has2Filters;
+        head.getChild("pbf2_brow_bridge").visible = isPbf2;
+        head.getChild("pbf2_goggle_rim_l").visible = isPbf2;
+        head.getChild("pbf2_goggle_rim_r").visible = isPbf2;
+        head.getChild("pbf2_chin").visible = isPbf2;
+        head.getChild("pbf2_snout_base").visible = isPbf2;
+        head.getChild("pbf2_front_valve_main").visible = isPbf2;
+        head.getChild("pbf2_front_valve_cap").visible = isPbf2;
+
+        head.getChild("gp4u_face_mask").visible = isGp4u;
+        head.getChild("gp4u_forehead").visible = isGp4u;
+        head.getChild("gp4u_goggle_rim_l").visible = isGp4u;
+        head.getChild("gp4u_goggle_rim_r").visible = isGp4u;
+        head.getChild("gp4u_valve_box").visible = isGp4u;
+        head.getChild("gp4u_valve_cap").visible = isGp4u;
+        head.getChild("gp4u_strap_left").visible = isGp4u;
+        head.getChild("gp4u_strap_right").visible = isGp4u;
+        head.getChild("gp4u_strap_top_l").visible = isGp4u;
+        head.getChild("gp4u_strap_top_r").visible = isGp4u;
+        head.getChild("gp4u_strap_back_upper").visible = isGp4u;
+        head.getChild("gp4u_strap_back_lower").visible = isGp4u;
+        head.getChild("gp4u_strap_crown").visible = isGp4u;
+        head.getChild("gp4u_hose_top").visible = isGp4u;
+        head.getChild("gp4u_hose_rib1").visible = isGp4u;
+        head.getChild("gp4u_hose_mid1").visible = isGp4u;
+        head.getChild("gp4u_hose_rib2").visible = isGp4u;
+        head.getChild("gp4u_hose_mid2").visible = isGp4u;
+        head.getChild("gp4u_hose_rib3").visible = isGp4u;
+        head.getChild("gp4u_hose_end").visible = isGp4u;
+        head.getChild("gp4u_attached_filter").visible = isGp4u && has1Filter;
+        head.getChild("gp4u_attached_filter_rim").visible = isGp4u && has1Filter;
+
+        head.getChild("shms_crown_top").visible = isShms;
+        head.getChild("shms_ear_l").visible = isShms;
+        head.getChild("shms_ear_r").visible = isShms;
+        head.getChild("shms_snout_upper").visible = isShms;
+        head.getChild("shms_snout_lower").visible = isShms;
+        head.getChild("shms_ridge_l").visible = isShms;
+        head.getChild("shms_ridge_r").visible = isShms;
+        head.getChild("shms_cheek_channel_l").visible = isShms;
+        head.getChild("shms_cheek_channel_r").visible = isShms;
+        head.getChild("shms_eye_l").visible = isShms;
+        head.getChild("shms_eye_r").visible = isShms;
+        head.getChild("shms_talker_ring").visible = isShms;
+        head.getChild("shms_talker_cap").visible = isShms;
+        head.getChild("shms_valve_collar").visible = isShms;
+        head.getChild("shms_valve_neck").visible = isShms;
+        head.getChild("shms_valve_thread").visible = isShms;
+        head.getChild("shms_attached_filter").visible = isShms && has1Filter;
+        head.getChild("shms_attached_filter_rim").visible = isShms && has1Filter;
+    }
+
+    public static LayerDefinition createLayer() {
+        MeshDefinition mesh = new MeshDefinition();
+        PartDefinition root = mesh.getRoot();
+        PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+
+        head.addOrReplaceChild("helmet_dome", CubeListBuilder.create().texOffs(0, 0).addBox(-4.5F, -8.5F, -4.5F, 9, 9, 9), PartPose.ZERO);
+        head.addOrReplaceChild("hood_back", CubeListBuilder.create().texOffs(0, 20).addBox(-4.5F, -8.0F, 1.5F, 9, 8, 4), PartPose.ZERO);
+        head.addOrReplaceChild("facepiece", CubeListBuilder.create().texOffs(28, 0).addBox(-3.5F, -6.0F, -6.2F, 7, 6, 2.4F), PartPose.ZERO);
+
+        // Капюшон ОЗК: сверху, сзади и по бокам, с полностью открытым вырезом спереди для лица/маски
+        head.addOrReplaceChild("ozk_hood_top", CubeListBuilder.create().texOffs(28, 36).addBox(-4.9F, -9.2F, -4.6F, 9.8F, 1.3F, 10.0F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_back", CubeListBuilder.create().texOffs(28, 36).addBox(-4.9F, -8.2F, 3.8F, 9.8F, 9.4F, 1.6F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_left", CubeListBuilder.create().texOffs(28, 36).addBox(-5.0F, -8.2F, -3.6F, 0.9F, 9.0F, 7.6F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_right", CubeListBuilder.create().texOffs(28, 36).addBox(4.1F, -8.2F, -3.6F, 0.9F, 9.0F, 7.6F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_cape", CubeListBuilder.create().texOffs(28, 36).addBox(-5.4F, 0.4F, -2.2F, 10.8F, 1.8F, 7.8F), PartPose.ZERO);
+
+        for (int side : new int[]{-1, 1}) {
+            head.addOrReplaceChild("lens_rim_" + side, CubeListBuilder.create().texOffs(28, 20).addBox(side < 0 ? -4.0F : 1.2F, -7.1F, -5.9F, 2.8F, 2.8F, 1.2F), PartPose.ZERO);
+            head.addOrReplaceChild("lens_glass_" + side, CubeListBuilder.create().texOffs(40, 20).addBox(side < 0 ? -3.6F : 1.6F, -6.7F, -6.35F, 2.0F, 2.0F, 0.5F), PartPose.ZERO);
+        }
+                head.addOrReplaceChild("pmg_top_hood", CubeListBuilder.create().texOffs(0, 0).addBox(-4.4F, -8.6F, -4.4F, 8.8F, 3.2F, 8.8F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_forehead", CubeListBuilder.create().texOffs(0, 20).addBox(-4.3F, -5.4F, -4.6F, 8.6F, 5.2F, 3.2F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_back_strip", CubeListBuilder.create().texOffs(0, 20).addBox(-2.0F, -5.4F, 2.8F, 4.0F, 5.2F, 1.7F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_neck_strap", CubeListBuilder.create().texOffs(40, 20).addBox(-4.5F, -1.2F, -2.2F, 9.0F, 1.0F, 6.8F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_neck_buckle", CubeListBuilder.create().texOffs(12, 36).addBox(4.1F, -1.5F, 1.2F, 0.7F, 1.6F, 1.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_face", CubeListBuilder.create().texOffs(28, 0).addBox(-3.8F, -6.6F, -6.4F, 7.6F, 6.6F, 2.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_eye_rim_l", CubeListBuilder.create().texOffs(0, 20).addBox(-3.8F, -6.9F, -6.8F, 3.1F, 3.1F, 0.8F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_eye_rim_r", CubeListBuilder.create().texOffs(0, 20).addBox(0.7F, -6.9F, -6.8F, 3.1F, 3.1F, 0.8F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_eye_glass_l", CubeListBuilder.create().texOffs(40, 20).addBox(-3.3F, -6.4F, -7.0F, 2.1F, 2.1F, 0.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_eye_glass_r", CubeListBuilder.create().texOffs(40, 20).addBox(1.2F, -6.4F, -7.0F, 2.1F, 2.1F, 0.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_talker_ring", CubeListBuilder.create().texOffs(12, 36).addBox(-1.7F, -3.5F, -7.6F, 3.4F, 3.4F, 1.3F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_talker_mesh", CubeListBuilder.create().texOffs(40, 20).addBox(-1.3F, -3.1F, -7.9F, 2.6F, 2.6F, 0.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_bottom_valve", CubeListBuilder.create().texOffs(0, 20).addBox(-1.3F, 0.0F, -6.5F, 2.6F, 1.8F, 2.2F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_side_socket", CubeListBuilder.create().texOffs(12, 36).addBox(3.7F, -3.6F, -5.6F, 1.4F, 2.8F, 2.8F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_filter_green", CubeListBuilder.create().texOffs(28, 36).addBox(5.1F, -4.4F, -6.6F, 3.8F, 4.4F, 4.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_filter_turq", CubeListBuilder.create().texOffs(48, 36).addBox(5.1F, -4.4F, -6.6F, 3.8F, 4.4F, 4.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_filter_sock", CubeListBuilder.create().texOffs(0, 0).addBox(5.0F, -4.5F, -6.7F, 4.0F, 4.6F, 4.6F), PartPose.ZERO);
+
+        head.addOrReplaceChild("side_valve_left", CubeListBuilder.create().texOffs(0, 36).addBox(-5.0F, -2.8F, -3.2F, 1.2F, 2.2F, 2.2F), PartPose.ZERO);
+        head.addOrReplaceChild("side_valve_right", CubeListBuilder.create().texOffs(0, 36).addBox(3.8F, -2.8F, -3.2F, 1.2F, 2.2F, 2.2F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf_filter", CubeListBuilder.create().texOffs(12, 36).addBox(-1.8F, -3.3F, -8.0F, 3.6F, 3.6F, 2.2F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf1_black_filter_l", CubeListBuilder.create().texOffs(0, 36).addBox(-6.2F, -3.8F, -4.4F, 1.6F, 3.4F, 3.6F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf1_black_filter_r", CubeListBuilder.create().texOffs(0, 36).addBox(4.6F, -3.8F, -4.4F, 1.6F, 3.4F, 3.6F), PartPose.ZERO);
+
+        head.addOrReplaceChild("gp5_neck", CubeListBuilder.create().texOffs(0, 44).addBox(-1.6F, -1.0F, -7.0F, 3.2F, 2.0F, 2.0F), PartPose.ZERO);
+        head.addOrReplaceChild("gp5_filter", CubeListBuilder.create().texOffs(20, 42).addBox(-2.7F, 0.2F, -8.0F, 5.4F, 4.2F, 4.2F), PartPose.ZERO);
+        head.addOrReplaceChild("gp5_filter_rim", CubeListBuilder.create().texOffs(40, 42).addBox(-2.9F, 0.0F, -8.3F, 5.8F, 0.7F, 4.5F), PartPose.ZERO);
+
+        head.addOrReplaceChild("pbf2_cheek_left", CubeListBuilder.create().texOffs(0, 20).addBox(-5.8F, -4.3F, -5.2F, 2.4F, 4.2F, 4.6F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_cheek_right", CubeListBuilder.create().texOffs(0, 20).addBox(3.4F, -4.3F, -5.2F, 2.4F, 4.2F, 4.6F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_cheek_outer_l", CubeListBuilder.create().texOffs(0, 36).addBox(-6.4F, -3.8F, -4.6F, 1.1F, 3.2F, 3.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_cheek_outer_r", CubeListBuilder.create().texOffs(0, 36).addBox(5.3F, -3.8F, -4.6F, 1.1F, 3.2F, 3.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_cap_left", CubeListBuilder.create().texOffs(0, 36).addBox(-6.9F, -3.2F, -3.9F, 0.8F, 2.0F, 2.0F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_cap_right", CubeListBuilder.create().texOffs(0, 36).addBox(6.1F, -3.2F, -3.9F, 0.8F, 2.0F, 2.0F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_brow_bridge", CubeListBuilder.create().texOffs(28, 20).addBox(-1.4F, -6.5F, -6.1F, 2.8F, 1.4F, 1.0F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_goggle_rim_l", CubeListBuilder.create().texOffs(28, 20).addBox(-4.3F, -7.4F, -6.4F, 3.3F, 3.3F, 1.1F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_goggle_rim_r", CubeListBuilder.create().texOffs(28, 20).addBox(1.0F, -7.4F, -6.4F, 3.3F, 3.3F, 1.1F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_chin", CubeListBuilder.create().texOffs(28, 0).addBox(-2.8F, -0.5F, -6.0F, 5.6F, 1.2F, 3.5F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_snout_base", CubeListBuilder.create().texOffs(28, 20).addBox(-2.1F, -4.1F, -7.2F, 4.2F, 4.5F, 1.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_front_valve_main", CubeListBuilder.create().texOffs(12, 36).addBox(-1.8F, -3.9F, -8.3F, 3.6F, 4.3F, 1.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pbf2_front_valve_cap", CubeListBuilder.create().texOffs(12, 36).addBox(-1.4F, -3.5F, -8.7F, 2.8F, 3.5F, 0.6F), PartPose.ZERO);
+
+        head.addOrReplaceChild("gp4u_face_mask", CubeListBuilder.create().texOffs(20, 42).addBox(-4.2F, -7.6F, -5.3F, 8.4F, 7.6F, 2.3F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_forehead", CubeListBuilder.create().texOffs(20, 42).addBox(-3.2F, -8.2F, -4.9F, 6.4F, 0.8F, 1.4F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_goggle_rim_l", CubeListBuilder.create().texOffs(0, 36).addBox(-4.2F, -7.3F, -6.2F, 3.1F, 3.1F, 1.1F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_goggle_rim_r", CubeListBuilder.create().texOffs(0, 36).addBox(1.1F, -7.3F, -6.2F, 3.1F, 3.1F, 1.1F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_valve_box", CubeListBuilder.create().texOffs(20, 42).addBox(-1.6F, -0.5F, -6.8F, 3.2F, 2.4F, 2.4F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_valve_cap", CubeListBuilder.create().texOffs(0, 36).addBox(-1.4F, 1.8F, -6.6F, 2.8F, 0.6F, 2.0F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_strap_left", CubeListBuilder.create().texOffs(0, 36).addBox(-4.35F, -4.8F, -3.5F, 0.35F, 0.8F, 7.8F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_strap_right", CubeListBuilder.create().texOffs(0, 36).addBox(4.0F, -4.8F, -3.5F, 0.35F, 0.8F, 7.8F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_strap_top_l", CubeListBuilder.create().texOffs(0, 36).addBox(-4.35F, -7.2F, -3.5F, 0.35F, 0.7F, 7.8F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_strap_top_r", CubeListBuilder.create().texOffs(0, 36).addBox(4.0F, -7.2F, -3.5F, 0.35F, 0.7F, 7.8F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_strap_back_upper", CubeListBuilder.create().texOffs(0, 36).addBox(-4.35F, -7.2F, 4.0F, 8.7F, 0.8F, 0.35F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_strap_back_lower", CubeListBuilder.create().texOffs(0, 36).addBox(-4.35F, -4.8F, 4.0F, 8.7F, 0.8F, 0.35F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_strap_crown", CubeListBuilder.create().texOffs(0, 36).addBox(-0.4F, -8.35F, -4.2F, 0.8F, 0.35F, 8.55F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_hose_top", CubeListBuilder.create().texOffs(20, 42).addBox(-1.1F, 2.2F, -6.4F, 2.2F, 2.5F, 2.2F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_hose_rib1", CubeListBuilder.create().texOffs(40, 42).addBox(-1.35F, 3.0F, -6.65F, 2.7F, 0.6F, 2.7F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_hose_mid1", CubeListBuilder.create().texOffs(20, 42).addBox(-1.1F, 4.7F, -5.8F, 2.2F, 2.6F, 2.2F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_hose_rib2", CubeListBuilder.create().texOffs(40, 42).addBox(-1.35F, 5.5F, -6.05F, 2.7F, 0.6F, 2.7F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_hose_mid2", CubeListBuilder.create().texOffs(20, 42).addBox(-1.1F, 7.3F, -5.2F, 2.2F, 2.8F, 2.2F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_hose_rib3", CubeListBuilder.create().texOffs(40, 42).addBox(-1.35F, 8.3F, -5.45F, 2.7F, 0.6F, 2.7F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_hose_end", CubeListBuilder.create().texOffs(0, 36).addBox(-1.25F, 10.1F, -5.1F, 2.5F, 1.5F, 2.5F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_attached_filter", CubeListBuilder.create().texOffs(20, 42).addBox(-2.6F, 11.6F, -6.0F, 5.2F, 4.0F, 4.2F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_attached_filter_rim", CubeListBuilder.create().texOffs(40, 42).addBox(-2.8F, 11.4F, -6.2F, 5.6F, 0.6F, 4.6F), PartPose.ZERO);
+
+        head.addOrReplaceChild("shms_crown_top", CubeListBuilder.create().texOffs(0, 0).addBox(-3.8F, -9.2F, -3.5F, 7.6F, 0.9F, 7.2F), PartPose.ZERO);
+        head.addOrReplaceChild("shms_ear_l", CubeListBuilder.create().texOffs(0, 20).addBox(-5.3F, -6.0F, -1.6F, 1.0F, 3.4F, 3.0F), PartPose.ZERO);
+        head.addOrReplaceChild("shms_ear_r", CubeListBuilder.create().texOffs(0, 20).addBox(4.3F, -6.0F, -1.6F, 1.0F, 3.4F, 3.0F), PartPose.ZERO);
+        head.addOrReplaceChild("shms_snout_upper", CubeListBuilder.create().texOffs(28, 0).addBox(-3.6F, -6.8F, -6.7F, 7.2F, 4.4F, 2.6F), PartPose.ZERO);
+        head.addOrReplaceChild("shms_snout_lower", CubeListBuilder.create().texOffs(28, 0).addBox(-2.8F, -2.6F, -7.8F, 5.6F, 3.2F, 3.6F), PartPose.ZERO);
+head.addOrReplaceChild("shms_ridge_l", CubeListBuilder.create().texOffs(0, 20).addBox(-4.5F, -6.5F, -6.2F, 1.2F, 5.2F, 3.6F), PartPose.ZERO);
+head.addOrReplaceChild("shms_ridge_r", CubeListBuilder.create().texOffs(0, 20).addBox(3.3F, -6.5F, -6.2F, 1.2F, 5.2F, 3.6F), PartPose.ZERO);
+head.addOrReplaceChild("shms_cheek_channel_l", CubeListBuilder.create().texOffs(0, 20).addBox(-3.7F, -1.8F, -7.2F, 1.3F, 1.8F, 3.8F), PartPose.ZERO);
+head.addOrReplaceChild("shms_cheek_channel_r", CubeListBuilder.create().texOffs(0, 20).addBox(2.4F, -1.8F, -7.2F, 1.3F, 1.8F, 3.8F), PartPose.ZERO);
+head.addOrReplaceChild("shms_eye_l", CubeListBuilder.create().texOffs(40, 20).addBox(-3.1F, -6.1F, -6.9F, 2.2F, 2.2F, 0.6F), PartPose.ZERO);
+head.addOrReplaceChild("shms_eye_r", CubeListBuilder.create().texOffs(40, 20).addBox(0.9F, -6.1F, -6.9F, 2.2F, 2.2F, 0.6F), PartPose.ZERO);
+head.addOrReplaceChild("shms_talker_ring", CubeListBuilder.create().texOffs(12, 36).addBox(-1.6F, -3.5F, -8.6F, 3.2F, 3.2F, 1.0F), PartPose.ZERO);
+head.addOrReplaceChild("shms_talker_cap", CubeListBuilder.create().texOffs(12, 36).addBox(-1.1F, -3.0F, -9.0F, 2.2F, 2.2F, 0.6F), PartPose.ZERO);
+head.addOrReplaceChild("shms_valve_collar", CubeListBuilder.create().texOffs(20, 42).addBox(-1.9F, 0.4F, -7.6F, 3.8F, 0.9F, 3.2F), PartPose.ZERO);
+head.addOrReplaceChild("shms_valve_neck", CubeListBuilder.create().texOffs(0, 44).addBox(-1.4F, 1.3F, -7.5F, 2.8F, 1.4F, 2.6F), PartPose.ZERO);
+head.addOrReplaceChild("shms_valve_thread", CubeListBuilder.create().texOffs(0, 44).addBox(-1.1F, 2.7F, -7.7F, 2.2F, 1.1F, 2.2F), PartPose.ZERO);
+head.addOrReplaceChild("shms_attached_filter", CubeListBuilder.create().texOffs(28, 36).addBox(-2.6F, 3.8F, -8.7F, 5.2F, 4.0F, 4.2F), PartPose.ZERO);
+head.addOrReplaceChild("shms_attached_filter_rim", CubeListBuilder.create().texOffs(28, 36).addBox(-2.8F, 3.6F, -8.9F, 5.6F, 0.6F, 4.6F), PartPose.ZERO);
+root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
+root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.ZERO);
+root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.ZERO);
+root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.ZERO);
+root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.ZERO);
+return LayerDefinition.create(mesh, 64, 64);
+}
+@Override
+public void setupAnim(LivingEntity entity, float limbSwing, float limbSwingAmount,
+float ageInTicks, float netHeadYaw, float headPitch) {
+super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+updatePartVisibility();
+}
+}
+
+
+

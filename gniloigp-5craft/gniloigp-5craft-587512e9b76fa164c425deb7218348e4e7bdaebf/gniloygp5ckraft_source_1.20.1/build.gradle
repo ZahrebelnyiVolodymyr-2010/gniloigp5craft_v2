@@ -1,0 +1,54 @@
+plugins {
+    id 'eclipse'
+    id 'maven-publish'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = '1.0.0'
+group = 'com.gniloygp5ckraft'
+archivesBaseName = 'gniloygp5ckraft'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    copyIdeResources = true
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'forge.logging.console.level', 'info'
+            mods { gniloygp5ckraft { source sourceSets.main } }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+
+repositories { }
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    var replaceProperties = [mod_id: 'gniloygp5ckraft', mod_name: 'Gniloy GP5C Craft',
+                             mod_license: 'All Rights Reserved', mod_version: project.version,
+                             mod_authors: 'Gniloy', mod_description: 'Wearable 3D Soviet gas masks: PBF Hamster and GP-5.']
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties + [project: project]
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'gniloygp5ckraft',
+            'Specification-Vendor': 'Gniloy',
+            'Specification-Version': '1',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.jar.archiveVersion,
+            'Implementation-Vendor': 'Gniloy'
+        ])
+    }
+}
