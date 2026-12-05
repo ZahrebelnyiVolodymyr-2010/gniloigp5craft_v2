@@ -78,12 +78,21 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 6 -> ModItems.FILTER_KREMNIY.get();
             default -> ModItems.FILTER_FPK.get();
         };
-        int filterCount = (type == 6) ? 8 : 1;
 
-        for (int i = 0; i < 10; i++) {
-            items.setStackInSlot(i, new ItemStack(filterItem, filterCount));
-            items.setStackInSlot(10 + i, new ItemStack(bagItem, 1));
-            items.setStackInSlot(20 + i, new ItemStack(maskItem, 1));
+        for (int i = 0; i < 30; i++) {
+            items.setStackInSlot(i, ItemStack.EMPTY);
+        }
+
+        if (type == 6) {
+            items.setStackInSlot(0, new ItemStack(filterItem, 8));
+            items.setStackInSlot(10, new ItemStack(bagItem, 1));
+            items.setStackInSlot(20, new ItemStack(maskItem, 1));
+        } else {
+            for (int i = 0; i < 10; i++) {
+                items.setStackInSlot(i, new ItemStack(filterItem, 1));
+                items.setStackInSlot(10 + i, new ItemStack(bagItem, 1));
+                items.setStackInSlot(20 + i, new ItemStack(maskItem, 1));
+            }
         }
         manualType = switch (type) {
             case 0, 2 -> 0;
