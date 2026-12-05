@@ -55,6 +55,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.GP4U);
             event.accept(ModItems.SHMS_WHITE);
             event.accept(ModItems.PMG_NEREKHTA);
+            event.accept(ModItems.KREMNIY_2BL);
             event.accept(ModItems.OZK_HOOD);
             event.accept(ModItems.PBF_HAMSTER_OZK);
             event.accept(ModItems.GP5_OZK);
@@ -62,6 +63,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.GP4U_OZK);
             event.accept(ModItems.SHMS_WHITE_OZK);
             event.accept(ModItems.PMG_NEREKHTA_OZK);
+            event.accept(ModItems.KREMNIY_2BL_OZK);
             event.accept(ModItems.OZK_COAT);
             event.accept(ModItems.OZK_PANTS);
             event.accept(ModItems.OZK_BOOTS);
@@ -71,6 +73,7 @@ public class GniloyGp5cKraft {
             addFilterVariants(event, ModItems.FILTER_FPK_SOCK.get());
             addFilterVariants(event, ModItems.FILTER_EO18K_SOCK.get());
             addFilterVariants(event, ModItems.FILTER_PBF.get());
+            addFilterVariants(event, ModItems.FILTER_KREMNIY.get());
             event.accept(ModItems.GAS_GRENADE_GREEN);
             event.accept(ModItems.GAS_GRENADE_YELLOW);
             event.accept(ModItems.GAS_GRENADE_PURPLE);
@@ -97,6 +100,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.BAG_NEREKHTA);
             event.accept(ModItems.BAG_SHMS);
             event.accept(ModItems.BAG_PBF);
+            event.accept(ModItems.BAG_KREMNIY);
             event.accept(ModItems.SOAP_PENCIL);
             event.accept(ModItems.NPN_BOX);
             event.accept(ModItems.MANUAL_PBF);
@@ -104,7 +108,10 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.MANUAL_GP4U);
             event.accept(ModItems.MANUAL_SHMS);
             event.accept(ModItems.MANUAL_NEREKHTA);
+            event.accept(ModItems.MANUAL_KREMNIY);
             event.accept(ModItems.PARCHMENT_PAPER);
+            event.accept(ModItems.UPGRADE_CARD);
+            event.accept(ModItems.SUPER_SUS_SPAWN_EGG);
             event.accept(ModItems.CRATE_EMPTY_ITEM);
             event.accept(ModItems.CRATE_PBF_ITEM);
             event.accept(ModItems.CRATE_GP5_ITEM);
