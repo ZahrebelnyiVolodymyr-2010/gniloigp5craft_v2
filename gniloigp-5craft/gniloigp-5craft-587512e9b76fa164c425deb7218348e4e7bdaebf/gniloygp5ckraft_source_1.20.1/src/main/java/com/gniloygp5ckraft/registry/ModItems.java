@@ -10,6 +10,7 @@ import com.gniloygp5ckraft.item.ManualBookItem;
 import com.gniloygp5ckraft.item.MedkitPillItem;
 import com.gniloygp5ckraft.item.ModArmorMaterials;
 import com.gniloygp5ckraft.item.OzkArmorItem;
+import com.gniloygp5ckraft.item.Rp6RegenCartridgeItem;
 import com.gniloygp5ckraft.item.TarenchikItem;
 import com.gniloygp5ckraft.item.UpgradeCardItem;
 import net.minecraft.world.item.ArmorItem;
@@ -75,6 +76,8 @@ public class ModItems {
             () -> new GasFilterItem(new Item.Properties(), true, false, false));
     public static final RegistryObject<Item> FILTER_KREMNIY = ITEMS.register("filter_kremniy",
             () -> new GasFilterItem(new Item.Properties(), false, false, false, true));
+    public static final RegistryObject<Item> RP6_CARTRIDGE = ITEMS.register("rp6_cartridge",
+            () -> new Rp6RegenCartridgeItem(new Item.Properties()));
     public static final RegistryObject<Item> FILTER_SOCK = ITEMS.register("filter_sock",
             () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> AI2_MEDKIT = ITEMS.register("ai2_medkit",
@@ -148,6 +151,8 @@ public class ModItems {
             () -> new ManualBookItem(new Item.Properties(), 4));
     public static final RegistryObject<Item> MANUAL_KREMNIY = ITEMS.register("manual_kremniy",
             () -> new ManualBookItem(new Item.Properties(), 5));
+    public static final RegistryObject<Item> MANUAL_RP6 = ITEMS.register("manual_rp6",
+            () -> new ManualBookItem(new Item.Properties(), 6));
 
     public static final RegistryObject<Item> PARCHMENT_PAPER = ITEMS.register("parchment_paper",
             () -> new Item(new Item.Properties().stacksTo(64)));
@@ -170,4 +175,6 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.CRATE_SHMS.get(), new Item.Properties()));
     public static final RegistryObject<Item> CRATE_NEREKHTA_ITEM = ITEMS.register("crate_nerekhta",
             () -> new BlockItem(ModBlocks.CRATE_NEREKHTA.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CRATE_RP6_ITEM = ITEMS.register("crate_rp6",
+            () -> new BlockItem(ModBlocks.CRATE_RP6.get(), new Item.Properties()));
 }
