@@ -1,4 +1,3 @@
-```python
 import zlib, struct, json, os, wave, math, random
 
 def save_png(path, grid):
