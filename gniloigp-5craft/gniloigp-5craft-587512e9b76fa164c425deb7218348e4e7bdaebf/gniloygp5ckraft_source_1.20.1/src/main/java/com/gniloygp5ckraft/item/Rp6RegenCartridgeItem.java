@@ -188,8 +188,10 @@ public class Rp6RegenCartridgeItem extends GasFilterItem {
         if (level.isClientSide) return;
         if (isWaterBomb(stack)) {
             int t = getBombTimer(stack) - 1;
-            if (t  tooltip, TooltipFlag flag) {
-        if (isWaterBomb(stack)) {
+             @Override
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
+
             tooltip.add(Component.literal("ВНИМАНИЕ: ПОПАЛА ВОДА! Реакция необратима!").withStyle(ChatFormatting.RED));
             tooltip.add(Component.literal("Удерживайте ПКМ — встряхнуть (-10 сек) | ЛКМ — швырнуть").withStyle(ChatFormatting.GOLD));
             return;
