@@ -74,6 +74,7 @@ public class GniloyGp5cKraft {
             addFilterVariants(event, ModItems.FILTER_EO18K_SOCK.get());
             addFilterVariants(event, ModItems.FILTER_PBF.get());
             addFilterVariants(event, ModItems.FILTER_KREMNIY.get());
+            event.accept(ModItems.RP6_CARTRIDGE);
             event.accept(ModItems.GAS_GRENADE_GREEN);
             event.accept(ModItems.GAS_GRENADE_YELLOW);
             event.accept(ModItems.GAS_GRENADE_PURPLE);
@@ -109,6 +110,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.MANUAL_SHMS);
             event.accept(ModItems.MANUAL_NEREKHTA);
             event.accept(ModItems.MANUAL_KREMNIY);
+            event.accept(ModItems.MANUAL_RP6);
             event.accept(ModItems.PARCHMENT_PAPER);
             event.accept(ModItems.UPGRADE_CARD);
             event.accept(ModItems.SUPER_SUS_SPAWN_EGG);
@@ -119,6 +121,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.CRATE_GP4U_ITEM);
             event.accept(ModItems.CRATE_SHMS_ITEM);
             event.accept(ModItems.CRATE_NEREKHTA_ITEM);
+            event.accept(ModItems.CRATE_RP6_ITEM);
         }
     }
 }
