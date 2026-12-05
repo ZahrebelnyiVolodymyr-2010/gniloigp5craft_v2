@@ -82,7 +82,8 @@ public class Rp6RegenCartridgeItem extends GasFilterItem {
         return UseAnim.BOW;
     }
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public InteractionResultHolder use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
 
         if (isWaterBomb(stack)) {
@@ -188,10 +189,55 @@ public class Rp6RegenCartridgeItem extends GasFilterItem {
         if (level.isClientSide) return;
         if (isWaterBomb(stack)) {
             int t = getBombTimer(stack) - 1;
-             @Override
+            if (t <= 0) {
+                stack.shrink(1);
+                explodeRp6(level, entity.getX(), entity.getY(), entity.getZ());
+            } else {
+                stack.getOrCreateTag().putInt("Rp6BombTimer", t);
+                if (t % 20 == 0) {
+                    level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                            SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.25F, 1.5F);
+                }
+            }
+        } else if (isActivated(stack)) {
+            int ox = getOxygenLeft(stack);
+            if (ox != 0) setOxygenLeft(stack, ox - 1);
+        }
+    }
+
+    @Override
+    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        Level level = entity.level();
+        if (!level.isClientSide) {
+            if (!isWaterBomb(stack) && isPunched(stack) && entity.isInWater()) {
+                CompoundTag tag = stack.getOrCreateTag();
+                tag.putBoolean("Rp6WaterBomb", true);
+                tag.putInt("Rp6BombTimer", 1800 + level.random.nextInt(1801));
+                level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                        SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.9F, 1.4F);
+            }
+            if (isWaterBomb(stack)) {
+                int t = getBombTimer(stack) - 1;
+                if (t <= 0) {
+                    double ex = entity.getX(), ey = entity.getY(), ez = entity.getZ();
+                    entity.discard();
+                    explodeRp6(level, ex, ey, ez);
+                    return true;
+                } else {
+                    stack.getOrCreateTag().putInt("Rp6BombTimer", t);
+                    if (t % 15 == 0 && level instanceof ServerLevel sl) {
+                        sl.sendParticles(ParticleTypes.SMOKE, entity.getX(), entity.getY() + 0.25D, entity.getZ(), 3, 0.1D, 0.1D, 0.1D, 0.01D);
+                    }
+                }
+            }
+        }
+        return super.onEntityItemUpdate(stack, entity);
+    }
+
+    @Override
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
-
+        if (isWaterBomb(stack)) {
             tooltip.add(Component.literal("ВНИМАНИЕ: ПОПАЛА ВОДА! Реакция необратима!").withStyle(ChatFormatting.RED));
             tooltip.add(Component.literal("Удерживайте ПКМ — встряхнуть (-10 сек) | ЛКМ — швырнуть").withStyle(ChatFormatting.GOLD));
             return;
@@ -208,3 +254,4 @@ public class Rp6RegenCartridgeItem extends GasFilterItem {
         tooltip.add(Component.literal("ПКМ вскрытым РП-6 по воде — бомба замедленного действия").withStyle(ChatFormatting.GRAY));
     }
 }
+
