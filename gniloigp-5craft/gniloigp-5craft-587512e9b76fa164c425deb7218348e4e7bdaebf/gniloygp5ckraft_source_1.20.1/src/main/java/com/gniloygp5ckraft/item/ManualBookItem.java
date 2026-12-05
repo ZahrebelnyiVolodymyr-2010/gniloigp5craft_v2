@@ -50,9 +50,10 @@ public class ManualBookItem extends Item {
             case 1 -> "Паспорт и инструкция к ГП-5";
             case 2 -> "Наставление по противогазу ГП-4у";
             case 3 -> "Руководство по шлем-маске ШМС";
-            default -> "Формуляр к противогазу ПМГ «Нерехта»";
+            case 4 -> "Формуляр к противогазу ПМГ «Нерехта»";
+            default -> "Секретный протокол НИИ «Пидор-Ас»: Кремний-2БЛ";
         };
         tooltip.add(Component.literal(sub).withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.literal("ПКМ — открыть инструкцию с картинками").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("ПКМ — открыть формуляр с картинками").withStyle(ChatFormatting.GRAY));
     }
 }
