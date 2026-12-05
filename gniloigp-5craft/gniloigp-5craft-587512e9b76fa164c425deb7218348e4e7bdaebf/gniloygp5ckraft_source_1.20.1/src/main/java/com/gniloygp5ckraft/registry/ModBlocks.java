@@ -40,4 +40,6 @@ public class ModBlocks {
             () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 4));
     public static final RegistryObject<Block> CRATE_NEREKHTA = BLOCKS.register("crate_nerekhta",
             () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 5));
+    public static final RegistryObject<Block> CRATE_RP6 = BLOCKS.register("crate_rp6",
+            () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 7));
 }
