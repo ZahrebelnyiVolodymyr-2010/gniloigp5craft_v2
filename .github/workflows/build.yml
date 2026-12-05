@@ -14,18 +14,17 @@ jobs:
           distribution: 'temurin'
       - name: Generate Assets and Sound
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
-          MOD_DIR=$(dirname "$(find . -name gradlew | head -n 1)")
+          sudo apt-get update && sudo apt-get install -y ffmpeg gradle
+          MOD_DIR=$(dirname "$(find . -name make_assets.py | head -n 1)")
           cd "$MOD_DIR"
           python3 make_assets.py
           ffmpeg -y -i mask_temp.wav -c:a libvorbis -q:a 4 src/main/resources/assets/gniloygp5ckraft/sounds/mask_equip.ogg
           rm -f mask_temp.wav
       - name: Run gradle build
         run: |
-          MOD_DIR=$(dirname "$(find . -name gradlew | head -n 1)")
+          MOD_DIR=$(dirname "$(find . -name make_assets.py | head -n 1)")
           cd "$MOD_DIR"
-          chmod +x gradlew
-          ./gradlew build
+          if [ -f "./gradlew" ]; then chmod +x gradlew && ./gradlew build; else gradle build; fi
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
