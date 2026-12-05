@@ -24,6 +24,7 @@
   "item.gniloygp5ckraft.filter_eo18k_sock": "Фильтр ЕО-18К (в защитном носке)",
   "item.gniloygp5ckraft.filter_pbf": "Фильтр для ПБФ «Хомяк» (Щечный)",
   "item.gniloygp5ckraft.filter_kremniy": "Фильтр щёчный «Кремний-2БЛ»",
+  "item.gniloygp5ckraft.rp6_cartridge": "Регенеративный патрон РП-6",
   "item.gniloygp5ckraft.ai2_medkit": "Аптечка АИ-2",
   "item.gniloygp5ckraft.ai2_medkit_full": "Аптечка АИ-2 (Полная)",
   "item.gniloygp5ckraft.tarenchik": "Таренчик",
@@ -61,6 +62,7 @@
   "item.gniloygp5ckraft.manual_shms": "Формуляр: Шлем-маска ШМС",
   "item.gniloygp5ckraft.manual_nerekhta": "Формуляр: Противогаз ПМГ «Нерехта»",
   "item.gniloygp5ckraft.manual_kremniy": "Формуляр: Противогаз «Кремний-2БЛ»",
+  "item.gniloygp5ckraft.manual_rp6": "Формуляр: Регенеративный патрон РП-6",
   "item.gniloygp5ckraft.parchment_paper": "Промасленная пергаментная бумага",
   "item.gniloygp5ckraft.upgrade_card": "Золотая карточка улучшения ящика",
   "item.gniloygp5ckraft.super_sus_spawn_egg": "Яйцо призыва: Супер Сус",
@@ -71,6 +73,7 @@
   "block.gniloygp5ckraft.crate_pbf2": "Ящик с противогазами ПБФ «Хомяк 2»",
   "block.gniloygp5ckraft.crate_gp4u": "Ящик с противогазами ГП-4у",
   "block.gniloygp5ckraft.crate_shms": "Ящик со шлем-масками ШМС",
-  "block.gniloygp5ckraft.crate_nerekhta": "Ящик с противогазами ПМГ «Нерехта»"
+  "block.gniloygp5ckraft.crate_nerekhta": "Ящик с противогазами ПМГ «Нерехта»",
+  "block.gniloygp5ckraft.crate_rp6": "Ящик с регенеративными патронами РП-6"
 }
 
