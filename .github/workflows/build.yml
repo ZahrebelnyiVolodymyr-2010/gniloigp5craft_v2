@@ -12,9 +12,13 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Setup Gradle 8.1.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.1.1'
       - name: Generate Assets and Sound
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg gradle
+          sudo apt-get update && sudo apt-get install -y ffmpeg
           MOD_DIR=$(dirname "$(find . -name make_assets.py | head -n 1)")
           cd "$MOD_DIR"
           python3 make_assets.py
@@ -24,9 +28,7 @@ jobs:
         run: |
           MOD_DIR=$(dirname "$(find . -name make_assets.py | head -n 1)")
           cd "$MOD_DIR"
-          gradle wrapper --gradle-version 8.1.1
-          chmod +x gradlew
-          ./gradlew build
+          gradle build
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
