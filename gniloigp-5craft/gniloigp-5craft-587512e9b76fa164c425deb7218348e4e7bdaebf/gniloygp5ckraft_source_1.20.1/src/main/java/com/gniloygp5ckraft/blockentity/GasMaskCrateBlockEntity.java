@@ -42,10 +42,18 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
 
     public GasMaskCrateBlockEntity(BlockPos pos, BlockState state, int crateType) {
         super(ModBlockEntities.GAS_MASK_CRATE_BE.get(), pos, state);
-        if (crateType == 0 || crateType == 1 || crateType == 2 || crateType == 3 || crateType == 4 || crateType == 5) {
+        if (crateType >= 0 && crateType <= 6) {
             fillPreset(crateType);
         }
     }
+
+    public void upgradeToKremniy() {
+        fillPreset(6);
+        this.locked = false;
+        this.lidOpen = true;
+        sync();
+    }
+
     private void fillPreset(int type) {
         Item maskItem = switch (type) {
             case 0 -> ModItems.PBF_HAMSTER.get();
@@ -53,32 +61,37 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 2 -> ModItems.PBF_HAMSTER_2.get();
             case 3 -> ModItems.GP4U.get();
             case 4 -> ModItems.SHMS_WHITE.get();
-            default -> ModItems.PMG_NEREKHTA.get();
+            case 5 -> ModItems.PMG_NEREKHTA.get();
+            default -> ModItems.KREMNIY_2BL.get();
         };
         Item bagItem = switch (type) {
             case 0, 2 -> ModItems.BAG_PBF.get();
             case 1 -> ModItems.BAG_GP5.get();
             case 3 -> ModItems.BAG_GP4U.get();
             case 4 -> ModItems.BAG_SHMS.get();
-            default -> ModItems.BAG_NEREKHTA.get();
+            case 5 -> ModItems.BAG_NEREKHTA.get();
+            default -> ModItems.BAG_KREMNIY.get();
         };
         Item filterItem = switch (type) {
             case 0, 2 -> ModItems.FILTER_PBF.get();
             case 5 -> ModItems.FILTER_EO18K.get();
+            case 6 -> ModItems.FILTER_KREMNIY.get();
             default -> ModItems.FILTER_FPK.get();
         };
+        int filterCount = (type == 6) ? 8 : 1;
 
         for (int i = 0; i < 10; i++) {
-            items.setStackInSlot(i, new ItemStack(filterItem));
-            items.setStackInSlot(10 + i, new ItemStack(bagItem));
-            items.setStackInSlot(20 + i, new ItemStack(maskItem));
+            items.setStackInSlot(i, new ItemStack(filterItem, filterCount));
+            items.setStackInSlot(10 + i, new ItemStack(bagItem, 1));
+            items.setStackInSlot(20 + i, new ItemStack(maskItem, 1));
         }
         manualType = switch (type) {
             case 0, 2 -> 0;
             case 1 -> 1;
             case 3 -> 2;
             case 4 -> 3;
-            default -> 4;
+            case 5 -> 4;
+            default -> 5;
         };
         parchmentMask = 7;
     }
@@ -90,6 +103,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 2 -> new ItemStack(ModItems.MANUAL_GP4U.get());
             case 3 -> new ItemStack(ModItems.MANUAL_SHMS.get());
             case 4 -> new ItemStack(ModItems.MANUAL_NEREKHTA.get());
+            case 5 -> new ItemStack(ModItems.MANUAL_KREMNIY.get());
             default -> ItemStack.EMPTY;
         };
     }
@@ -100,22 +114,9 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
     public int getManualType() { return manualType; }
     public int getParchmentMask() { return parchmentMask; }
 
-    public void unlockAndOpen() {
-        this.locked = false;
-        this.lidOpen = true;
-        sync();
-    }
-
-    public void setLidOpen(boolean open) {
-        this.lidOpen = open;
-        sync();
-    }
-
-    public void closeAndLock() {
-        this.lidOpen = false;
-        this.locked = true;
-        sync();
-    }
+    public void unlockAndOpen() { this.locked = false; this.lidOpen = true; sync(); }
+    public void setLidOpen(boolean open) { this.lidOpen = open; sync(); }
+    public void closeAndLock() { this.lidOpen = false; this.locked = true; sync(); }
 
     private boolean isLayerEmpty(int startSlot) {
         for (int i = 0; i < 10; i++) {
@@ -123,7 +124,6 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
         }
         return true;
     }
-
     public boolean interactOpenCrate(Player player) {
         if (level == null) return false;
         ItemStack held = player.getMainHandItem();
@@ -133,7 +133,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
                 manualType = mb.getManualType();
                 if (!player.getAbilities().instabuild) held.shrink(1);
                 level.playSound(null, worldPosition, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0F, 1.0F);
-                player.displayClientMessage(Component.literal("Книжица-инструкция уложена в ящик").withStyle(ChatFormatting.YELLOW), true);
+                player.displayClientMessage(Component.literal("Формуляр уложен в ящик").withStyle(ChatFormatting.YELLOW), true);
                 sync();
                 return true;
             }
@@ -173,20 +173,17 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             manualType = -1;
             giveOrDrop(player, book);
             level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 1.1F);
-            player.displayClientMessage(Component.literal("Вы взяли инструкцию: ").append(book.getHoverName()).withStyle(ChatFormatting.YELLOW), true);
+            player.displayClientMessage(Component.literal("Вы взяли формуляр: ").append(book.getHoverName()).withStyle(ChatFormatting.YELLOW), true);
             sync();
             return true;
         }
-
         if ((parchmentMask & 4) != 0) {
             parchmentMask &= ~4;
             giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
             level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
-            player.displayClientMessage(Component.literal("Снят верхний лист промасленной пергаментной бумаги").withStyle(ChatFormatting.GOLD), true);
             sync();
             return true;
         }
-
         if (!isLayerEmpty(20)) {
             for (int i = 9; i != -1; i--) {
                 ItemStack st = items.getStackInSlot(20 + i);
@@ -199,16 +196,13 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
                 }
             }
         }
-
         if ((parchmentMask & 2) != 0) {
             parchmentMask &= ~2;
             giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
             level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
-            player.displayClientMessage(Component.literal("Снят лист пергаментной бумаги со слоя сумок").withStyle(ChatFormatting.GOLD), true);
             sync();
             return true;
         }
-
         if (!isLayerEmpty(10)) {
             for (int i = 9; i != -1; i--) {
                 ItemStack st = items.getStackInSlot(10 + i);
@@ -221,16 +215,13 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
                 }
             }
         }
-
         if ((parchmentMask & 1) != 0) {
             parchmentMask &= ~1;
             giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
             level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
-            player.displayClientMessage(Component.literal("Снят нижний лист пергаментной бумаги со слоя фильтров").withStyle(ChatFormatting.GOLD), true);
             sync();
             return true;
         }
-
         if (!isLayerEmpty(0)) {
             for (int i = 9; i != -1; i--) {
                 ItemStack st = items.getStackInSlot(i);
@@ -244,14 +235,12 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             }
         }
 
-        player.displayClientMessage(Component.literal("Ящик пуст (нажмите ПКМ с противогазом, сумкой или фильтром, чтобы положить)").withStyle(ChatFormatting.GRAY), true);
+        player.displayClientMessage(Component.literal("Ящик пуст").withStyle(ChatFormatting.GRAY), true);
         return true;
     }
 
     private void giveOrDrop(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack)) {
-            player.drop(stack, false);
-        }
+        if (!player.getInventory().add(stack)) player.drop(stack, false);
     }
 
     private void sync() {
@@ -289,7 +278,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
     }
 
     @Override
-public @Nullable Packet getUpdatePacket() {
-return ClientboundBlockEntityDataPacket.create(this);
-}
+    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
 }
