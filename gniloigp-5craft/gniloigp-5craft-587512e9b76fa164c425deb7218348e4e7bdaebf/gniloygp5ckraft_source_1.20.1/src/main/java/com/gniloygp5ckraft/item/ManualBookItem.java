@@ -51,7 +51,8 @@ public class ManualBookItem extends Item {
             case 2 -> "Наставление по противогазу ГП-4у";
             case 3 -> "Руководство по шлем-маске ШМС";
             case 4 -> "Формуляр к противогазу ПМГ «Нерехта»";
-            default -> "Секретный протокол НИИ «Пидор-Ас»: Кремний-2БЛ";
+            case 5 -> "Секретный протокол НИИ «Пидор-Ас»: Кремний-2БЛ";
+            default -> "Секретный формуляр НИИ «Взрывной Пердак 2»: РП-6";
         };
         tooltip.add(Component.literal(sub).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal("ПКМ — открыть формуляр с картинками").withStyle(ChatFormatting.GRAY));
