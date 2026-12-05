@@ -177,4 +177,45 @@ make_model("parchment_paper", "parchment_paper")
 cr_ic = [[T if y in (0,1,2,14,15) or x in (0,15) else (VB if (x in (1,14) or y in (3,7,13)) else (ST1 if (x in (4,5,10,11) and y in range(4,12)) else (WD2 if y in range(4,7) else WD1))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/crate_icon.png", cr_ic)
 [(open(f"src/main/resources/assets/gniloygp5ckraft/blockstates/{cb}.json", "w").write(json.dumps({"variants": {"": {"model": f"gniloygp5ckraft:block/{cb}"}}})), open(f"src/main/resources/assets/gniloygp5ckraft/models/block/{cb}.json", "w").write(json.dumps({"textures": {"particle": "gniloygp5ckraft:block/crate_wood"}})), make_model(cb, "crate_icon")) for cb in ("crate_empty","crate_pbf","crate_gp5","crate_pbf2","crate_gp4u","crate_shms","crate_nerekhta")]
+ss_tex = [[(235,190,155,255) if (y in range(8) and x in range(32)) else ((28,26,24,255) if (y in range(2) and x in range(32)) else ((25,25,28,255) if (y==2 and x in range(32,46)) else ((38,82,38,255) if y in range(16,34) else ((26,32,28,255) if y in range(34,46) else (235,190,155,255))))) for x in range(64)] for y in range(64)]
+for y in range(3, 6):
+    for x in (9, 10, 11): ss_tex[y][x] = (255,255,255,255)
+ss_tex[4][10] = (45,95,180,255)
+for y in range(3, 5):
+    for x in (13, 14): ss_tex[y][x] = (255,255,255,255)
+ss_tex[4][13] = (45,95,180,255)
+for y in range(18, 22):
+    for x in range(25, 34):
+        if (x + y) % 2 == 0: ss_tex[y][x] = (245,215,40,255)
+for y in range(19, 22):
+    for x in range(41, 48):
+        if (x + y) % 2 == 0: ss_tex[y][x] = (245,215,40,255)
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/entity/super_sus.png", ss_tex)
+open("src/main/resources/assets/gniloygp5ckraft/models/item/super_sus_spawn_egg.json", "w").write(json.dumps({"parent": "minecraft:item/template_spawn_egg"}))
+
+kr_ic = [[T,T,T,T,K,K,K,K,K,K,T,T,T,T,T,T],[T,T,T,K,R,R,R,R,R,R,K,T,T,T,T,T],[T,T,K,R,R,R,R,R,R,R,R,K,T,T,T,T],[T,T,K,R,S2,S2,R,R,S2,S2,R,K,T,T,T],[T,T,K,S2,E,E,S2,S2,E,E,S2,K,T,T,T],[T,K,K,S2,E,E,E,S2,E,E,S2,K,T,T,T],[T,K,YM,K,S2,S2,R,R,S2,S2,K,T,T,T,T,T],[T,K,YM,YD,K,R,SV,SV,R,K,T,T,T,T,T,T],[T,K,YM,YD,K,R,SV,SV,R,K,T,T,T,T,T,T],[T,K,YM,YD,K,R,GR,GR,R,K,T,T,T,T,T,T],[T,T,K,K,R,R,K,K,R,K,T,T,T,T,T,T],[T,T,T,T,K,K,T,T,K,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T]]
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/kremniy_2bl.png", kr_ic)
+make_model("kremniy_2bl", "kremniy_2bl")
+open("src/main/resources/data/gniloygp5ckraft/recipes/kremniy_2bl_ozk.json", "w").write(json.dumps({"type": "minecraft:crafting_shapeless", "ingredients": [{"item": "gniloygp5ckraft:kremniy_2bl"}, {"item": "gniloygp5ckraft:ozk_hood"}], "result": {"item": "gniloygp5ckraft:kremniy_2bl_ozk"}}))
+open("src/main/resources/assets/gniloygp5ckraft/models/item/kremniy_2bl_ozk.json", "w").write(json.dumps({"parent": "minecraft:item/generated", "textures": {"layer0": "gniloygp5ckraft:item/ozk_hood", "layer1": "gniloygp5ckraft:item/kremniy_2bl"}}))
+kr_arm = [[(45,195,75,255) if (y in range(16,22) and x in range(46,56)) else ((215,190,105,255) if (y in range(22,32) and x in range(36,64)) else ((165,210,225,255) if (y in range(10,14) and x in (9,10,13,14)) else (28,30,34,255))) for x in range(64)] for y in range(64)]
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/kremniy_2bl_layer_1.png", kr_arm)
+
+fk_ic = [[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,K,K,K,K,K,K,T,T,T,T,T,T],[T,T,T,K,YM,YD,YM,YD,YM,YD,K,T,T,T,T,T],[T,T,K,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T,T],[T,T,K,YD,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T],[T,K,YM,YD,YM,YD,YM,YD,YM,YD,YM,YD,YM,K,T,T],[T,K,YD,YM,YD,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T],[T,K,YM,YD,YM,YD,YM,YD,YM,YD,YM,YD,YM,K,T,T],[T,T,K,YD,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T],[T,T,K,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T,T],[T,T,T,K,YD,YM,YD,YM,YD,YM,K,T,T,T,T,T],[T,T,T,T,K,K,K,K,K,K,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T]]
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/filter_kremniy.png", fk_ic)
+make_model("filter_kremniy", "filter_kremniy")
+
+bk_ic = [[(155,162,170,255) if ((y==1 and x in range(5,11)) or (y in range(2,5) and x in (4,11))) else (VB if (y in range(4,15) and x in (3,12)) or (x in range(3,13) and y in (4,14)) else ((215,175,55,255) if (y==8 and x in (5,6)) else ((195,202,210,255) if (x==11 and y in range(5,14)) else ((48,52,60,255) if (y in range(5,9) and x in range(4,11)) else ((34,38,44,255) if (y in range(9,14) and x in range(4,11)) else T))))) for x in range(16)] for y in range(16)]
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/bag_kremniy.png", bk_ic)
+make_model("bag_kremniy", "bag_kremniy")
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/bag_5_layer_1.png", [[(140,145,152,255) if (y in range(20,32) and x in range(16,40) and (x-16) in (y-20,y-19,39-y,38-y)) else (VB if (y in range(25,32) and x in range(28,33) and (x in (28,32) or y in (25,31))) else ((34,38,44,255) if (y in range(25,32) and x in range(28,33)) else T)) for x in range(64)] for y in range(32)])
+
+mk_ic = [[T if (x in (0,1,14,15) or y in (0,15)) else (VB if (x in (2,13) or y in (1,14)) else ((165,210,225,255) if (y in (6,7) and x in (6,9)) else ((215,190,105,255) if (y in (8,9,10) and x in (4,5)) else ((28,30,34,255) if (y in range(4,12) and x in range(5,11)) else (42,46,54,255))))) for x in range(16)] for y in range(16)]
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/manual_kremniy.png", mk_ic)
+make_model("manual_kremniy", "manual_kremniy")
+
+uc_ic = [[T if (y in (0,1,2,13,14,15) or x in (0,15)) else ((160,115,20,255) if (x in (1,14) or y in (3,12)) else ((255,245,165,255) if ((x+y)%4==0 or (y==6 and x in range(3,13))) else (245,195,45,255))) for x in range(16)] for y in range(16)]
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/upgrade_card.png", uc_ic)
+make_model("upgrade_card", "upgrade_card")
+
 
