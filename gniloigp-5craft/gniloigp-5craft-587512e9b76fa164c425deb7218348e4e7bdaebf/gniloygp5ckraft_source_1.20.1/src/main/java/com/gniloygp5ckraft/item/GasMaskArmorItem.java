@@ -104,7 +104,8 @@ public class GasMaskArmorItem extends ArmorItem {
         return false;
     }
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public InteractionResultHolder use(Level level, Player player, InteractionHand hand) {
         ItemStack mask = player.getItemInHand(hand);
         if (player.isShiftKeyDown()) {
             InteractionHand otherHand = (hand == InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
@@ -266,13 +267,14 @@ public class GasMaskArmorItem extends ArmorItem {
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
         List<ItemStack> installed = getInstalledFilters(stack);
         int maxF = getMaxFilters();
         if (isKremniy()) {
             tooltip.add(Component.literal("Правая щёчная кассета: " + installed.size() + " / 8 фильтров").withStyle(ChatFormatting.GOLD));
         }
-        if (installed.isEmpty()) {
+if (installed.isEmpty()) {
 tooltip.add(Component.literal("Фильтры: не установлены (0/" + maxF + ")").withStyle(ChatFormatting.RED));
 } else if (installed.get(0).getItem() instanceof Rp6RegenCartridgeItem) {
 int sec = Rp6RegenCartridgeItem.getOxygenLeft(installed.get(0)) / 20;
@@ -304,6 +306,7 @@ private GasMaskModel model;
 @Override
 @SuppressWarnings("rawtypes")
 public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel original) {
+if (model == null) {
 model = new GasMaskModel(Minecraft.getInstance().getEntityModels().bakeLayer(GasMaskModel.LAYER_LOCATION));
 }
 model.setupMaskState(maskType, hasOzkHood, getFilterColor(itemStack), getInstalledFilters(itemStack).size());
