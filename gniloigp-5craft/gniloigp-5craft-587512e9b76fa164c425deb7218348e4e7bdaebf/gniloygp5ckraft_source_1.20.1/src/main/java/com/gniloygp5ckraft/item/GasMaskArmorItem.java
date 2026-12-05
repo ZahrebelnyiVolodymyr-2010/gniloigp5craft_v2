@@ -302,8 +302,8 @@ public void initializeClient(Consumer consumer) {
 consumer.accept(new IClientItemExtensions() {
 private GasMaskModel model;
 @Override
-public @NotNull HumanoidModel original) {
-if (model == null) {
+@SuppressWarnings("rawtypes")
+public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel original) {
 model = new GasMaskModel(Minecraft.getInstance().getEntityModels().bakeLayer(GasMaskModel.LAYER_LOCATION));
 }
 model.setupMaskState(maskType, hasOzkHood, getFilterColor(itemStack), getInstalledFilters(itemStack).size());
