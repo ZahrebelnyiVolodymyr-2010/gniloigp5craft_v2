@@ -9,7 +9,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITIES, GniloyGp5cKraft.MODID);
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, GniloyGp5cKraft.MODID);
 
     public static final RegistryObject<BlockEntityType<GasMaskCrateBlockEntity>> GAS_MASK_CRATE_BE =
             BLOCK_ENTITIES.register("gas_mask_crate_be",
