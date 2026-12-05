@@ -13,14 +13,12 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
       - name: Generate Assets and Sound
-        working-directory: gniloygp5ckraft_source_1.20.1
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           python3 make_assets.py
           ffmpeg -y -i mask_temp.wav -c:a libvorbis -q:a 4 src/main/resources/assets/gniloygp5ckraft/sounds/mask_equip.ogg
           rm -f mask_temp.wav
       - name: Run gradle build
-        working-directory: gniloygp5ckraft_source_1.20.1
         run: |
           chmod +x gradlew
           ./gradlew build
@@ -28,5 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gniloygp5ckraft-1.20.1
-          path: gniloygp5ckraft_source_1.20.1/build/libs/*.jar
-
+          path: build/libs/*.jar
