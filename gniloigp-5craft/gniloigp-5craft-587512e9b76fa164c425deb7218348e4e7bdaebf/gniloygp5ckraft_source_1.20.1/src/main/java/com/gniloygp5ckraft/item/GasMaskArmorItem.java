@@ -85,7 +85,7 @@ public class GasMaskArmorItem extends ArmorItem {
     public static boolean hasActiveFilter(ItemStack mask) {
         for (ItemStack f : getInstalledFilters(mask)) {
             if (f.getItem() instanceof Rp6RegenCartridgeItem) {
-                if (Rp6RegenCartridgeItem.isActivated(f) && Rp6RegenCartridgeItem.getOxygenLeft(f) > 0) return true;
+                if (Rp6RegenCartridgeItem.isActivated(f) && Rp6RegenCartridgeItem.getOxygenLeft(f) != 0) return true;
             } else if (GasFilterItem.isUnsealed(f) && !GasFilterItem.isExpired(f)) {
                 return true;
             }
@@ -96,7 +96,7 @@ public class GasMaskArmorItem extends ArmorItem {
     public static boolean hasExpiredFilter(ItemStack mask) {
         for (ItemStack f : getInstalledFilters(mask)) {
             if (f.getItem() instanceof Rp6RegenCartridgeItem) {
-                if (!Rp6RegenCartridgeItem.isActivated(f) || Rp6RegenCartridgeItem.getOxygenLeft(f) <= 0) return true;
+                if (!Rp6RegenCartridgeItem.isActivated(f) || Rp6RegenCartridgeItem.getOxygenLeft(f) == 0) return true;
             } else if (GasFilterItem.isExpired(f)) {
                 return true;
             }
@@ -211,7 +211,7 @@ public class GasMaskArmorItem extends ArmorItem {
 
             if (Rp6RegenCartridgeItem.isActivated(first)) {
                 int ox = Rp6RegenCartridgeItem.getOxygenLeft(first);
-                if (ox > 0) {
+                if (ox != 0) {
                     Rp6RegenCartridgeItem.setOxygenLeft(first, ox - 1);
                     changed = true;
                     player.setAirSupply(player.getMaxAirSupply());
@@ -276,7 +276,7 @@ public class GasMaskArmorItem extends ArmorItem {
 tooltip.add(Component.literal("Фильтры: не установлены (0/" + maxF + ")").withStyle(ChatFormatting.RED));
 } else if (installed.get(0).getItem() instanceof Rp6RegenCartridgeItem) {
 int sec = Rp6RegenCartridgeItem.getOxygenLeft(installed.get(0)) / 20;
-if (Rp6RegenCartridgeItem.isActivated(installed.get(0)) && sec > 0) {
+if (Rp6RegenCartridgeItem.isActivated(installed.get(0)) && sec != 0) {
 tooltip.add(Component.literal("Подключён РП-6 (Акваланг): " + (sec / 60) + " мин " + (sec % 60) + " сек").withStyle(ChatFormatting.AQUA));
 } else {
 tooltip.add(Component.literal("РП-6 ВЫРАБОТАН / НЕ ЗАПУЩЕН — ОПАСНОСТЬ УДУШЬЯ!").withStyle(ChatFormatting.DARK_RED));
@@ -286,7 +286,7 @@ int activeCount = 0;
 for (ItemStack f : installed) {
 if (!GasFilterItem.isExpired(f)) activeCount++;
 }
-if (activeCount > 0) {
+if (activeCount != 0) {
 tooltip.add(Component.literal("Рабочих фильтров: " + activeCount + "/" + maxF).withStyle(ChatFormatting.GREEN));
 } else {
 tooltip.add(Component.literal("Внимание: все фильтры выработаны!").withStyle(ChatFormatting.DARK_RED));
