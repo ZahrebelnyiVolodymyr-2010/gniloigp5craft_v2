@@ -1,3 +1,4 @@
+```python
 import zlib, struct, json, os, wave, math, random
 
 def save_png(path, grid):
@@ -105,48 +106,39 @@ def make_vial(n, ch, cm, bh, bl):
     save_png(f"src/main/resources/assets/gniloygp5ckraft/textures/item/{n}.png", g)
     make_model(n, n)
 
-[make_vial(n, c1, c2, b1, b2) for n, c1, c2, b1, b2 in [("tarenchik",(245,90,100,255),(200,35,45,255),(240,240,245,255),(195,195,205,255)),("cystamine",(255,155,205,255),(235,95,165,255),(250,210,230,255),(215,175,195,255)),("etaperazine",(110,195,255,255),(45,135,220,255),(240,245,250,255),(190,200,215,255)),("sulfadimethoxine",(250,250,255,255),(215,215,225,255),(245,245,250,255),(195,195,210,255)),("tetracycline",(235,235,240,255),(195,195,205,255),(245,245,250,255),(190,190,205,255)),("potassium_iodide",(255,180,100,255),(225,130,50,255),(245,245,250,255),(195,195,205,255))]]
-
+[make_vial(n, c1, c2, b1, b2) for n, c1, c2, b1, b2 in [("tarenchik",(245,90,100,255),(200,35,45,255),(240,240,245,255),(195,195,205,255)),("cystamine",(255,155,205,255),(235,95,165,255),(250,210,230,255),(215,175,195,255)),("etaperazine",(110,195,255,255),(45,135,220,255),(240,245,250,255),(190,200,215,255)),
+("sulfadimethoxine",(250,250,255,255),(215,215,225,255),(245,245,250,255),(195,195,210,255)),("tetracycline",(235,235,240,255),(195,195,205,255),(245,245,250,255),(190,190,205,255)),("potassium_iodide",(255,180,100,255),(225,130,50,255),(245,245,250,255),(195,195,205,255))]]
 SW=(245,245,250,255); SS=(195,200,210,255); SN=(160,175,190,255)
 sg = [[VB if (y in range(1,5) and x in (7,8)) or (y in (5,14) and x in range(6,10)) or (y in range(6,14) and x in (5,10)) else (SN if y in range(2,5) and x==8 else (SW if y in range(6,14) and x in (6,7) else (SS if y in range(6,14) and x in (8,9) else T))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/syringe_tube.png", sg)
 make_model("syringe_tube", "syringe_tube")
-
 C=(160,120,80,255); G=(210,230,240,255)
 [(save_png(f"src/main/resources/assets/gniloygp5ckraft/textures/item/{n}.png", [[C if y==2 and x in range(7,9) else (G if y in (3,4) and x in range(6,10) else (T if y in (0,1,2,3,4,14,15) or x in range(0, 8-(3 if y in (5,13) else 4)) or x in range(8+(3 if y in (5,13) else 4), 16) else (VB if x in (8-(3 if y in (5,13) else 4),7+(3 if y in (5,13) else 4)) or y==13 else (h if x in (5,6) else (l if x in (9,10) else m))))) for x in range(16)] for y in range(16)]), make_model(n, n)) for n, h, m, l in [("gas_grenade_green",(110,235,90,255),(55,190,45,255),(30,135,25,255)),("gas_grenade_yellow",(255,235,95,255),(235,195,40,255),(185,145,20,255)),("gas_grenade_purple",(205,110,255,255),(155,55,220,255),(105,30,165,255)),("gas_grenade_white",(245,248,252,255),(210,215,225,255),(170,175,185,255))]]
-
 make_model("ai2_medkit_full", "ai2_medkit"); make_model("ai2_medkit", "ai2_medkit"); make_model("pbf_hamster_2", "pbf_hamster")
-
 arm = [[(80,205,200,255) if (y in range(36,48) and x in range(48,64)) else ((74,98,58,255) if (y in range(36,48) and x in range(28,48)) else ((195,168,92,255) if (y in range(36,44) and x in range(12,26)) else ((118,86,48,255) if (y in range(44,52) and x in range(14)) else ((28,30,32,255) if (y in range(20,26) and x in range(40,48)) else (226,222,212,255))))) for x in range(64)] for y in range(64)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/shms_white_layer_1.png", arm)
-
 K=(55,52,48,255); WH=(232,228,218,255); SH=(195,190,180,255); EY=(25,25,28,255); GD=(205,175,95,255); BN=(125,90,50,255); GR=(74,98,58,255); SV=(180,185,190,255)
 sh=[[T,T,T,T,T,K,K,K,K,K,K,T,T,T,T,T],[T,T,T,T,K,WH,WH,WH,WH,SH,SH,K,T,T,T,T],[T,T,T,K,WH,WH,WH,WH,WH,SH,SH,SH,K,T,T,T],[T,T,T,K,WH,WH,WH,WH,WH,SH,SH,SH,K,T,T,T],[T,T,K,SH,WH,EY,EY,WH,EY,EY,SH,SH,SH,K,T,T],[T,T,K,SH,WH,EY,EY,WH,EY,EY,SH,SH,SH,K,T,T],[T,T,T,K,SH,WH,WH,WH,WH,SH,SH,K,T,T,T,T],[T,T,T,T,K,SH,WH,WH,WH,SH,K,T,T,T,T,T],[T,T,T,T,K,SH,GD,GD,GD,SH,K,T,T,T,T,T],[T,T,T,T,T,K,GD,GD,GD,K,T,T,T,T,T,T],[T,T,T,T,T,K,GD,GD,GD,K,T,T,T,T,T,T],[T,T,T,T,T,T,K,BN,K,T,T,T,T,T,T,T],[T,T,T,T,T,T,K,BN,K,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,K,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T]]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/shms_white.png", sh); make_model("shms_white", "shms_white")
-
 pm=[[T,T,T,T,K,K,K,K,K,K,T,T,T,T,T,T],[T,T,T,K,WH,WH,WH,WH,SH,K,T,T,T,T,T,T],[T,T,K,WH,WH,WH,WH,WH,SH,SH,K,T,T,T,T,T],[T,T,K,WH,EY,EY,WH,EY,EY,SH,K,T,T,T,T,T],[T,T,K,WH,EY,EY,WH,EY,EY,SH,K,T,T,T,T,T],[T,T,K,WH,WH,WH,WH,WH,SH,K,K,K,T,T,T,T],[T,T,T,K,WH,SV,SV,SV,SH,K,GR,GR,K,T,T,T],[T,T,T,K,WH,SV,K,SV,SH,K,GR,GR,GR,K,T,T],[T,T,T,K,WH,SV,SV,SV,SH,K,GR,GR,GR,K,T,T],[T,T,T,T,K,WH,WH,WH,K,K,GR,GR,K,T,T,T],[T,T,T,T,T,K,SH,K,T,T,K,K,T,T,T,T],[T,T,T,T,T,T,K,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T]]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/pmg_nerekhta.png", pm); make_model("pmg_nerekhta", "pmg_nerekhta")
-
 O=(28,36,24,255);G=(74,98,58,255);L=(98,125,78,255);D=(52,70,40,255);R=(35,38,35,255);E=(145,175,185,255);S2=(65,58,48,255)
 gp=[[T,T,T,T,O,O,O,O,O,O,O,O,T,T,T,T],[T,T,T,O,L,L,G,G,G,G,D,D,O,T,T,T],[T,T,S2,O,L,G,G,G,G,G,G,D,O,S2,T,T],[T,S2,O,G,R,R,R,G,G,R,R,R,G,O,S2,T],[T,T,O,G,R,E,E,R,R,E,E,R,G,O,T,T],[T,T,O,G,R,E,E,R,R,E,E,R,G,O,T,T],[T,S2,O,G,R,R,R,G,G,R,R,R,G,O,S2,T],[T,T,O,G,G,G,G,D,D,G,G,G,G,O,T,T],[T,T,T,O,G,G,D,O,O,D,G,G,O,T,T,T],[T,T,T,T,O,D,O,R,R,O,D,O,T,T,T,T],[T,T,T,T,T,O,R,R,R,R,O,T,T,T,T,T],[T,T,T,T,T,T,O,G,D,O,T,T,T,T,T,T],[T,T,T,T,T,T,O,R,R,O,T,T,T,T,T,T],[T,T,T,T,T,T,T,O,G,D,O,T,T,T,T,T],[T,T,T,T,T,T,T,O,R,R,O,T,T,T,T,T],[T,T,T,T,T,T,T,T,O,O,T,T,T,T,T,T]]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/gp4u.png", gp); make_model("gp4u", "gp4u")
-
 BR=(130,55,10,255);OR=(245,130,32,255);LI=(255,165,70,255);DA=(205,95,18,255);CR=(255,215,150,255)
 ai=[[T,T,BR,BR,BR,BR,BR,BR,BR,BR,BR,BR,BR,BR,T,T],[T,BR,LI,LI,LI,LI,LI,LI,LI,LI,LI,LI,LI,OR,BR,T],[T,BR,LI,OR,OR,OR,OR,CR,CR,OR,OR,OR,OR,DA,BR,T],[T,BR,LI,OR,OR,OR,CR,CR,CR,CR,OR,OR,OR,DA,BR,T],[T,BR,LI,OR,OR,OR,OR,CR,CR,OR,OR,OR,OR,DA,BR,T],[T,BR,LI,OR,OR,OR,OR,OR,OR,OR,OR,OR,OR,DA,BR,T],[T,BR,LI,OR,DA,DA,DA,DA,DA,DA,DA,DA,OR,DA,BR,T],[T,BR,LI,OR,OR,OR,OR,OR,OR,OR,OR,OR,OR,DA,BR,T],[T,BR,LI,OR,DA,DA,DA,DA,DA,DA,DA,DA,OR,DA,BR,T],[T,BR,LI,OR,OR,OR,OR,OR,OR,OR,OR,OR,OR,DA,BR,T],[T,BR,LI,OR,DA,DA,DA,DA,DA,DA,DA,DA,OR,DA,BR,T],[T,BR,LI,OR,OR,OR,OR,OR,OR,OR,OR,OR,OR,DA,BR,T],[T,BR,LI,OR,DA,DA,DA,DA,DA,DA,DA,DA,OR,DA,BR,T],[T,BR,LI,OR,OR,OR,OR,OR,OR,OR,OR,OR,OR,DA,BR,T],[T,BR,DA,DA,DA,DA,DA,DA,DA,DA,DA,DA,DA,DA,BR,T],[T,T,BR,BR,BR,BR,BR,BR,BR,BR,BR,BR,BR,BR,T,T]]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/ai2_medkit.png", ai)
-
 os.makedirs("src/main/resources/data/gniloygp5ckraft/recipes", exist_ok=True)
 [open(f"src/main/resources/data/gniloygp5ckraft/recipes/{m}_ozk.json", "w").write(json.dumps({"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"gniloygp5ckraft:{m}"}, {"item": "gniloygp5ckraft:ozk_hood"}], "result": {"item": f"gniloygp5ckraft:{m}_ozk"}})) for m in ("pbf_hamster","gp5","pbf_hamster_2","gp4u","shms_white","pmg_nerekhta")]
 [open(f"src/main/resources/assets/gniloygp5ckraft/models/item/{m}_ozk.json", "w").write(json.dumps({"parent": "minecraft:item/generated", "textures": {"layer0": "gniloygp5ckraft:item/ozk_hood", "layer1": f"gniloygp5ckraft:item/{t}"}})) for m, t in [("pbf_hamster","pbf_hamster"),("gp5","gp5"),("pbf_hamster_2","pbf_hamster"),("gp4u","gp4u"),("shms_white","shms_white"),("pmg_nerekhta","pmg_nerekhta")]]
 [open(f"src/main/resources/data/gniloygp5ckraft/recipes/{f}_sock.json", "w").write(json.dumps({"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"gniloygp5ckraft:{f}"}, {"item": "gniloygp5ckraft:filter_sock"}], "result": {"item": f"gniloygp5ckraft:{f}_sock"}})) for f in ("filter_fpk", "filter_eo18k")]
-
 os.makedirs("src/main/resources/assets/gniloygp5ckraft/blockstates", exist_ok=True)
 os.makedirs("src/main/resources/assets/gniloygp5ckraft/models/block", exist_ok=True)
 os.makedirs("src/main/resources/data/gniloygp5ckraft/loot_tables/blocks", exist_ok=True)
-
 UG=(55,235,75,255); UL=(155,255,165,255); UD=(25,145,40,255); UB=(15,45,20,255)
 ur = [[UB if (abs(x-7)+abs(y-7)==5) else (UL if (abs(x-7)+abs(y-7) in range(5) and x in range(8) and y in range(8)) else (UD if (abs(x-7)+abs(y-7) in range(5) and x in range(8,16) and y in range(8,16)) else (UG if abs(x-7)+abs(y-7) in range(5) else T))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/uranium.png", ur); make_model("uranium", "uranium")
+
 spots = {(3,3),(4,3),(3,4),(11,2),(12,2),(12,3),(6,7),(7,7),(7,8),(2,11),(3,11),(3,12),(11,11),(12,11),(11,12),(13,12)}
 hi_spots = {(3,3),(11,2),(6,7),(2,11),(11,11)}
 uo = [[UL if (x,y) in hi_spots else (UG if (x,y) in spots else ((140,140,140,255) if (x*3+y*5)%7==0 else ((102,102,102,255) if (x+y)%3==0 else (122,122,122,255)))) for x in range(16)] for y in range(16)]
@@ -192,30 +184,24 @@ for y in range(19, 22):
         if (x + y) % 2 == 0: ss_tex[y][x] = (245,215,40,255)
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/entity/super_sus.png", ss_tex)
 open("src/main/resources/assets/gniloygp5ckraft/models/item/super_sus_spawn_egg.json", "w").write(json.dumps({"parent": "minecraft:item/template_spawn_egg"}))
-
-kr_ic = [[T,T,T,T,K,K,K,K,K,K,T,T,T,T,T,T],[T,T,T,K,R,R,R,R,R,R,K,T,T,T,T,T],[T,T,K,R,R,R,R,R,R,R,R,K,T,T,T,T],[T,T,K,R,S2,S2,R,R,S2,S2,R,K,T,T,T],[T,T,K,S2,E,E,S2,S2,E,E,S2,K,T,T,T],[T,K,K,S2,E,E,E,S2,E,E,S2,K,T,T,T],[T,K,YM,K,S2,S2,R,R,S2,S2,K,T,T,T,T,T],[T,K,YM,YD,K,R,SV,SV,R,K,T,T,T,T,T,T],[T,K,YM,YD,K,R,SV,SV,R,K,T,T,T,T,T,T],[T,K,YM,YD,K,R,GR,GR,R,K,T,T,T,T,T,T],[T,T,K,K,R,R,K,K,R,K,T,T,T,T,T,T],[T,T,T,T,K,K,T,T,K,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T]]
+_T=(0,0,0,0); _K=(22,24,28,255); _R=(38,41,46,255); _S2=(68,73,82,255); _E=(155,215,235,255); _SV=(165,172,180,255); _GR=(45,205,75,255); _YM=(226,198,112,255); _YD=(188,162,86,255)
+kr_ic = [[_T,_T,_T,_T,_K,_K,_K,_K,_K,_K,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_K,_R,_R,_R,_R,_R,_R,_K,_T,_T,_T,_T,_T],[_T,_T,_K,_R,_R,_R,_R,_R,_R,_R,_R,_K,_T,_T,_T,_T],[_T,_T,_K,_R,_S2,_S2,_R,_R,_S2,_S2,_R,_K,_T,_T,_T,_T],[_T,_T,_K,_S2,_E,_E,_S2,_S2,_E,_E,_S2,_K,_T,_T,_T,_T],[_T,_K,_K,_S2,_E,_E,_E,_S2,_E,_E,_S2,_K,_T,_T,_T,_T],[_T,_K,_YM,_K,_S2,_S2,_R,_R,_S2,_S2,_K,_T,_T,_T,_T,_T],[_T,_K,_YM,_YD,_K,_R,_SV,_SV,_R,_K,_T,_T,_T,_T,_T,_T],[_T,_K,_YM,_YD,_K,_R,_SV,_SV,_R,_K,_T,_T,_T,_T,_T,_T],[_T,_K,_YM,_YD,_K,_R,_GR,_GR,_R,_K,_T,_T,_T,_T,_T,_T],[_T,_T,_K,_K,_R,_R,_K,_K,_R,_K,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_K,_K,_T,_T,_K,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T]]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/kremniy_2bl.png", kr_ic)
 make_model("kremniy_2bl", "kremniy_2bl")
 open("src/main/resources/data/gniloygp5ckraft/recipes/kremniy_2bl_ozk.json", "w").write(json.dumps({"type": "minecraft:crafting_shapeless", "ingredients": [{"item": "gniloygp5ckraft:kremniy_2bl"}, {"item": "gniloygp5ckraft:ozk_hood"}], "result": {"item": "gniloygp5ckraft:kremniy_2bl_ozk"}}))
 open("src/main/resources/assets/gniloygp5ckraft/models/item/kremniy_2bl_ozk.json", "w").write(json.dumps({"parent": "minecraft:item/generated", "textures": {"layer0": "gniloygp5ckraft:item/ozk_hood", "layer1": "gniloygp5ckraft:item/kremniy_2bl"}}))
-kr_arm = [[(45,195,75,255) if (y in range(16,22) and x in range(46,56)) else ((215,190,105,255) if (y in range(22,32) and x in range(36,64)) else ((165,210,225,255) if (y in range(10,14) and x in (9,10,13,14)) else (28,30,34,255))) for x in range(64)] for y in range(64)]
+kr_arm = [[(226,198,112,255) if (y in range(36,48) and x in range(48,64)) else ((45,215,78,255) if (y in range(36,48) and x in range(28,48)) else (((215,245,255,215) if (x+y)%3==0 else (145,205,230,190)) if (y in range(20,30) and x in range(40,56)) else (((125,132,140,255) if (x+y)%2==0 else (168,175,184,255)) if (y in range(36,48) and x in range(12,28)) else ((16,18,22,255) if (y in range(36,48) and x in range(12)) else (34,37,42,255))))) for x in range(64)] for y in range(64)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/kremniy_2bl_layer_1.png", kr_arm)
-
-fk_ic = [[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,K,K,K,K,K,K,T,T,T,T,T,T],[T,T,T,K,YM,YD,YM,YD,YM,YD,K,T,T,T,T,T],[T,T,K,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T,T],[T,T,K,YD,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T],[T,K,YM,YD,YM,YD,YM,YD,YM,YD,YM,YD,YM,K,T,T],[T,K,YD,YM,YD,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T],[T,K,YM,YD,YM,YD,YM,YD,YM,YD,YM,YD,YM,K,T,T],[T,T,K,YD,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T],[T,T,K,YM,YD,YM,YD,YM,YD,YM,YD,K,T,T,T],[T,T,T,K,YD,YM,YD,YM,YD,YM,K,T,T,T,T,T],[T,T,T,T,K,K,K,K,K,K,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T]]
+fk_ic = [[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_K,_K,_K,_K,_K,_K,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_K,_YM,_YD,_YM,_YD,_YM,_YD,_K,_T,_T,_T,_T],[_T,_T,_K,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_K,_T,_T],[_T,_T,_K,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_K,_T],[_T,_K,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_K,_T],[_T,_K,_YD,_YM,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_YD,_K,_T],[_T,_K,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_K,_T],[_T,_T,_K,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_K,_T],[_T,_T,_K,_YM,_YD,_YM,_YD,_YM,_YD,_YM,_YD,_K,_T,_T],[_T,_T,_T,_K,_YD,_YM,_YD,_YM,_YD,_YM,_K,_T,_T,_T,_T],[_T,_T,_T,_T,_K,_K,_K,_K,_K,_K,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T,_T]]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/filter_kremniy.png", fk_ic)
 make_model("filter_kremniy", "filter_kremniy")
-
-bk_ic = [[(155,162,170,255) if ((y==1 and x in range(5,11)) or (y in range(2,5) and x in (4,11))) else (VB if (y in range(4,15) and x in (3,12)) or (x in range(3,13) and y in (4,14)) else ((215,175,55,255) if (y==8 and x in (5,6)) else ((195,202,210,255) if (x==11 and y in range(5,14)) else ((48,52,60,255) if (y in range(5,9) and x in range(4,11)) else ((34,38,44,255) if (y in range(9,14) and x in range(4,11)) else T))))) for x in range(16)] for y in range(16)]
+bk_ic = [[(155,162,170,255) if ((y==1 and x in range(5,11)) or (y in range(2,5) and x in (4,11))) else ((35,38,42,255) if (y in range(4,15) and x in (3,12)) or (x in range(3,13) and y in (4,14)) else ((215,175,55,255) if (y==8 and x in (5,6)) else ((195,202,210,255) if (x==11 and y in range(5,14)) else ((48,52,60,255) if (y in range(5,9) and x in range(4,11)) else ((34,38,44,255) if (y in range(9,14) and x in range(4,11)) else _T))))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/bag_kremniy.png", bk_ic)
 make_model("bag_kremniy", "bag_kremniy")
-save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/bag_5_layer_1.png", [[(140,145,152,255) if (y in range(20,32) and x in range(16,40) and (x-16) in (y-20,y-19,39-y,38-y)) else (VB if (y in range(25,32) and x in range(28,33) and (x in (28,32) or y in (25,31))) else ((34,38,44,255) if (y in range(25,32) and x in range(28,33)) else T)) for x in range(64)] for y in range(32)])
-
-mk_ic = [[T if (x in (0,1,14,15) or y in (0,15)) else (VB if (x in (2,13) or y in (1,14)) else ((165,210,225,255) if (y in (6,7) and x in (6,9)) else ((215,190,105,255) if (y in (8,9,10) and x in (4,5)) else ((28,30,34,255) if (y in range(4,12) and x in range(5,11)) else (42,46,54,255))))) for x in range(16)] for y in range(16)]
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/bag_5_layer_1.png", [[(140,145,152,255) if (y in range(20,32) and x in range(16,40) and (x-16) in (y-20,y-19,39-y,38-y)) else ((35,38,42,255) if (y in range(25,32) and x in range(28,33) and (x in (28,32) or y in (25,31))) else ((34,38,44,255) if (y in range(25,32) and x in range(28,33)) else _T)) for x in range(64)] for y in range(32)])
+mk_ic = [[_T if (x in (0,1,14,15) or y in (0,15)) else ((35,38,42,255) if (x in (2,13) or y in (1,14)) else ((165,210,225,255) if (y in (6,7) and x in (6,9)) else ((215,190,105,255) if (y in (8,9,10) and x in (4,5)) else ((28,30,34,255) if (y in range(4,12) and x in range(5,11)) else (42,46,54,255))))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/manual_kremniy.png", mk_ic)
 make_model("manual_kremniy", "manual_kremniy")
-
-uc_ic = [[T if (y in (0,1,2,13,14,15) or x in (0,15)) else ((160,115,20,255) if (x in (1,14) or y in (3,12)) else ((255,245,165,255) if ((x+y)%4==0 or (y==6 and x in range(3,13))) else (245,195,45,255))) for x in range(16)] for y in range(16)]
+uc_ic = [[_T if (y in (0,1,2,13,14,15) or x in (0,15)) else ((160,115,20,255) if (x in (1,14) or y in (3,12)) else ((255,245,165,255) if ((x+y)%4==0 or (y==6 and x in range(3,13))) else (245,195,45,255))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/upgrade_card.png", uc_ic)
 make_model("upgrade_card", "upgrade_card")
-
-
