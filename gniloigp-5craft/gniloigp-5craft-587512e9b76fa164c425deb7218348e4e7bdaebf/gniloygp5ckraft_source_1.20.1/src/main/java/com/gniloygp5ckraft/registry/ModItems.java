@@ -11,9 +11,11 @@ import com.gniloygp5ckraft.item.MedkitPillItem;
 import com.gniloygp5ckraft.item.ModArmorMaterials;
 import com.gniloygp5ckraft.item.OzkArmorItem;
 import com.gniloygp5ckraft.item.TarenchikItem;
+import com.gniloygp5ckraft.item.UpgradeCardItem;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -34,6 +36,8 @@ public class ModItems {
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 4, false));
     public static final RegistryObject<Item> PMG_NEREKHTA = ITEMS.register("pmg_nerekhta",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 5, false));
+    public static final RegistryObject<Item> KREMNIY_2BL = ITEMS.register("kremniy_2bl",
+            () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 6, false));
 
     public static final RegistryObject<Item> PBF_HAMSTER_OZK = ITEMS.register("pbf_hamster_ozk",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 0, true));
@@ -47,6 +51,8 @@ public class ModItems {
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 4, true));
     public static final RegistryObject<Item> PMG_NEREKHTA_OZK = ITEMS.register("pmg_nerekhta_ozk",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 5, true));
+    public static final RegistryObject<Item> KREMNIY_2BL_OZK = ITEMS.register("kremniy_2bl_ozk",
+            () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 6, true));
 
     public static final RegistryObject<Item> OZK_HOOD = ITEMS.register("ozk_hood",
             () -> new OzkArmorItem(ModArmorMaterials.GAS_MASK, ArmorItem.Type.HELMET, new Item.Properties()));
@@ -67,6 +73,8 @@ public class ModItems {
             () -> new GasFilterItem(new Item.Properties(), false, true, true));
     public static final RegistryObject<Item> FILTER_PBF = ITEMS.register("filter_pbf",
             () -> new GasFilterItem(new Item.Properties(), true, false, false));
+    public static final RegistryObject<Item> FILTER_KREMNIY = ITEMS.register("filter_kremniy",
+            () -> new GasFilterItem(new Item.Properties(), false, false, false, true));
     public static final RegistryObject<Item> FILTER_SOCK = ITEMS.register("filter_sock",
             () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> AI2_MEDKIT = ITEMS.register("ai2_medkit",
@@ -120,6 +128,9 @@ public class ModItems {
             () -> new GasMaskBagItem(new Item.Properties(), 3));
     public static final RegistryObject<Item> BAG_PBF = ITEMS.register("bag_pbf",
             () -> new GasMaskBagItem(new Item.Properties(), 4));
+    public static final RegistryObject<Item> BAG_KREMNIY = ITEMS.register("bag_kremniy",
+            () -> new GasMaskBagItem(new Item.Properties(), 5));
+
     public static final RegistryObject<Item> SOAP_PENCIL = ITEMS.register("soap_pencil",
             () -> new Item(new Item.Properties().stacksTo(16)));
     public static final RegistryObject<Item> NPN_BOX = ITEMS.register("npn_box",
@@ -135,9 +146,16 @@ public class ModItems {
             () -> new ManualBookItem(new Item.Properties(), 3));
     public static final RegistryObject<Item> MANUAL_NEREKHTA = ITEMS.register("manual_nerekhta",
             () -> new ManualBookItem(new Item.Properties(), 4));
+    public static final RegistryObject<Item> MANUAL_KREMNIY = ITEMS.register("manual_kremniy",
+            () -> new ManualBookItem(new Item.Properties(), 5));
 
     public static final RegistryObject<Item> PARCHMENT_PAPER = ITEMS.register("parchment_paper",
             () -> new Item(new Item.Properties().stacksTo(64)));
+    public static final RegistryObject<Item> UPGRADE_CARD = ITEMS.register("upgrade_card",
+            () -> new UpgradeCardItem(new Item.Properties()));
+    public static final RegistryObject<Item> SUPER_SUS_SPAWN_EGG = ITEMS.register("super_sus_spawn_egg",
+            () -> new ForgeSpawnEggItem(ModEntities.SUPER_SUS, 0x264D26, 0xE6C828, new Item.Properties()));
+
     public static final RegistryObject<Item> CRATE_EMPTY_ITEM = ITEMS.register("crate_empty",
             () -> new BlockItem(ModBlocks.CRATE_EMPTY.get(), new Item.Properties()));
     public static final RegistryObject<Item> CRATE_PBF_ITEM = ITEMS.register("crate_pbf",
