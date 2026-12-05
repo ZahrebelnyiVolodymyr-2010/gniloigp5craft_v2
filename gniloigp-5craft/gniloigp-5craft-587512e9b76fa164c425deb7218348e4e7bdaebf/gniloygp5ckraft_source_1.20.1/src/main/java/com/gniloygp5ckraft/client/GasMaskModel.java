@@ -88,6 +88,7 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.getChild("pmg_filter_green").visible = isPmg && has1Filter && filterStyle == 1;
         head.getChild("pmg_filter_turq").visible = isPmg && has1Filter && filterStyle == 2;
         head.getChild("pmg_filter_sock").visible = isPmg && has1Filter && filterStyle == 3;
+
         head.getChild("pbf_filter").visible = isPbf1;
         head.getChild("side_valve_left").visible = isPbf1;
         head.getChild("side_valve_right").visible = isPbf1;
@@ -158,9 +159,12 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.getChild("kremniy_forehead").visible = isKremniy;
         head.getChild("kremniy_eye_rim_l").visible = isKremniy;
         head.getChild("kremniy_eye_rim_r").visible = isKremniy;
-        head.getChild("kremniy_eye_glass_l").visible = isKremniy;
-        head.getChild("kremniy_eye_glass_r").visible = isKremniy;
+        head.getChild("kremniy_eye_glass_top_l").visible = isKremniy;
+        head.getChild("kremniy_eye_glass_bot_l").visible = isKremniy;
+        head.getChild("kremniy_eye_glass_top_r").visible = isKremniy;
+        head.getChild("kremniy_eye_glass_bot_r").visible = isKremniy;
         head.getChild("kremniy_talker").visible = isKremniy;
+        head.getChild("kremniy_valve_body").visible = isKremniy;
         head.getChild("kremniy_valve_green").visible = isKremniy;
         head.getChild("kremniy_drink_tube").visible = isKremniy;
         head.getChild("kremniy_cheek_socket").visible = isKremniy;
@@ -278,27 +282,29 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.addOrReplaceChild("shms_attached_filter", CubeListBuilder.create().texOffs(28, 36).addBox(-2.6F, 3.8F, -8.7F, 5.2F, 4.0F, 4.2F), PartPose.ZERO);
         head.addOrReplaceChild("shms_attached_filter_rim", CubeListBuilder.create().texOffs(28, 36).addBox(-2.8F, 3.6F, -8.9F, 5.6F, 0.6F, 4.6F), PartPose.ZERO);
 
-        // Кремний-2БЛ (3D-детали с теми же UV-координатами)
         head.addOrReplaceChild("kremniy_face_mask", CubeListBuilder.create().texOffs(0, 0).addBox(-4.2F, -7.5F, -5.4F, 8.4F, 7.6F, 2.4F), PartPose.ZERO);
         head.addOrReplaceChild("kremniy_forehead", CubeListBuilder.create().texOffs(0, 0).addBox(-3.3F, -8.2F, -4.9F, 6.6F, 0.9F, 1.6F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_eye_rim_l", CubeListBuilder.create().texOffs(12, 36).addBox(-4.1F, -7.1F, -6.1F, 3.3F, 2.6F, 0.9F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_eye_rim_r", CubeListBuilder.create().texOffs(12, 36).addBox(0.8F, -7.1F, -6.1F, 3.3F, 2.6F, 0.9F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_eye_glass_l", CubeListBuilder.create().texOffs(40, 20).addBox(-3.6F, -6.6F, -6.3F, 2.3F, 1.7F, 0.3F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_eye_glass_r", CubeListBuilder.create().texOffs(40, 20).addBox(1.3F, -6.6F, -6.3F, 2.3F, 1.7F, 0.3F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_talker", CubeListBuilder.create().texOffs(12, 36).addBox(-1.4F, -4.0F, -6.5F, 2.8F, 2.1F, 1.2F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_valve_green", CubeListBuilder.create().texOffs(28, 36).addBox(-1.2F, -1.7F, -6.7F, 2.4F, 1.8F, 1.4F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_drink_tube", CubeListBuilder.create().texOffs(12, 36).addBox(1.4F, -2.0F, -6.2F, 0.7F, 2.8F, 0.7F), PartPose.ZERO);
-        head.addOrReplaceChild("kremniy_cheek_socket", CubeListBuilder.create().texOffs(0, 0).addBox(-5.8F, -4.8F, -5.0F, 1.8F, 4.4F, 4.4F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_eye_rim_l", CubeListBuilder.create().texOffs(0, 36).addBox(-4.15F, -7.15F, -6.15F, 3.4F, 2.7F, 0.95F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_eye_rim_r", CubeListBuilder.create().texOffs(0, 36).addBox(0.75F, -7.15F, -6.15F, 3.4F, 2.7F, 0.95F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_eye_glass_top_l", CubeListBuilder.create().texOffs(40, 20).addBox(-3.75F, -6.75F, -6.32F, 2.6F, 1.05F, 0.25F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_eye_glass_bot_l", CubeListBuilder.create().texOffs(40, 20).addBox(-3.45F, -5.70F, -6.32F, 1.85F, 0.85F, 0.25F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_eye_glass_top_r", CubeListBuilder.create().texOffs(40, 20).addBox(1.15F, -6.75F, -6.32F, 2.6F, 1.05F, 0.25F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_eye_glass_bot_r", CubeListBuilder.create().texOffs(40, 20).addBox(1.60F, -5.70F, -6.32F, 1.85F, 0.85F, 0.25F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_talker", CubeListBuilder.create().texOffs(12, 36).addBox(-1.35F, -4.05F, -6.5F, 2.7F, 2.0F, 1.2F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_valve_body", CubeListBuilder.create().texOffs(0, 36).addBox(-1.15F, -1.85F, -6.65F, 2.3F, 1.85F, 1.35F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_valve_green", CubeListBuilder.create().texOffs(28, 36).addBox(-1.28F, -1.45F, -6.82F, 2.56F, 0.65F, 0.45F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_drink_tube", CubeListBuilder.create().texOffs(0, 36).addBox(1.45F, -2.0F, -6.2F, 0.65F, 2.8F, 0.65F), PartPose.ZERO);
+        head.addOrReplaceChild("kremniy_cheek_socket", CubeListBuilder.create().texOffs(0, 0).addBox(-5.2F, -4.6F, -5.2F, 1.2F, 3.8F, 3.2F), PartPose.ZERO);
         head.addOrReplaceChild("kremniy_strap_left", CubeListBuilder.create().texOffs(0, 0).addBox(-4.35F, -5.6F, -3.5F, 0.35F, 0.9F, 7.8F), PartPose.ZERO);
         head.addOrReplaceChild("kremniy_strap_right", CubeListBuilder.create().texOffs(0, 0).addBox(4.0F, -5.6F, -3.5F, 0.35F, 0.9F, 7.8F), PartPose.ZERO);
         head.addOrReplaceChild("kremniy_strap_back", CubeListBuilder.create().texOffs(0, 0).addBox(-4.35F, -5.6F, 4.0F, 8.7F, 1.1F, 0.4F), PartPose.ZERO);
         head.addOrReplaceChild("kremniy_strap_crown", CubeListBuilder.create().texOffs(0, 0).addBox(-0.5F, -8.35F, -4.2F, 1.0F, 0.35F, 8.55F), PartPose.ZERO);
 
         for (int i = 0; i < 8; i++) {
-            float dz = -4.6F + (i % 4) * 0.95F;
-            float dy = -4.4F + (i / 4) * 2.0F;
+            float dz = -4.9F + (i % 4) * 0.72F;
+            float dy = -4.2F + (i / 4) * 1.75F;
             head.addOrReplaceChild("kremniy_filter_" + i,
-                    CubeListBuilder.create().texOffs(40, 20).addBox(-6.35F, dy, dz, 0.6F, 1.6F, 0.75F),
+                    CubeListBuilder.create().texOffs(48, 36).addBox(-5.65F, dy, dz, 0.5F, 1.4F, 0.6F),
                     PartPose.ZERO);
         }
 
@@ -313,9 +319,8 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
 
     @Override
     public void setupAnim(LivingEntity entity, float limbSwing, float limbSwingAmount,
-                          float ageInTicks, float netHeadYaw, float headPitch) {
-        super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        updatePartVisibility();
-    }
+float ageInTicks, float netHeadYaw, float headPitch) {
+super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+updatePartVisibility();
 }
-
+}
