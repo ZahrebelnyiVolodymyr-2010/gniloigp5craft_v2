@@ -24,7 +24,9 @@ jobs:
         run: |
           MOD_DIR=$(dirname "$(find . -name make_assets.py | head -n 1)")
           cd "$MOD_DIR"
-          if [ -f "./gradlew" ]; then chmod +x gradlew && ./gradlew build; else gradle build; fi
+          gradle wrapper --gradle-version 8.1.1
+          chmod +x gradlew
+          ./gradlew build
       - name: Upload mod jar
         uses: actions/upload-artifact@v4
         with:
