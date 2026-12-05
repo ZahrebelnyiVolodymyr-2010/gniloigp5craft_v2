@@ -4,6 +4,7 @@ import com.gniloygp5ckraft.item.GasFilterItem;
 import com.gniloygp5ckraft.item.GasMaskArmorItem;
 import com.gniloygp5ckraft.item.GasMaskBagItem;
 import com.gniloygp5ckraft.item.ManualBookItem;
+import com.gniloygp5ckraft.item.Rp6RegenCartridgeItem;
 import com.gniloygp5ckraft.registry.ModBlockEntities;
 import com.gniloygp5ckraft.registry.ModItems;
 import net.minecraft.ChatFormatting;
@@ -42,7 +43,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
 
     public GasMaskCrateBlockEntity(BlockPos pos, BlockState state, int crateType) {
         super(ModBlockEntities.GAS_MASK_CRATE_BE.get(), pos, state);
-        if (crateType >= 0 && crateType <= 6) {
+        if (crateType >= 0 && crateType <= 7) {
             fillPreset(crateType);
         }
     }
@@ -55,6 +56,19 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
     }
 
     private void fillPreset(int type) {
+        for (int i = 0; i < 30; i++) {
+            items.setStackInSlot(i, ItemStack.EMPTY);
+        }
+
+        if (type == 7) {
+            for (int i = 0; i < 30; i++) {
+                items.setStackInSlot(i, new ItemStack(ModItems.RP6_CARTRIDGE.get(), 1));
+            }
+            manualType = 6;
+            parchmentMask = 7;
+            return;
+        }
+
         Item maskItem = switch (type) {
             case 0 -> ModItems.PBF_HAMSTER.get();
             case 1 -> ModItems.GP5.get();
@@ -78,10 +92,6 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 6 -> ModItems.FILTER_KREMNIY.get();
             default -> ModItems.FILTER_FPK.get();
         };
-
-        for (int i = 0; i < 30; i++) {
-            items.setStackInSlot(i, ItemStack.EMPTY);
-        }
 
         if (type == 6) {
             items.setStackInSlot(0, new ItemStack(filterItem, 8));
@@ -113,6 +123,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 3 -> new ItemStack(ModItems.MANUAL_SHMS.get());
             case 4 -> new ItemStack(ModItems.MANUAL_NEREKHTA.get());
             case 5 -> new ItemStack(ModItems.MANUAL_KREMNIY.get());
+            case 6 -> new ItemStack(ModItems.MANUAL_RP6.get());
             default -> ItemStack.EMPTY;
         };
     }
@@ -157,6 +168,18 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
                         return true;
                     }
                 }
+            }
+            if (held.getItem() instanceof Rp6RegenCartridgeItem) {
+                for (int i = 0; i < 30; i++) {
+                    if (items.getStackInSlot(i).isEmpty()) {
+                        items.setStackInSlot(i, held.split(1));
+                        level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+                        sync();
+                        return true;
+                    }
+                }
+                player.displayClientMessage(Component.literal("Ящик полностью заполнен (30/30)").withStyle(ChatFormatting.RED), true);
+                return true;
             }
             int targetStart = -1;
             if (held.getItem() instanceof GasFilterItem) targetStart = 0;
