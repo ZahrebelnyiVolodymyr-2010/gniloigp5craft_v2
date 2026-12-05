@@ -27,7 +27,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class Rp6RegenCartridgeItem extends GasFilterItem {
-    public static final int OXYGEN_DURATION = 9600; // 8 минут (8 * 60 * 20 тиков)
+    public static final int OXYGEN_DURATION = 9600;
 
     public Rp6RegenCartridgeItem(Properties properties) {
         super(properties, false, false, false, false);
@@ -96,7 +96,7 @@ public class Rp6RegenCartridgeItem extends GasFilterItem {
                 if (!level.isClientSide) {
                     CompoundTag tag = stack.getOrCreateTag();
                     tag.putBoolean("Rp6WaterBomb", true);
-                    int timer = 1800 + level.random.nextInt(1801); // 1.5 - 3 минуты
+                    int timer = 1800 + level.random.nextInt(1801);
                     tag.putInt("Rp6BombTimer", timer);
                     level.playSound(null, player.getX(), player.getY(), player.getZ(),
                             SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 1.0F, 1.1F);
@@ -188,24 +188,7 @@ public class Rp6RegenCartridgeItem extends GasFilterItem {
         if (level.isClientSide) return;
         if (isWaterBomb(stack)) {
             int t = getBombTimer(stack) - 1;
-            if (t  0) setOxygenLeft(stack, ox - 1);
-        }
-    }
-
-    @Override
-    public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
-        Level level = entity.level();
-        if (!level.isClientSide) {
-            if (!isWaterBomb(stack) && isPunched(stack) && entity.isInWater()) {
-                CompoundTag tag = stack.getOrCreateTag();
-                tag.putBoolean("Rp6WaterBomb", true);
-                tag.putInt("Rp6BombTimer", 1800 + level.random.nextInt(1801));
-                level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
-                        SoundEvents.FIRE_EXTINGUISH, SoundSource.NEUTRAL, 0.9F, 1.4F);
-            }
-            if (isWaterBomb(stack)) {
-                int t = getBombTimer(stack) - 1;
-                if (t  tooltip, TooltipFlag flag) {
+            if (t  tooltip, TooltipFlag flag) {
         if (isWaterBomb(stack)) {
             tooltip.add(Component.literal("ВНИМАНИЕ: ПОПАЛА ВОДА! Реакция необратима!").withStyle(ChatFormatting.RED));
             tooltip.add(Component.literal("Удерживайте ПКМ — встряхнуть (-10 сек) | ЛКМ — швырнуть").withStyle(ChatFormatting.GOLD));
