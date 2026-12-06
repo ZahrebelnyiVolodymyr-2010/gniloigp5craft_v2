@@ -30,7 +30,7 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.GAS_MASK_CRATE_BE.get(), GasMaskCrateRenderer::new);
-        event.registerEntityRenderer(ModEntities.GAS_GRENADE.get(), ThrownItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.GAS_GRENADE_ENTITY.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.SUPER_SUS.get(), SuperSusRenderer::new);
     }
 
