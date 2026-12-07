@@ -8,6 +8,7 @@ import com.gniloygp5ckraft.registry.ModEntities;
 import com.gniloygp5ckraft.registry.ModItems;
 import com.gniloygp5ckraft.registry.ModMenus;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
@@ -29,6 +30,7 @@ public class ClientModEvents {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.GAS_MASK_CRATE_BE.get(), GasMaskCrateRenderer::new);
+        event.registerEntityRenderer(ModEntities.GAS_GRENADE.get(), ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.SUPER_SUS.get(), SuperSusRenderer::new);
     }
 
@@ -47,6 +49,7 @@ public class ClientModEvents {
         event.enqueueWork(() -> {
             MenuScreens.register(ModMenus.AI2_MEDKIT_MENU.get(), Ai2MedkitScreen::new);
             MenuScreens.register(ModMenus.CRATE_LOCK_MENU.get(), CrateLockScreen::new);
+            MenuScreens.register(ModMenus.GAS_MASK_BAG_MENU.get(), GasMaskBagScreen::new);
 
             ResourceLocation unsealedPred = new ResourceLocation(GniloyGp5cKraft.MODID, "unsealed");
             for (var item : new net.minecraft.world.item.Item[]{
