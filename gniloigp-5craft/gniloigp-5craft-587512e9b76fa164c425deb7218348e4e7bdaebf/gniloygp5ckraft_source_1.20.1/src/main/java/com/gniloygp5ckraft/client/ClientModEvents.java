@@ -1,4 +1,4 @@
-package com.gniloygp5ckraft.client;
+package com.gniloygp5ckraft.client
 
 import com.gniloygp5ckraft.GniloyGp5cKraft;
 import com.gniloygp5ckraft.entity.SuperSusEntity;
