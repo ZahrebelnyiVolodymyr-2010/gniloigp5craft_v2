@@ -284,16 +284,18 @@ tooltip.add(Component.literal("Правая щёчная кассета: " + ins
 }
 if (installed.isEmpty()) {
 tooltip.add(Component.literal("Фильтры: не установлены (0/" + maxF + ")").withStyle(ChatFormatting.RED));
-} else if (installed.get(0).getItem() instanceof Rp6RegenCartridgeItem) {
-int sec = Rp6RegenCartridgeItem.getOxygenLeft(installed.get(0)) / 20;
-if (Rp6RegenCartridgeItem.isActivated(installed.get(0)) && sec != 0) {
+} else if (((ItemStack) installed.get(0)).getItem() instanceof Rp6RegenCartridgeItem) {
+ItemStack firstF = (ItemStack) installed.get(0);
+int sec = Rp6RegenCartridgeItem.getOxygenLeft(firstF) / 20;
+if (Rp6RegenCartridgeItem.isActivated(firstF) && sec != 0) {
 tooltip.add(Component.literal("Подключён РП-6 (Акваланг): " + (sec / 60) + " мин " + (sec % 60) + " сек").withStyle(ChatFormatting.AQUA));
 } else {
 tooltip.add(Component.literal("РП-6 ВЫРАБОТАН / НЕ ЗАПУЩЕН — ОПАСНОСТЬ УДУШЬЯ!").withStyle(ChatFormatting.DARK_RED));
 }
 } else {
 int activeCount = 0;
-for (ItemStack f : installed) {
+for (Object obj : installed) {
+ItemStack f = (ItemStack) obj;
 if (!GasFilterItem.isExpired(f)) activeCount++;
 }
 if (activeCount != 0) {
