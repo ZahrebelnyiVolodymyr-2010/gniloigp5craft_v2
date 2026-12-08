@@ -205,7 +205,7 @@ make_model("rp6_cartridge", "rp6_cartridge")
 bk_ic = [[(155,162,170,255) if ((y==1 and x in range(5,11)) or (y in range(2,5) and x in (4,11))) else ((35,38,42,255) if (y in range(4,15) and x in (3,12)) or (x in range(3,13) and y in (4,14)) else ((215,175,55,255) if (y==8 and x in (5,6)) else ((195,202,210,255) if (x==11 and y in range(5,14)) else ((48,52,60,255) if (y in range(5,9) and x in range(4,11)) else ((34,38,44,255) if (y in range(9,14) and x in range(4,11)) else _T))))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/bag_kremniy.png", bk_ic)
 make_model("bag_kremniy", "bag_kremniy")
-save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/bag_5_layer_1.png", [[(140,145,152,
+save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/bag_5_layer_1.png", [[(34,38,44,255) for x in range(64)] for y in range(32)])
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/filter_sangur.png", [[(248,135,28,255) if (x+y)%2==0 else (210,98,18,255) for x in range(16)] for y in range(16)])
 make_model("filter_sangur", "filter_sangur")
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/bag_sangur.png", [[(220,42,42,255) if (y in (8,9) and x in (7,8)) else ((36,40,46,255) if (y in range(4,15) and x in range(3,13)) else _T) for x in range(16)] for y in range(16)])
