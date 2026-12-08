@@ -41,6 +41,8 @@ public class ModItems {
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 6, false));
     public static final RegistryObject<Item> SANGUR_E2V = ITEMS.register("sangur_e2v",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 7, false));
+    public static final RegistryObject<Item> PPM88 = ITEMS.register("ppm88",
+            () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 8, false));
 
     public static final RegistryObject<Item> PBF_HAMSTER_OZK = ITEMS.register("pbf_hamster_ozk",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 0, true));
@@ -58,6 +60,8 @@ public class ModItems {
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 6, true));
     public static final RegistryObject<Item> SANGUR_E2V_OZK = ITEMS.register("sangur_e2v_ozk",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 7, true));
+    public static final RegistryObject<Item> PPM88_OZK = ITEMS.register("ppm88_ozk",
+            () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 8, true));
 
     public static final RegistryObject<Item> OZK_HOOD = ITEMS.register("ozk_hood",
             () -> new OzkArmorItem(ModArmorMaterials.GAS_MASK, ArmorItem.Type.HELMET, new Item.Properties()));
@@ -82,6 +86,12 @@ public class ModItems {
             () -> new GasFilterItem(new Item.Properties(), false, false, false, true));
     public static final RegistryObject<Item> FILTER_SANGUR = ITEMS.register("filter_sangur",
             () -> new GasFilterItem(new Item.Properties(), true, false, false, false, true));
+    public static final RegistryObject<Item> FILTER_PPM_GREEN = ITEMS.register("filter_ppm_green",
+            () -> new GasFilterItem(new Item.Properties(), false, false, false, false, false, 0));
+    public static final RegistryObject<Item> FILTER_PPM_YELLOW = ITEMS.register("filter_ppm_yellow",
+            () -> new GasFilterItem(new Item.Properties(), false, false, false, false, false, 1));
+    public static final RegistryObject<Item> FILTER_PPM_WHITE = ITEMS.register("filter_ppm_white",
+            () -> new GasFilterItem(new Item.Properties(), false, false, false, false, false, 2));
     public static final RegistryObject<Item> RP6_CARTRIDGE = ITEMS.register("rp6_cartridge",
             () -> new Rp6RegenCartridgeItem(new Item.Properties()));
     public static final RegistryObject<Item> FILTER_SOCK = ITEMS.register("filter_sock",
@@ -141,6 +151,8 @@ public class ModItems {
             () -> new GasMaskBagItem(new Item.Properties(), 5));
     public static final RegistryObject<Item> BAG_SANGUR = ITEMS.register("bag_sangur",
             () -> new GasMaskBagItem(new Item.Properties(), 6));
+    public static final RegistryObject<Item> BAG_PPM88 = ITEMS.register("bag_ppm88",
+            () -> new GasMaskBagItem(new Item.Properties(), 7));
 
     public static final RegistryObject<Item> SOAP_PENCIL = ITEMS.register("soap_pencil",
             () -> new Item(new Item.Properties().stacksTo(16)));
@@ -163,6 +175,8 @@ public class ModItems {
             () -> new ManualBookItem(new Item.Properties(), 6));
     public static final RegistryObject<Item> MANUAL_SANGUR = ITEMS.register("manual_sangur",
             () -> new ManualBookItem(new Item.Properties(), 7));
+    public static final RegistryObject<Item> MANUAL_PPM88 = ITEMS.register("manual_ppm88",
+            () -> new ManualBookItem(new Item.Properties(), 8));
 
     public static final RegistryObject<Item> PARCHMENT_PAPER = ITEMS.register("parchment_paper",
             () -> new Item(new Item.Properties().stacksTo(64)));
@@ -189,5 +203,12 @@ public class ModItems {
             () -> new BlockItem(ModBlocks.CRATE_NEREKHTA.get(), new Item.Properties()));
     public static final RegistryObject<Item> CRATE_RP6_ITEM = ITEMS.register("crate_rp6",
             () -> new BlockItem(ModBlocks.CRATE_RP6.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CRATE_PPM88_GREEN_ITEM = ITEMS.register("crate_ppm88_green",
+            () -> new BlockItem(ModBlocks.CRATE_PPM88_GREEN.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CRATE_PPM88_YELLOW_ITEM = ITEMS.register("crate_ppm88_yellow",
+            () -> new BlockItem(ModBlocks.CRATE_PPM88_YELLOW.get(), new Item.Properties()));
+    public static final RegistryObject<Item> CRATE_PPM88_WHITE_ITEM = ITEMS.register("crate_ppm88_white",
+            () -> new BlockItem(ModBlocks.CRATE_PPM88_WHITE.get(), new Item.Properties()));
 }
+
 
