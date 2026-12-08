@@ -43,7 +43,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
 
     public GasMaskCrateBlockEntity(BlockPos pos, BlockState state, int crateType) {
         super(ModBlockEntities.GAS_MASK_CRATE_BE.get(), pos, state);
-        if (crateType >= 0 && crateType <= 8) {
+        if (crateType >= 0 && crateType <= 11) {
             fillPreset(crateType);
         }
     }
@@ -83,6 +83,18 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             items.setStackInSlot(10, new ItemStack(ModItems.BAG_SANGUR.get(), 1));
             items.setStackInSlot(20, new ItemStack(ModItems.SANGUR_E2V.get(), 1));
             manualType = 7;
+            parchmentMask = 7;
+            return;
+        }
+
+        if (type == 9 || type == 10 || type == 11) {
+            Item fItem = (type == 9) ? ModItems.FILTER_PPM_GREEN.get()
+                    : ((type == 10) ? ModItems.FILTER_PPM_YELLOW.get() : ModItems.FILTER_PPM_WHITE.get());
+            for (int i = 0; i < 10; i++) {
+                items.setStackInSlot(i, new ItemStack(fItem, 1));
+                items.setStackInSlot(20 + i, new ItemStack(ModItems.PPM88.get(), 1));
+            }
+            manualType = 8;
             parchmentMask = 7;
             return;
         }
@@ -143,10 +155,10 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 5 -> new ItemStack(ModItems.MANUAL_KREMNIY.get());
             case 6 -> new ItemStack(ModItems.MANUAL_RP6.get());
             case 7 -> new ItemStack(ModItems.MANUAL_SANGUR.get());
+            case 8 -> new ItemStack(ModItems.MANUAL_PPM88.get());
             default -> ItemStack.EMPTY;
         };
     }
-
     public ItemStackHandler getItems() { return items; }
     public boolean isLocked() { return locked; }
     public boolean isLidOpen() { return lidOpen; }
@@ -163,6 +175,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
         }
         return true;
     }
+
     public boolean interactOpenCrate(Player player) {
         if (level == null) return false;
         ItemStack held = player.getMainHandItem();
