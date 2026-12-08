@@ -47,10 +47,11 @@ public class GasMaskArmorItem extends ArmorItem {
     public boolean isPbf() { return maskType == 0 || maskType == 2; }
     public boolean isGp4u() { return maskType == 3; }
     public boolean isKremniy() { return maskType == 6; }
+    public boolean isSangur() { return maskType == 7; }
 
     public int getMaxFilters() {
         if (isKremniy()) return 8;
-        if (isPbf()) return 2;
+        if (isPbf() || isSangur()) return 2;
         return 1;
     }
 
@@ -128,6 +129,14 @@ public class GasMaskArmorItem extends ArmorItem {
                         return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
                     }
                 } else {
+                    if (isSangur() != gf.isSangur()) {
+                        if (!level.isClientSide) {
+                            player.displayClientMessage(Component.literal(isSangur()
+                                    ? "В «Сангур-Е-2В» вставляются только оранжевые фильтры Сангур!"
+                                    : "Оранжевый фильтр Сангур подходит только для МБ-Т «Сангур-Е-2В»!").withStyle(ChatFormatting.RED), true);
+                        }
+                        return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
+                    }
                     if (isKremniy() != gf.isKremniy()) {
                         if (!level.isClientSide) {
                             player.displayClientMessage(Component.literal(isKremniy()
@@ -250,6 +259,7 @@ public class GasMaskArmorItem extends ArmorItem {
             if (!GasFilterItem.isUnsealed(f) || GasFilterItem.isExpired(f)) continue;
             boolean hasSock = f.getItem() instanceof GasFilterItem gf && gf.hasSock();
             int interval = inHazard ? (hasSock ? 2 : 1) : (hasSock ? 16 : 8);
+            if (isSangur()) interval *= 2;
             if (level.getGameTime() % interval == 0) {
                 GasFilterItem.setPurity(f, GasFilterItem.getPurity(f) - 1);
                 changed = true;
@@ -262,18 +272,17 @@ public class GasMaskArmorItem extends ArmorItem {
         if (level.getGameTime() % 60 == 0 && !hasActiveFilter(stack) && hasExpiredFilter(stack)) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 0.85F, 0.55F);
-            player.displayClientMessage(Component.literal("Тяжело дышать... Все фильтры в противогазе выработаны!").withStyle(ChatFormatting.RED), true);
-        }
-    }
-
-    @Override
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
-        List<ItemStack> installed = getInstalledFilters(stack);
-        int maxF = getMaxFilters();
-        if (isKremniy()) {
-            tooltip.add(Component.literal("Правая щёчная кассета: " + installed.size() + " / 8 фильтров").withStyle(ChatFormatting.GOLD));
-        }
+player.displayClientMessage(Component.literal("Тяжело дышать... Все фильтры в противогазе выработаны!").withStyle(ChatFormatting.RED), true);
+}
+}
+@Override
+@SuppressWarnings({"rawtypes", "unchecked"})
+public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
+List installed = getInstalledFilters(stack);
+int maxF = getMaxFilters();
+if (isKremniy()) {
+tooltip.add(Component.literal("Правая щёчная кассета: " + installed.size() + " / 8 фильтров").withStyle(ChatFormatting.GOLD));
+}
 if (installed.isEmpty()) {
 tooltip.add(Component.literal("Фильтры: не установлены (0/" + maxF + ")").withStyle(ChatFormatting.RED));
 } else if (installed.get(0).getItem() instanceof Rp6RegenCartridgeItem) {
@@ -317,12 +326,14 @@ return model;
 @Override
 public @Nullable String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
 return switch (maskType) {
-case 0, 2 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_layer_1.png";
+case 0 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_layer_1.png";
 case 1 -> "gniloygp5ckraft:textures/models/armor/gp5_layer_1.png";
+case 2 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_2_layer_1.png";
 case 3 -> "gniloygp5ckraft:textures/models/armor/gp4u_layer_1.png";
 case 4 -> "gniloygp5ckraft:textures/models/armor/shms_white_layer_1.png";
 case 5 -> "gniloygp5ckraft:textures/models/armor/pmg_nerekhta_layer_1.png";
-default -> "gniloygp5ckraft:textures/models/armor/kremniy_2bl_layer_1.png";
+case 6 -> "gniloygp5ckraft:textures/models/armor/kremniy_2bl_layer_1.png";
+default -> "gniloygp5ckraft:textures/models/armor/sangur_e2v_layer_1.png";
 };
 }
 }
