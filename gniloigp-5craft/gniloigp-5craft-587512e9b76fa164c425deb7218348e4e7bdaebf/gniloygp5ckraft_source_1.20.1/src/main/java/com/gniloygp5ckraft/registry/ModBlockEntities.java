@@ -22,6 +22,9 @@ public class ModBlockEntities {
                             ModBlocks.CRATE_GP4U.get(),
                             ModBlocks.CRATE_SHMS.get(),
                             ModBlocks.CRATE_NEREKHTA.get(),
-                            ModBlocks.CRATE_RP6.get()
+                            ModBlocks.CRATE_RP6.get(),
+                            ModBlocks.CRATE_PPM88_GREEN.get(),
+                            ModBlocks.CRATE_PPM88_YELLOW.get(),
+                            ModBlocks.CRATE_PPM88_WHITE.get()
                     ).build(null));
 }
