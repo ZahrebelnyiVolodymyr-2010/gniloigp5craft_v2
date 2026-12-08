@@ -48,6 +48,7 @@ public class GasMaskArmorItem extends ArmorItem {
     public boolean isGp4u() { return maskType == 3; }
     public boolean isKremniy() { return maskType == 6; }
     public boolean isSangur() { return maskType == 7; }
+    public boolean isPpm88() { return maskType == 8; }
 
     public int getMaxFilters() {
         if (isKremniy()) return 8;
@@ -79,7 +80,12 @@ public class GasMaskArmorItem extends ArmorItem {
         List<ItemStack> filters = getInstalledFilters(mask);
         if (filters.isEmpty()) return 0;
         ItemStack first = filters.get(0);
-        if (first.getItem() instanceof GasFilterItem gf && gf.isEo18k()) return 2;
+        if (first.getItem() instanceof GasFilterItem gf) {
+            if (gf.getTargetGasType() == 0) return 3;
+            if (gf.getTargetGasType() == 1) return 4;
+            if (gf.getTargetGasType() == 2) return 5;
+            if (gf.isEo18k()) return 2;
+        }
         return 1;
     }
 
@@ -104,6 +110,7 @@ public class GasMaskArmorItem extends ArmorItem {
         }
         return false;
     }
+
     @Override
     @SuppressWarnings({"rawtypes", "unchecked"})
     public InteractionResultHolder use(Level level, Player player, InteractionHand hand) {
@@ -186,18 +193,17 @@ public class GasMaskArmorItem extends ArmorItem {
                 if (!level.isClientSide) {
                     player.displayClientMessage(Component.literal("Фильтр извлечён (" + installed.size() + "/" + maxF + ").").withStyle(ChatFormatting.YELLOW), true);
                 }
-                return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
-            } else {
-                if (!level.isClientSide) {
-                    player.displayClientMessage(Component.literal("Возьмите подходящий фильтр во вторую руку и нажмите Shift + ПКМ.").withStyle(ChatFormatting.GRAY), true);
-                }
-                return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
-            }
-        }
-        return super.use(level, player, hand);
-    }
-
-    @Override
+return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
+} else {
+if (!level.isClientSide) {
+player.displayClientMessage(Component.literal("Возьмите подходящий фильтр во вторую руку и нажмите Shift + ПКМ.").withStyle(ChatFormatting.GRAY), true);
+}
+return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
+}
+}
+return super.use(level, player, hand);
+}
+     @Override
     public void onArmorTick(ItemStack stack, Level level, Player player) {
         if (level.isClientSide) return;
         List<ItemStack> filters = getInstalledFilters(stack);
@@ -271,70 +277,75 @@ public class GasMaskArmorItem extends ArmorItem {
         if (level.getGameTime() % 60 == 0 && !hasActiveFilter(stack) && hasExpiredFilter(stack)) {
             level.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 0.85F, 0.55F);
-player.displayClientMessage(Component.literal("Тяжело дышать... Все фильтры в противогазе выработаны!").withStyle(ChatFormatting.RED), true);
-}
-}
-@Override
-@SuppressWarnings({"rawtypes", "unchecked"})
-public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
-List installed = getInstalledFilters(stack);
-int maxF = getMaxFilters();
-if (isKremniy()) {
-tooltip.add(Component.literal("Правая щёчная кассета: " + installed.size() + " / 8 фильтров").withStyle(ChatFormatting.GOLD));
-}
-if (installed.isEmpty()) {
-tooltip.add(Component.literal("Фильтры: не установлены (0/" + maxF + ")").withStyle(ChatFormatting.RED));
-} else if (((ItemStack) installed.get(0)).getItem() instanceof Rp6RegenCartridgeItem) {
-ItemStack firstF = (ItemStack) installed.get(0);
-int sec = Rp6RegenCartridgeItem.getOxygenLeft(firstF) / 20;
-if (Rp6RegenCartridgeItem.isActivated(firstF) && sec != 0) {
-tooltip.add(Component.literal("Подключён РП-6 (Акваланг): " + (sec / 60) + " мин " + (sec % 60) + " сек").withStyle(ChatFormatting.AQUA));
-} else {
-tooltip.add(Component.literal("РП-6 ВЫРАБОТАН / НЕ ЗАПУЩЕН — ОПАСНОСТЬ УДУШЬЯ!").withStyle(ChatFormatting.DARK_RED));
-}
-} else {
-int activeCount = 0;
-for (Object obj : installed) {
-ItemStack f = (ItemStack) obj;
-if (!GasFilterItem.isExpired(f)) activeCount++;
-}
-if (activeCount != 0) {
-tooltip.add(Component.literal("Рабочих фильтров: " + activeCount + "/" + maxF).withStyle(ChatFormatting.GREEN));
-} else {
-tooltip.add(Component.literal("Внимание: все фильтры выработаны!").withStyle(ChatFormatting.DARK_RED));
-}
-}
-if (hasOzkHood) {
-tooltip.add(Component.literal("Совмещён с накидкой ОЗК (полная защита головы)").withStyle(ChatFormatting.DARK_GREEN));
-}
-tooltip.add(Component.literal("Shift + ПКМ (фильтр во 2-й руке) — заложить / вынуть").withStyle(ChatFormatting.GRAY));
-}
-@Override
-public void initializeClient(Consumer consumer) {
-consumer.accept(new IClientItemExtensions() {
-private GasMaskModel model;
-@Override
-@SuppressWarnings("rawtypes")
-public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel original) {
-if (model == null) {
-model = new GasMaskModel(Minecraft.getInstance().getEntityModels().bakeLayer(GasMaskModel.LAYER_LOCATION));
-}
-model.setupMaskState(maskType, hasOzkHood, getFilterColor(itemStack), getInstalledFilters(itemStack).size());
-return model;
-}
-});
-}
-@Override
-public @Nullable String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
-return switch (maskType) {
-case 0 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_layer_1.png";
-case 1 -> "gniloygp5ckraft:textures/models/armor/gp5_layer_1.png";
-case 2 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_2_layer_1.png";
-case 3 -> "gniloygp5ckraft:textures/models/armor/gp4u_layer_1.png";
-case 4 -> "gniloygp5ckraft:textures/models/armor/shms_white_layer_1.png";
-case 5 -> "gniloygp5ckraft:textures/models/armor/pmg_nerekhta_layer_1.png";
-case 6 -> "gniloygp5ckraft:textures/models/armor/kremniy_2bl_layer_1.png";
-default -> "gniloygp5ckraft:textures/models/armor/sangur_e2v_layer_1.png";
-};
-}
+            player.displayClientMessage(Component.literal("Тяжело дышать... Все фильтры в противогазе выработаны!").withStyle(ChatFormatting.RED), true);
+        }
+    }
+
+    @Override
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
+        List installed = getInstalledFilters(stack);
+        int maxF = getMaxFilters();
+        if (isKremniy()) {
+            tooltip.add(Component.literal("Правая щёчная кассета: " + installed.size() + " / 8 фильтров").withStyle(ChatFormatting.GOLD));
+        }
+        if (installed.isEmpty()) {
+            tooltip.add(Component.literal("Фильтры: не установлены (0/" + maxF + ")").withStyle(ChatFormatting.RED));
+        } else if (((ItemStack) installed.get(0)).getItem() instanceof Rp6RegenCartridgeItem) {
+            ItemStack firstF = (ItemStack) installed.get(0);
+            int sec = Rp6RegenCartridgeItem.getOxygenLeft(firstF) / 20;
+            if (Rp6RegenCartridgeItem.isActivated(firstF) && sec != 0) {
+                tooltip.add(Component.literal("Подключён РП-6 (Акваланг): " + (sec / 60) + " мин " + (sec % 60) + " сек").withStyle(ChatFormatting.AQUA));
+            } else {
+                tooltip.add(Component.literal("РП-6 ВЫРАБОТАН / НЕ ЗАПУЩЕН — ОПАСНОСТЬ УДУШЬЯ!").withStyle(ChatFormatting.DARK_RED));
+            }
+        } else {
+            int activeCount = 0;
+            for (Object obj : installed) {
+                ItemStack f = (ItemStack) obj;
+                if (!GasFilterItem.isExpired(f)) activeCount++;
+            }
+            if (activeCount != 0) {
+                tooltip.add(Component.literal("Рабочих фильтров: " + activeCount + "/" + maxF).withStyle(ChatFormatting.GREEN));
+            } else {
+                tooltip.add(Component.literal("Внимание: все фильтры выработаны!").withStyle(ChatFormatting.DARK_RED));
+            }
+        }
+        if (hasOzkHood) {
+            tooltip.add(Component.literal("Совмещён с накидкой ОЗК (полная защита головы)").withStyle(ChatFormatting.DARK_GREEN));
+        }
+        tooltip.add(Component.literal("Shift + ПКМ (фильтр во 2-й руке) — заложить / вынуть").withStyle(ChatFormatting.GRAY));
+    }
+
+    @Override
+    public void initializeClient(Consumer consumer) {
+        consumer.accept(new IClientItemExtensions() {
+            private GasMaskModel model;
+
+            @Override
+            @SuppressWarnings("rawtypes")
+            public @NotNull HumanoidModel getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel original) {
+                if (model == null) {
+                    model = new GasMaskModel(Minecraft.getInstance().getEntityModels().bakeLayer(GasMaskModel.LAYER_LOCATION));
+                }
+                model.setupMaskState(maskType, hasOzkHood, getFilterColor(itemStack), getInstalledFilters(itemStack).size());
+                return model;
+            }
+        });
+    }
+
+    @Override
+    public @Nullable String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
+        return switch (maskType) {
+            case 0 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_layer_1.png";
+            case 1 -> "gniloygp5ckraft:textures/models/armor/gp5_layer_1.png";
+            case 2 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_2_layer_1.png";
+            case 3 -> "gniloygp5ckraft:textures/models/armor/gp4u_layer_1.png";
+            case 4 -> "gniloygp5ckraft:textures/models/armor/shms_white_layer_1.png";
+            case 5 -> "gniloygp5ckraft:textures/models/armor/pmg_nerekhta_layer_1.png";
+            case 6 -> "gniloygp5ckraft:textures/models/armor/kremniy_2bl_layer_1.png";
+            case 7 -> "gniloygp5ckraft:textures/models/armor/sangur_e2v_layer_1.png";
+            default -> "gniloygp5ckraft:textures/models/armor/ppm88_layer_1.png";
+        };
+    }
 }
