@@ -19,8 +19,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class GasFilterItem extends Item {
-    public static final int MAX_PURITY = 3600;
-
+    public static final int MAX_PURITY = 1200;
     private final boolean pbfFilter;
     private final boolean eo18k;
     private final boolean sock;
@@ -52,26 +51,28 @@ public class GasFilterItem extends Item {
     public boolean isSangur() { return sangur; }
 
     public int getMaxPurity() {
-        return sangur ? (MAX_PURITY * 2) : MAX_PURITY;
+        if (sangur) return MAX_PURITY * 2;
+        return MAX_PURITY;
     }
 
     public static boolean isUnsealed(ItemStack stack) {
+        if (stack.getItem() instanceof GasFilterItem gf && (gf.pbfFilter || gf.kremniy || gf.sangur)) return true;
         return stack.hasTag() && stack.getTag().getBoolean("Unsealed");
     }
 
     public static int getPurity(ItemStack stack) {
         int max = (stack.getItem() instanceof GasFilterItem gf) ? gf.getMaxPurity() : MAX_PURITY;
         if (!stack.hasTag() || !stack.getTag().contains("Purity")) return max;
-        return Math.max(0, Math.min(max, stack.getTag().getInt("Purity")));
+        return Math.max(0, stack.getTag().getInt("Purity"));
     }
 
-    public static void setPurity(ItemStack stack, int value) {
+    public static void setPurity(ItemStack stack, int purity) {
         int max = (stack.getItem() instanceof GasFilterItem gf) ? gf.getMaxPurity() : MAX_PURITY;
-        stack.getOrCreateTag().putInt("Purity", Math.max(0, Math.min(max, value)));
+        stack.getOrCreateTag().putInt("Purity", Math.max(0, Math.min(max, purity)));
     }
 
     public static boolean isExpired(ItemStack stack) {
-        return isUnsealed(stack) && getPurity(stack) <= 0;
+        return getPurity(stack) <= 0;
     }
 
     @Override
@@ -85,17 +86,20 @@ public class GasFilterItem extends Item {
     }
 
     @Override
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    public InteractionResultHolder use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) {
-                int max = getMaxPurity();
-                int pct = (getPurity(stack) * 100) / max;
-                String msg = !isUnsealed(stack) ? "Пломба цела — фильтр герметичен."
-                        : (pct == 0 ? "Запах гари и сырости! Фильтр полностью выработан."
-                        : "Фильтр вскрыт. Остаток ресурса: " + pct + "%");
-                player.displayClientMessage(Component.literal(msg).withStyle(ChatFormatting.YELLOW), true);
+                int pct = (getPurity(stack) * 100) / getMaxPurity();
+                if (!isUnsealed(stack)) {
+                    player.displayClientMessage(Component.literal("Заводская пробка на месте — фильтр герметичен.").withStyle(ChatFormatting.GREEN), true);
+                } else if (pct > 50) {
+                    player.displayClientMessage(Component.literal("Запах чистого активированного угля (ресурс " + pct + "%).").withStyle(ChatFormatting.GREEN), true);
+                } else if (pct > 0) {
+                    player.displayClientMessage(Component.literal("Слабый химический привкус (ресурс " + pct + "%).").withStyle(ChatFormatting.YELLOW), true);
+                } else {
+                    player.displayClientMessage(Component.literal("Воняет гарью и пробитой шихтой! Фильтр выработан!").withStyle(ChatFormatting.RED), true);
+                }
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
@@ -113,9 +117,9 @@ public class GasFilterItem extends Item {
             tag.putBoolean("Unsealed", true);
             tag.putInt("Purity", getMaxPurity());
             level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
-                    SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.85F, 0.7F);
+                    SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.9F, 0.7F);
             if (entity instanceof Player p && !level.isClientSide) {
-                p.displayClientMessage(Component.literal("Вы сорвали пломбу и заглушку с фильтра!").withStyle(ChatFormatting.GREEN), true);
+                p.displayClientMessage(Component.literal("Вы сорвали заводскую пломбу с фильтра!").withStyle(ChatFormatting.YELLOW), true);
             }
         }
         return stack;
@@ -124,19 +128,20 @@ public class GasFilterItem extends Item {
     @Override
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
-        int max = getMaxPurity();
-        int pct = (getPurity(stack) * 100) / max;
+        int pct = (getPurity(stack) * 100) / getMaxPurity();
         if (!isUnsealed(stack)) {
-            tooltip.add(Component.literal("Пломба: ЦЕЛА (удерживайте ПКМ для вскрытия)").withStyle(ChatFormatting.RED));
-        } else if (pct == 0) {
-            tooltip.add(Component.literal("Состояние: ВЫРАБОТАН (0%)").withStyle(ChatFormatting.DARK_RED));
+            tooltip.add(Component.literal("Запечатан (удерживайте ПКМ, чтобы сорвать пломбу)").withStyle(ChatFormatting.RED));
+        } else if (pct > 0) {
+            tooltip.add(Component.literal("Вскрыт | Чистота шихты: " + pct + "%").withStyle(ChatFormatting.GREEN));
         } else {
-            tooltip.add(Component.literal("Состояние: Вскрыт (" + pct + "%)").withStyle(ChatFormatting.GREEN));
+            tooltip.add(Component.literal("ВЫРАБОТАН (0%) — замените фильтр!").withStyle(ChatFormatting.DARK_RED));
         }
         if (sangur) {
-            tooltip.add(Component.literal("Оранжевые соты: для МБ-Т «Сангур-Е-2В» (ресурс ×2)").withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.literal("Оранжевые соты: только для МБ-Т «Сангур-Е-2В» (ресурс ×2)").withStyle(ChatFormatting.GOLD));
         } else if (kremniy) {
-            tooltip.add(Component.literal("Щёчный модуль для кассеты «Кремний-2БЛ»").withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.literal("Только для правой щёчной кассеты «Кремний-2БЛ»").withStyle(ChatFormatting.GOLD));
+        } else if (pbfFilter) {
+            tooltip.add(Component.literal("Щёчный фильтр для ПБФ «Хомяк»").withStyle(ChatFormatting.AQUA));
         }
         tooltip.add(Component.literal("Shift + ПКМ — проверить по запаху").withStyle(ChatFormatting.GRAY));
     }
