@@ -90,6 +90,11 @@ public class SuperSusEntity extends AbstractVillager {
                 8, 10, 0.05F
         ));
         offers.add(new MerchantOffer(
+                new ItemStack(ModItems.KREMNIY_2BL.get(), 1),
+                new ItemStack(ModItems.UPGRADE_CARD_2.get(), 1),
+                8, 15, 0.05F
+        ));
+        offers.add(new MerchantOffer(
                 new ItemStack(Items.EMERALD, 4),
                 new ItemStack(ModItems.FILTER_KREMNIY.get(), 2),
                 16, 5, 0.05F
