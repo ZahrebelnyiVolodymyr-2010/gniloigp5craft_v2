@@ -80,11 +80,6 @@ public static final RegistryObject RP6_CARTRIDGE = ITEMS.register("rp6_cartridge
 () -> new Rp6RegenCartridgeItem(new Item.Properties()));
 public static final RegistryObject FILTER_SOCK = ITEMS.register("filter_sock",
 () -> new Item(new Item.Properties().stacksTo(16)));
-```
-
-Часть 2:
-
-```java
 public static final RegistryObject AI2_MEDKIT = ITEMS.register("ai2_medkit",
 () -> new Ai2MedkitItem(new Item.Properties(), false));
 public static final RegistryObject AI2_MEDKIT_FULL = ITEMS.register("ai2_medkit_full",
