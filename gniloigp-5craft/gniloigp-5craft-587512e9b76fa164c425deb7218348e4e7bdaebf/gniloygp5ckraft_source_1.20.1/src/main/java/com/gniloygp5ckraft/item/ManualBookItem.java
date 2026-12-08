@@ -53,10 +53,10 @@ public class ManualBookItem extends Item {
             case 4 -> "Формуляр к противогазу ПМГ «Нерехта»";
             case 5 -> "Секретный протокол НИИ «Пидор-Ас»: Кремний-2БЛ";
             case 6 -> "Секретный формуляр НИИ «Взрывной Пердак 2»: РП-6";
-            default -> "Секретный протокол НИИ «Тере-Бень»: МБ-Т «Сангур-Е-2В»";
+            case 7 -> "Секретный протокол НИИ «Тере-Бень»: МБ-Т «Сангур-Е-2В»";
+            default -> "Секретный протокол НИИ «Воздух»: ППМ-88";
         };
         tooltip.add(Component.literal(sub).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal("ПКМ — открыть формуляр с картинками").withStyle(ChatFormatting.GRAY));
     }
 }
-
