@@ -206,8 +206,8 @@ bk_ic = [[(155,162,170,255) if ((y==1 and x in range(5,11)) or (y in range(2,5) 
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/bag_kremniy.png", bk_ic)
 make_model("bag_kremniy", "bag_kremniy")
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/bag_5_layer_1.png", [[(140,145,152,255) if (y in range(20,32) and x in range(16,40) and (x-16) in (y-20,y-19,39-y,38-y)) else ((35,38,42,255) if (y in range(25,32) and x in range(28,33) and (x in (28,32) or y in (25,31))) else ((34,38,44,255) if (y in range(25,32) and x in range(28,33)) else _T)) for x in range(64)] for y in range(32)])
-mk_ic = [[_T if (x in (0,1,14,15) or y in (0,15)) else ((35,38,42,255) if (x in (2,13) or y in (1,14)) else ((165,210,225,255) if (y in (6,7) and x in (6,9)) else ((215,190,105,255) if (y in (8,9,10) and x in (4,5)) else ((28,30,3
-4,255) if (y in range(4,12) and x in range(5,11)) else (42,46,54,255))))) for x in range(16)] for y in range(16)]
+mk_ic = [[_T if (x in (0,1,14,15) or y in (0,15)) else ((35,38,42,255) if (x in (2,13) or y in (1,14)) else ((165,210,225,255) if (y in (6,7) and x in (6,9)) else ((215,190,105
+,255) if (y in (8,9,10) and x in (4,5)) else ((28,30,34,255) if (y in range(4,12) and x in range(5,11)) else (42,46,54,255))))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/manual_kremniy.png", mk_ic)
 make_model("manual_kremniy", "manual_kremniy")
 mr_ic = [[_T if (x in (0,1,14,15) or y in (0,15)) else ((35,38,42,255) if (x in (2,13) or y in (1,14)) else ((238,240,245,255) if (y==4 and x in (7,8)) else ((212,178,80,255) if (y in range(5,12) and x in range(6,10)) else (165,135,52,255)))) for x in range(16)] for y in range(16)]
