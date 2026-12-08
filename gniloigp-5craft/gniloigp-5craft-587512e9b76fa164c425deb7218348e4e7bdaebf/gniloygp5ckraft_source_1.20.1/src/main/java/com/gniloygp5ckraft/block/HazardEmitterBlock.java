@@ -3,6 +3,7 @@ package com.gniloygp5ckraft.block;
 import com.gniloygp5ckraft.item.GasFilterItem;
 import com.gniloygp5ckraft.item.GasMaskArmorItem;
 import com.gniloygp5ckraft.item.OzkArmorItem;
+import com.gniloygp5ckraft.item.Rp6RegenCartridgeItem;
 import com.gniloygp5ckraft.registry.ModEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -19,12 +20,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.items.ItemStackHandler;
 
 import java.util.List;
 
 public class HazardEmitterBlock extends Block {
-    // 0=Хлор(R15), 1=Слезоточивый(R15), 2=Зарин(R15), 3=Урановая руда(20x20), 4=Обогащенный уран(30x30)
     private final int hazardKind;
 
     public HazardEmitterBlock(Properties properties, int hazardKind) {
@@ -64,35 +63,45 @@ public class HazardEmitterBlock extends Block {
         ItemStack helmet = target.getItemBySlot(EquipmentSlot.HEAD);
         boolean protectedByMask = false;
 
-        if (helmet.getItem() instanceof GasMaskArmorItem gm && helmet.hasTag() && helmet.getTag().contains("Filters")) {
-            ItemStackHandler handler = new ItemStackHandler(2);
-            handler.deserializeNBT(helmet.getTag().getCompound("Filters"));
+        if (helmet.getItem() instanceof GasMaskArmorItem gm) {
+            List<ItemStack> filters = GasMaskArmorItem.getInstalledFilters(helmet);
             int needed = (gm.getMaskType() == 0 || gm.getMaskType() == 2) ? 2 : 1;
-            boolean ok = true;
-            boolean changed = false;
-
-            for (int i = 0; i < needed; i++) {
-                ItemStack f = handler.getStackInSlot(i);
-                if (f.isEmpty() || !(f.getItem() instanceof GasFilterItem gf) || !GasFilterItem.isUnsealed(f)) {
-                    ok = false;
-                    break;
+            if (filters.size() >= needed) {
+                boolean ok = true;
+                boolean changed = false;
+                for (int i = 0; i < needed; i++) {
+                    ItemStack f = filters.get(i);
+                    if (f.getItem() instanceof Rp6RegenCartridgeItem) {
+                        if (!Rp6RegenCartridgeItem.isActivated(f) || Rp6RegenCartridgeItem.getOxygenLeft(f) == 0) {
+                            ok = false;
+                            break;
+                        }
+                        continue;
+                    }
+                    if (!(f.getItem() instanceof GasFilterItem gf) || !GasFilterItem.isUnsealed(f)) {
+                        ok = false;
+                        break;
+                    }
+                    if (gf.getTargetGasType() != -1 && gf.getTargetGasType() != hazardKind) {
+                        ok = false;
+                        break;
+                    }
+                    int purity = GasFilterItem.getPurity(f);
+                    if (purity == 0) {
+                        ok = false;
+                        break;
+                    }
+                    int interval = gf.hasSock() ? 40 : 20;
+                    if (target.tickCount % interval == 0) {
+                        GasFilterItem.setPurity(f, purity - 1);
+                        changed = true;
+                    }
                 }
-                int purity = GasFilterItem.getPurity(f);
-                if (purity == 0) {
-                    ok = false;
-                    break;
+                if (changed) {
+                    GasMaskArmorItem.saveInstalledFilters(helmet, filters);
                 }
-                int interval = gf.hasSock() ? 40 : 20;
-                if (target.tickCount % interval == 0) {
-                    GasFilterItem.setPurity(f, purity - 1);
-                    handler.setStackInSlot(i, f);
-                    changed = true;
-                }
+                protectedByMask = ok;
             }
-            if (changed) {
-                helmet.getTag().put("Filters", handler.serializeNBT());
-            }
-            protectedByMask = ok;
         }
 
         CompoundTag data = target.getPersistentData();
@@ -103,7 +112,6 @@ public class HazardEmitterBlock extends Block {
             return;
         }
 
-        // Постепенное ухудшение состояния внутри невидимого газа
         buildup += 10;
         data.putInt("InvisGasBuildup", buildup);
 
@@ -114,7 +122,6 @@ public class HazardEmitterBlock extends Block {
             if (hazardKind == 1) target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
             else target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
         } else if (buildup >= 60) {
-            // Накладывается длительный эффект «Отравление газами», который остаётся даже после выхода из зоны!
             int duration = (hazardKind == 2) ? 900 : 600;
             target.addEffect(new MobEffectInstance(ModEffects.GAS_POISONING.get(), duration, hazardKind == 2 ? 1 : 0));
             if (hazardKind == 1) target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
@@ -138,20 +145,16 @@ public class HazardEmitterBlock extends Block {
         int radDose = data.getInt("RadExposureDose");
 
         if (fullSuit) {
-            // В защитном костюме ОЗК доза копится медленно, но при долгом нахождении всё равно пробивает лучевую болезнь!
-            radDose += isEnriched ? 6 : 3;
+            radDose += isEnriched ? 2 : 1;
             data.putInt("RadExposureDose", radDose);
-
-            if (radDose >= 180) {
+            if (radDose >= 3600) {
                 target.addEffect(new MobEffectInstance(ModEffects.RADIATION_SICKNESS.get(), 2400, 0));
             }
         } else {
-            // Без полной защиты ОЗК сразу идёт облучение и быстрый переход в лучевую болезнь
-            radDose += isEnriched ? 25 : 12;
+            radDose += isEnriched ? 5 : 3;
             data.putInt("RadExposureDose", radDose);
             target.addEffect(new MobEffectInstance(ModEffects.RADIATION.get(), 200, isEnriched ? 1 : 0));
-
-            if (radDose >= 120) {
+            if (radDose >= 3600) {
                 target.addEffect(new MobEffectInstance(ModEffects.RADIATION_SICKNESS.get(), 2400, isEnriched ? 1 : 0));
             }
         }
