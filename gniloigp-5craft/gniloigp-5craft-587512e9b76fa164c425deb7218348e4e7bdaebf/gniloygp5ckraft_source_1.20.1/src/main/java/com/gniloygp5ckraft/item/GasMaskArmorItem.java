@@ -44,14 +44,14 @@ public class GasMaskArmorItem extends ArmorItem {
 
     public int getMaskType() { return maskType; }
     public boolean hasOzkHood() { return hasOzkHood; }
-    public boolean isPbf() { return maskType == 0 || maskType == 2 || maskType == 7; }
+    public boolean isPbf() { return maskType == 0 || maskType == 2; }
     public boolean isGp4u() { return maskType == 3; }
     public boolean isKremniy() { return maskType == 6; }
     public boolean isSangur() { return maskType == 7; }
 
     public int getMaxFilters() {
         if (isKremniy()) return 8;
-        if (isPbf()) return 2;
+        if (isPbf() || isSangur()) return 2;
         return 1;
     }
 
@@ -104,7 +104,7 @@ public class GasMaskArmorItem extends ArmorItem {
         }
         return false;
     }
-        @Override
+    @Override
     @SuppressWarnings({"rawtypes", "unchecked"})
     public InteractionResultHolder use(Level level, Player player, InteractionHand hand) {
         ItemStack mask = player.getItemInHand(hand);
@@ -129,6 +129,14 @@ public class GasMaskArmorItem extends ArmorItem {
                         return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
                     }
                 } else {
+                    if (isSangur() != gf.isSangur()) {
+                        if (!level.isClientSide) {
+                            player.displayClientMessage(Component.literal(isSangur()
+                                    ? "В МБ-Т «Сангур-Е-2В» подходят только оранжевые щёчные фильтры «Сангур»!"
+                                    : "Оранжевый фильтр «Сангур» предназначен только для МБ-Т «Сангур-Е-2В»!").withStyle(ChatFormatting.RED), true);
+                        }
+                        return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
+                    }
                     if (isKremniy() != gf.isKremniy()) {
                         if (!level.isClientSide) {
                             player.displayClientMessage(Component.literal(isKremniy()
@@ -137,10 +145,10 @@ public class GasMaskArmorItem extends ArmorItem {
                         }
                         return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
                     }
-                    if (isPbf() != gf.isPbf()) {
+                    if (isPbf() != (gf.isPbf() && !gf.isSangur())) {
                         if (!level.isClientSide) {
                             player.displayClientMessage(Component.literal(isPbf()
-                                    ? "Сюда устанавливаются только щёчные фильтры!"
+                                    ? "В ПБФ «Хомяк» устанавливаются только щёчные фильтры!"
                                     : "Щёчный фильтр не подходит к резьбе этого противогаза!").withStyle(ChatFormatting.RED), true);
                         }
                         return InteractionResultHolder.sidedSuccess(mask, level.isClientSide());
@@ -191,72 +199,78 @@ public class GasMaskArmorItem extends ArmorItem {
 
     @Override
     public void onArmorTick(ItemStack stack, Level level, Player player) {
-if (level.isClientSide) return;
-List filters = getInstalledFilters(stack);
-if (filters.isEmpty()) return;
-ItemStack first = filters.get(0);
-if (first.getItem() instanceof Rp6RegenCartridgeItem) {
-boolean changed = false;
-if (Rp6RegenCartridgeItem.isWaterBomb(first)) {
-int bt = Rp6RegenCartridgeItem.getBombTimer(first) - 1;
-if (bt <= 0) {
-filters.clear();
-saveInstalledFilters(stack, filters);
-Rp6RegenCartridgeItem.explodeRp6(level, player.getX(), player.getY(), player.getZ());
-return;
-} else {
-first.getOrCreateTag().putInt("Rp6BombTimer", bt);
-changed = true;
-}
-}
-if (Rp6RegenCartridgeItem.isActivated(first)) {
-int ox = Rp6RegenCartridgeItem.getOxygenLeft(first);
-if (ox != 0) {
-Rp6RegenCartridgeItem.setOxygenLeft(first, ox - 1);
-changed = true;
-player.setAirSupply(player.getMaxAirSupply());
-if (player.isUnderWater()) {
-player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 40, 0, true, false, false));
-}
-if (ox == 600) {
-player.displayClientMessage(Component.literal("ВНИМАНИЕ: В РП-6 осталось кислорода на 30 секунд!").withStyle(ChatFormatting.GOLD), true);
-}
-} else {
-player.setAirSupply(0);
-if (level.getGameTime() % 15 == 0) {
-player.hurt(level.damageSources().drown(), 2.0F);
-player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, true, false, false));
-level.playSound(null, player.getX(), player.getY(), player.getZ(),
-SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 1.0F, 0.5F);
-player.displayClientMessage(Component.literal("РЕЗКОЕ УДУШЬЕ! РП-6 выработан — СРОЧНО СНИМИТЕ ПРОТИВОГАЗ!").withStyle(ChatFormatting.DARK_RED), true);
-}
-}
-} else {
-player.setAirSupply(0);
-if (level.getGameTime() % 20 == 0) {
-player.hurt(level.damageSources().drown(), 1.5F);
-player.displayClientMessage(Component.literal("РП-6 не запущен! Вы задыхаетесь в замкнутом контуре — снимите маску!").withStyle(ChatFormatting.RED), true);
-}
-}
-if (changed) saveInstalledFilters(stack, filters);
-return;
-}
-boolean inHazard = player.hasEffect(ModEffects.GAS_POISONING.get()) || player.hasEffect(ModEffects.RADIATION.get());
-boolean changed = false;
-for (ItemStack f : filters) {
-if (!GasFilterItem.isUnsealed(f) || GasFilterItem.isExpired(f)) continue;
-boolean hasSock = f.getItem() instanceof GasFilterItem gf && gf.hasSock();
-int interval = inHazard ? (hasSock ? 2 : 1) : (hasSock ? 16 : 8);
-if (level.getGameTime() % interval == 0) {
-GasFilterItem.setPurity(f, GasFilterItem.getPurity(f) - 1);
-changed = true;
-}
-if (isKremniy()) break;
-}
-if (changed) saveInstalledFilters(stack, filters);
-if (level.getGameTime() % 60 == 0 && !hasActiveFilter(stack) && hasExpiredFilter(stack)) {
-level.playSound(null, player.getX(), player.getY(), player.getZ(),
-SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 0.85F, 0.55F);
+        if (level.isClientSide) return;
+        List<ItemStack> filters = getInstalledFilters(stack);
+        if (filters.isEmpty()) return;
+
+        ItemStack first = filters.get(0);
+        if (first.getItem() instanceof Rp6RegenCartridgeItem) {
+            boolean changed = false;
+            if (Rp6RegenCartridgeItem.isWaterBomb(first)) {
+                int bt = Rp6RegenCartridgeItem.getBombTimer(first) - 1;
+                if (bt <= 0) {
+                    filters.clear();
+                    saveInstalledFilters(stack, filters);
+                    Rp6RegenCartridgeItem.explodeRp6(level, player.getX(), player.getY(), player.getZ());
+                    return;
+                } else {
+                    first.getOrCreateTag().putInt("Rp6BombTimer", bt);
+                    changed = true;
+                }
+            }
+
+            if (Rp6RegenCartridgeItem.isActivated(first)) {
+                int ox = Rp6RegenCartridgeItem.getOxygenLeft(first);
+                if (ox != 0) {
+                    Rp6RegenCartridgeItem.setOxygenLeft(first, ox - 1);
+                    changed = true;
+                    player.setAirSupply(player.getMaxAirSupply());
+                    if (player.isUnderWater()) {
+                        player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 40, 0, true, false, false));
+                    }
+                    if (ox == 600) {
+                        player.displayClientMessage(Component.literal("ВНИМАНИЕ: В РП-6 осталось кислорода на 30 секунд!").withStyle(ChatFormatting.GOLD), true);
+                    }
+                } else {
+                    player.setAirSupply(0);
+                    if (level.getGameTime() % 15 == 0) {
+                        player.hurt(level.damageSources().drown(), 2.0F);
+                        player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0, true, false, false));
+                        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                                SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 1.0F, 0.5F);
+                        player.displayClientMessage(Component.literal("РЕЗКОЕ УДУШЬЕ! РП-6 выработан — СРОЧНО СНИМИТЕ ПРОТИВОГАЗ!").withStyle(ChatFormatting.DARK_RED), true);
+                    }
+                }
+            } else {
+                player.setAirSupply(0);
+                if (level.getGameTime() % 20 == 0) {
+                    player.hurt(level.damageSources().drown(), 1.5F);
+                    player.displayClientMessage(Component.literal("РП-6 не запущен! Вы задыхаетесь в замкнутом контуре — снимите маску!").withStyle(ChatFormatting.RED), true);
+                }
+            }
+            if (changed) saveInstalledFilters(stack, filters);
+            return;
+        }
+
+        boolean inHazard = player.hasEffect(ModEffects.GAS_POISONING.get()) || player.hasEffect(ModEffects.RADIATION.get());
+        boolean changed = false;
+
+        for (ItemStack f : filters) {
+            if (!GasFilterItem.isUnsealed(f) || GasFilterItem.isExpired(f)) continue;
+            boolean hasSock = f.getItem() instanceof GasFilterItem gf && gf.hasSock();
+            int interval = inHazard ? (hasSock ? 2 : 1) : (hasSock ? 16 : 8);
+            if (level.getGameTime() % interval == 0) {
+                GasFilterItem.setPurity(f, GasFilterItem.getPurity(f) - 1);
+                changed = true;
+            }
+            if (isKremniy()) break;
+        }
+
+        if (changed) saveInstalledFilters(stack, filters);
+
+        if (level.getGameTime() % 60 == 0 && !hasActiveFilter(stack) && hasExpiredFilter(stack)) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.PLAYER_BREATH, SoundSource.PLAYERS, 0.85F, 0.55F);
 player.displayClientMessage(Component.literal("Тяжело дышать... Все фильтры в противогазе выработаны!").withStyle(ChatFormatting.RED), true);
 }
 }
@@ -317,8 +331,8 @@ case 2 -> "gniloygp5ckraft:textures/models/armor/pbf_hamster_2_layer_1.png";
 case 3 -> "gniloygp5ckraft:textures/models/armor/gp4u_layer_1.png";
 case 4 -> "gniloygp5ckraft:textures/models/armor/shms_white_layer_1.png";
 case 5 -> "gniloygp5ckraft:textures/models/armor/pmg_nerekhta_layer_1.png";
-case 7 -> "gniloygp5ckraft:textures/models/armor/sangur_e2v_layer_1.png";
-default -> "gniloygp5ckraft:textures/models/armor/kremniy_2bl_layer_1.png";
+case 6 -> "gniloygp5ckraft:textures/models/armor/kremniy_2bl_layer_1.png";
+default -> "gniloygp5ckraft:textures/models/armor/sangur_e2v_layer_1.png";
 };
 }
 }
