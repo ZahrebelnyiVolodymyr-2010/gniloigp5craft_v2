@@ -1,6 +1,7 @@
 package com.gniloygp5ckraft.block;
 
 import com.gniloygp5ckraft.blockentity.GasMaskCrateBlockEntity;
+import com.gniloygp5ckraft.item.UpgradeCardItem;
 import com.gniloygp5ckraft.menu.CrateLockMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,7 +32,6 @@ import org.jetbrains.annotations.Nullable;
 public class GasMaskCrateBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE = Block.box(0.0D, 0.0D, 0.0D, 16.0D, 14.0D, 16.0D);
-    // -1 = пустой, 0 = ПБФ Хомяк, 1 = ГП-5, 2 = ПБФ Хомяк 2, 3 = ГП-4у, 4 = ШМС, 5 = ПМГ Нерехта
     private final int crateType;
 
     public GasMaskCrateBlock(Properties properties, int crateType) {
@@ -74,6 +74,10 @@ public class GasMaskCrateBlock extends BaseEntityBlock {
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
         if (!(level.getBlockEntity(pos) instanceof GasMaskCrateBlockEntity crate)) return InteractionResult.PASS;
 
+        if (player.getMainHandItem().getItem() instanceof UpgradeCardItem) {
+            return InteractionResult.PASS;
+        }
+
         if (!level.isClientSide) {
             if (player.isShiftKeyDown() && crate.isLidOpen()) {
                 crate.closeAndLock();
@@ -97,7 +101,6 @@ public class GasMaskCrateBlock extends BaseEntityBlock {
                 return InteractionResult.SUCCESS;
             }
 
-            // Ящик открыт: взаимодействуем со слоями, пергаментной бумагой и книжицей-инструкцией
             if (crate.interactOpenCrate(player)) {
                 return InteractionResult.SUCCESS;
             }
