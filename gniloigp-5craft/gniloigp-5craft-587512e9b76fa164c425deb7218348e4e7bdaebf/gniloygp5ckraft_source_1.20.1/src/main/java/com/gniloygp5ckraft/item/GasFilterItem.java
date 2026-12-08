@@ -25,22 +25,28 @@ public class GasFilterItem extends Item {
     private final boolean sock;
     private final boolean kremniy;
     private final boolean sangur;
+    private final int targetGasType; // -1 = любой газ, 0 = Хлор (зелёный), 1 = Слезоточивый (жёлтый), 2 = Зарин (белый)
 
     public GasFilterItem(Properties properties, boolean pbfFilter, boolean eo18k, boolean sock) {
-        this(properties, pbfFilter, eo18k, sock, false, false);
+        this(properties, pbfFilter, eo18k, sock, false, false, -1);
     }
 
     public GasFilterItem(Properties properties, boolean pbfFilter, boolean eo18k, boolean sock, boolean kremniy) {
-        this(properties, pbfFilter, eo18k, sock, kremniy, false);
+        this(properties, pbfFilter, eo18k, sock, kremniy, false, -1);
     }
 
     public GasFilterItem(Properties properties, boolean pbfFilter, boolean eo18k, boolean sock, boolean kremniy, boolean sangur) {
+        this(properties, pbfFilter, eo18k, sock, kremniy, sangur, -1);
+    }
+
+    public GasFilterItem(Properties properties, boolean pbfFilter, boolean eo18k, boolean sock, boolean kremniy, boolean sangur, int targetGasType) {
         super(properties.stacksTo(16));
         this.pbfFilter = pbfFilter;
         this.eo18k = eo18k;
         this.sock = sock;
         this.kremniy = kremniy;
         this.sangur = sangur;
+        this.targetGasType = targetGasType;
     }
 
     public boolean isPbf() { return pbfFilter; }
@@ -49,9 +55,10 @@ public class GasFilterItem extends Item {
     public boolean hasSock() { return sock; }
     public boolean isKremniy() { return kremniy; }
     public boolean isSangur() { return sangur; }
+    public int getTargetGasType() { return targetGasType; }
 
     public int getMaxPurity() {
-        if (sangur) return MAX_PURITY * 2;
+        if (sangur || targetGasType != -1) return MAX_PURITY * 2;
         return MAX_PURITY;
     }
 
@@ -136,7 +143,13 @@ public class GasFilterItem extends Item {
         } else {
             tooltip.add(Component.literal("ВЫРАБОТАН (0%) — замените фильтр!").withStyle(ChatFormatting.DARK_RED));
         }
-        if (sangur) {
+        if (targetGasType == 0) {
+            tooltip.add(Component.literal("Зелёная полоса (Марка K): защищает СТРОГО от ХЛОРА!").withStyle(ChatFormatting.GREEN));
+        } else if (targetGasType == 1) {
+            tooltip.add(Component.literal("Жёлтая полоса (Марка E): защищает СТРОГО от СЛЕЗОТОЧИВОГО газа!").withStyle(ChatFormatting.YELLOW));
+        } else if (targetGasType == 2) {
+            tooltip.add(Component.literal("Белая полоса (Марка B): защищает СТРОГО от ЗАРИНА!").withStyle(ChatFormatting.WHITE));
+        } else if (sangur) {
             tooltip.add(Component.literal("Оранжевые соты: только для МБ-Т «Сангур-Е-2В» (ресурс ×2)").withStyle(ChatFormatting.GOLD));
         } else if (kremniy) {
             tooltip.add(Component.literal("Только для правой щёчной кассеты «Кремний-2БЛ»").withStyle(ChatFormatting.GOLD));
