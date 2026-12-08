@@ -68,107 +68,112 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         PartDefinition head = root.getChild("head");
 
         PartDefinition mr = head.addOrReplaceChild("gas_mask_root",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-4.3F, -8.3F, -4.3F, 8.6F, 8.6F, 8.6F),
+                CubeListBuilder.create().texOffs(0, 0).addBox(-4.35F, -8.35F, -4.35F, 8.7F, 8.7F, 8.7F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("ozk_hood",
                 CubeListBuilder.create()
-                        .texOffs(26, 0).addBox(-4.75F, -8.85F, -4.45F, 9.5F, 2.2F, 9.2F)
-                        .texOffs(26, 0).addBox(-4.75F, -6.65F, -1.2F, 9.5F, 9.1F, 5.95F)
-                        .texOffs(26, 0).addBox(-4.75F, -6.65F, -4.45F, 1.35F, 9.1F, 3.25F)
-                        .texOffs(26, 0).addBox(3.4F, -6.65F, -4.45F, 1.35F, 9.1F, 3.25F),
+                        .texOffs(26, 0).addBox(-4.8F, -8.9F, -4.5F, 9.6F, 2.3F, 9.3F)
+                        .texOffs(26, 0).addBox(-4.8F, -6.6F, -1.0F, 9.6F, 9.2F, 5.8F)
+                        .texOffs(26, 0).addBox(-4.8F, -6.6F, -4.5F, 1.4F, 9.2F, 3.5F)
+                        .texOffs(26, 0).addBox(3.4F, -6.6F, -4.5F, 1.4F, 9.2F, 3.5F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("gp5_goggles",
                 CubeListBuilder.create()
-                        .texOffs(12, 36).addBox(-3.7F, -5.6F, -5.0F, 3.0F, 3.0F, 1.0F)
-                        .texOffs(12, 36).addBox(0.7F, -5.6F, -5.0F, 3.0F, 3.0F, 1.0F)
-                        .texOffs(40, 20).addBox(-3.2F, -5.1F, -5.15F, 2.0F, 2.0F, 0.4F)
-                        .texOffs(40, 20).addBox(1.2F, -5.1F, -5.15F, 2.0F, 2.0F, 0.4F),
+                        .texOffs(12, 36).addBox(-3.75F, -5.65F, -5.35F, 3.1F, 3.1F, 1.3F)
+                        .texOffs(12, 36).addBox(0.65F, -5.65F, -5.35F, 3.1F, 3.1F, 1.3F)
+                        .texOffs(40, 20).addBox(-3.2F, -5.1F, -5.55F, 2.0F, 2.0F, 0.4F)
+                        .texOffs(40, 20).addBox(1.2F, -5.1F, -5.55F, 2.0F, 2.0F, 0.4F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("gp5_snout",
-                CubeListBuilder.create().texOffs(28, 36).addBox(-1.4F, -2.5F, -6.2F, 2.8F, 2.5F, 2.2F),
+                CubeListBuilder.create()
+                        .texOffs(28, 36).addBox(-1.5F, -2.6F, -6.4F, 3.0F, 2.7F, 2.3F)
+                        .texOffs(12, 36).addBox(-1.1F, -0.3F, -5.8F, 2.2F, 1.3F, 1.6F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("gp5_filter",
-                CubeListBuilder.create().texOffs(20, 42).addBox(-2.2F, -2.7F, -8.8F, 4.4F, 4.4F, 2.8F),
+                CubeListBuilder.create().texOffs(20, 42).addBox(-2.2F, -2.8F, -9.1F, 4.4F, 4.4F, 2.9F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("gp4u_hose",
                 CubeListBuilder.create()
-                        .texOffs(0, 36).addBox(-1.1F, -1.8F, -5.8F, 2.2F, 4.5F, 1.8F)
-                        .texOffs(0, 36).addBox(-1.1F, 2.2F, -5.2F, 2.2F, 3.2F, 1.8F),
+                        .texOffs(12, 36).addBox(-1.3F, -2.5F, -5.8F, 2.6F, 2.4F, 1.7F)
+                        .texOffs(0, 36).addBox(-1.05F, -0.4F, -6.1F, 2.1F, 3.2F, 2.0F)
+                        .texOffs(0, 36).addBox(-1.05F, 2.6F, -5.5F, 2.1F, 2.8F, 2.0F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("gp4u_filter",
-                CubeListBuilder.create().texOffs(20, 42).addBox(-2.4F, 4.6F, -6.2F, 4.8F, 3.4F, 3.6F),
+                CubeListBuilder.create().texOffs(20, 42).addBox(-2.4F, 4.8F, -6.5F, 4.8F, 3.4F, 3.6F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("pbf_cheeks",
                 CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-5.6F, -3.6F, -3.8F, 1.6F, 3.6F, 4.6F)
-                        .texOffs(0, 0).addBox(4.0F, -3.6F, -3.8F, 1.6F, 3.6F, 4.6F),
+                        .texOffs(0, 0).addBox(-5.8F, -3.8F, -3.9F, 1.7F, 3.8F, 4.8F)
+                        .texOffs(0, 0).addBox(4.1F, -3.8F, -3.9F, 1.7F, 3.8F, 4.8F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("pbf_valves",
                 CubeListBuilder.create()
-                        .texOffs(12, 36).addBox(-1.4F, -2.8F, -5.4F, 2.8F, 2.8F, 1.2F)
-                        .texOffs(28, 36).addBox(-1.0F, -0.4F, -5.2F, 2.0F, 1.6F, 1.0F),
+                        .texOffs(12, 36).addBox(-1.5F, -2.9F, -5.6F, 3.0F, 2.9F, 1.5F)
+                        .texOffs(28, 36).addBox(-1.05F, -0.3F, -5.4F, 2.1F, 1.6F, 1.2F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("shms_glasses",
                 CubeListBuilder.create()
-                        .texOffs(12, 36).addBox(-3.6F, -5.4F, -5.2F, 2.8F, 2.8F, 1.2F)
-                        .texOffs(12, 36).addBox(0.8F, -5.4F, -5.2F, 2.8F, 2.8F, 1.2F)
-                        .texOffs(40, 20).addBox(-3.1F, -4.9F, -5.35F, 1.8F, 1.8F, 0.4F)
-                        .texOffs(40, 20).addBox(1.3F, -4.9F, -5.35F, 1.8F, 1.8F, 0.4F),
+                        .texOffs(12, 36).addBox(-3.65F, -5.5F, -5.5F, 2.9F, 2.9F, 1.4F)
+                        .texOffs(12, 36).addBox(0.75F, -5.5F, -5.5F, 2.9F, 2.9F, 1.4F)
+                        .texOffs(40, 20).addBox(-3.1F, -4.95F, -5.7F, 1.8F, 1.8F, 0.4F)
+                        .texOffs(40, 20).addBox(1.3F, -4.95F, -5.7F, 1.8F, 1.8F, 0.4F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("shms_snout",
-                CubeListBuilder.create().texOffs(12, 36).addBox(-1.6F, -2.6F, -6.4F, 3.2F, 2.8F, 2.4F),
+                CubeListBuilder.create()
+                        .texOffs(12, 36).addBox(-1.7F, -2.7F, -6.8F, 3.4F, 3.1F, 2.7F)
+                        .texOffs(28, 36).addBox(-1.2F, 0.2F, -6.2F, 2.4F, 1.6F, 2.0F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("shms_filter",
-                CubeListBuilder.create().texOffs(20, 42).addBox(-2.2F, -2.7F, -9.0F, 4.4F, 4.4F, 2.8F),
+                CubeListBuilder.create().texOffs(20, 42).addBox(-2.2F, -2.8F, -9.4F, 4.4F, 4.4F, 2.8F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("pmg_glasses",
                 CubeListBuilder.create()
-                        .texOffs(12, 36).addBox(-3.8F, -5.7F, -5.1F, 3.1F, 3.1F, 1.1F)
-                        .texOffs(12, 36).addBox(0.7F, -5.7F, -5.1F, 3.1F, 3.1F, 1.1F)
-                        .texOffs(40, 20).addBox(-3.3F, -5.2F, -5.25F, 2.1F, 2.1F, 0.4F)
-                        .texOffs(40, 20).addBox(1.2F, -5.2F, -5.25F, 2.1F, 2.1F, 0.4F),
+                        .texOffs(12, 36).addBox(-3.85F, -5.75F, -5.4F, 3.2F, 3.2F, 1.3F)
+                        .texOffs(12, 36).addBox(0.65F, -5.75F, -5.4F, 3.2F, 3.2F, 1.3F)
+                        .texOffs(40, 20).addBox(-3.3F, -5.2F, -5.6F, 2.1F, 2.1F, 0.4F)
+                        .texOffs(40, 20).addBox(1.2F, -5.2F, -5.6F, 2.1F, 2.1F, 0.4F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("pmg_snout",
-                CubeListBuilder.create().texOffs(12, 36).addBox(-1.3F, -2.4F, -5.8F, 2.6F, 2.4F, 1.8F),
+                CubeListBuilder.create().texOffs(12, 36).addBox(-1.35F, -2.4F, -6.0F, 2.7F, 2.5F, 1.9F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("pmg_filter",
-                CubeListBuilder.create().texOffs(48, 36).addBox(2.0F, -3.2F, -6.8F, 3.6F, 3.6F, 2.6F),
+                CubeListBuilder.create().texOffs(48, 36).addBox(2.0F, -3.2F, -7.1F, 3.7F, 3.7F, 2.8F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("kremniy_visor",
                 CubeListBuilder.create()
-                        .texOffs(12, 36).addBox(-3.9F, -5.6F, -5.0F, 7.8F, 3.0F, 1.0F)
-                        .texOffs(40, 20).addBox(-3.4F, -5.1F, -5.15F, 6.8F, 2.0F, 0.4F),
+                        .texOffs(12, 36).addBox(-3.95F, -5.65F, -5.35F, 7.9F, 3.1F, 1.3F)
+                        .texOffs(40, 20).addBox(-3.4F, -5.1F, -5.55F, 6.8F, 2.0F, 0.4F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("kremniy_snout",
-                CubeListBuilder.create().texOffs(28, 36).addBox(-1.4F, -2.4F, -5.8F, 2.8F, 2.4F, 1.8F),
+                CubeListBuilder.create().texOffs(28, 36).addBox(-1.45F, -2.4F, -6.1F, 2.9F, 2.5F, 2.0F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("kremniy_cheek",
-                CubeListBuilder.create().texOffs(48, 36).addBox(-5.8F, -3.8F, -3.8F, 1.8F, 3.8F, 4.6F),
+                CubeListBuilder.create().texOffs(48, 36).addBox(-6.0F, -3.8F, -3.9F, 1.9F, 3.8F, 4.8F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("sangur_parts",
                 CubeListBuilder.create()
-                        .texOffs(12, 36).addBox(-1.7F, -3.4F, -5.8F, 3.4F, 3.2F, 1.6F)
-                        .texOffs(48, 36).addBox(-1.3F, -0.3F, -5.6F, 2.6F, 1.2F, 2.0F)
-                        .texOffs(0, 36).addBox(-1.2F, 0.8F, -5.5F, 2.4F, 1.5F, 1.8F)
-                        .texOffs(0, 36).addBox(-3.2F, -1.8F, -5.2F, 1.6F, 0.6F, 0.6F),
+                        .texOffs(12, 36).addBox(-1.8F, -3.4F, -6.1F, 3.6F, 3.2F, 1.9F)
+                        .texOffs(48, 36).addBox(-1.4F, -0.3F, -5.9F, 2.8F, 1.2F, 2.2F)
+                        .texOffs(0, 36).addBox(-1.25F, 0.8F, -5.7F, 2.5F, 1.5F, 2.0F)
+                        .texOffs(0, 36).addBox(-3.4F, -1.8F, -5.4F, 1.7F, 0.6F, 0.6F),
                 PartPose.ZERO);
 
         return LayerDefinition.create(mesh, 64, 64);
@@ -237,8 +242,7 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
 
     @Override
     public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float r, float g, float b, float a) {
-        this.head.copyFrom(this.getHead());
-        this.head.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
+        this.maskRoot.copyFrom(this.head);
+        this.maskRoot.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
     }
 }
-
