@@ -54,7 +54,7 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         boolean isPmg = (maskType == 5);
         boolean isKremniy = (maskType == 6);
         boolean isSangur = (maskType == 7);
-        boolean isPbfStyle = isPbf2 || isSangur;
+        boolean isPbf2OrSangur = isPbf2 || isSangur;
 
         boolean has1Filter = (installedFilters >= 1);
         boolean has2Filters = (installedFilters >= 2);
@@ -101,17 +101,17 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.getChild("gp5_filter").visible = isGp5 && has1Filter;
         head.getChild("gp5_filter_rim").visible = isGp5 && has1Filter;
 
-        head.getChild("pbf2_cheek_left").visible = isPbfStyle;
-        head.getChild("pbf2_cheek_right").visible = isPbfStyle;
-        head.getChild("pbf2_cheek_outer_l").visible = isPbfStyle && has1Filter;
-        head.getChild("pbf2_cheek_outer_r").visible = isPbfStyle && has2Filters;
-        head.getChild("pbf2_cap_left").visible = isPbfStyle && has1Filter;
-        head.getChild("pbf2_cap_right").visible = isPbfStyle && has2Filters;
-        head.getChild("pbf2_brow_bridge").visible = isPbfStyle;
-        head.getChild("pbf2_goggle_rim_l").visible = isPbfStyle;
-        head.getChild("pbf2_goggle_rim_r").visible = isPbfStyle;
-        head.getChild("pbf2_chin").visible = isPbfStyle;
-        head.getChild("pbf2_snout_base").visible = isPbfStyle;
+        head.getChild("pbf2_cheek_left").visible = isPbf2OrSangur;
+        head.getChild("pbf2_cheek_right").visible = isPbf2OrSangur;
+        head.getChild("pbf2_cheek_outer_l").visible = isPbf2OrSangur && has1Filter;
+        head.getChild("pbf2_cheek_outer_r").visible = isPbf2OrSangur && has2Filters;
+        head.getChild("pbf2_cap_left").visible = isPbf2OrSangur && has1Filter;
+        head.getChild("pbf2_cap_right").visible = isPbf2OrSangur && has2Filters;
+        head.getChild("pbf2_brow_bridge").visible = isPbf2OrSangur;
+        head.getChild("pbf2_goggle_rim_l").visible = isPbf2OrSangur;
+        head.getChild("pbf2_goggle_rim_r").visible = isPbf2OrSangur;
+        head.getChild("pbf2_chin").visible = isPbf2OrSangur;
+        head.getChild("pbf2_snout_base").visible = isPbf2OrSangur;
         head.getChild("pbf2_front_valve_main").visible = isPbf2;
         head.getChild("pbf2_front_valve_cap").visible = isPbf2;
 
@@ -197,11 +197,11 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.addOrReplaceChild("hood_back", CubeListBuilder.create().texOffs(0, 20).addBox(-4.5F, -8.0F, 1.5F, 9, 8, 4), PartPose.ZERO);
         head.addOrReplaceChild("facepiece", CubeListBuilder.create().texOffs(28, 0).addBox(-3.5F, -6.0F, -6.2F, 7, 6, 2.4F), PartPose.ZERO);
 
-        head.addOrReplaceChild("ozk_hood_top", CubeListBuilder.create().texOffs(28, 36).addBox(-4.9F, -9.2F, -4.6F, 9.8F, 1.3F, 10.0F), PartPose.ZERO);
-        head.addOrReplaceChild("ozk_hood_back", CubeListBuilder.create().texOffs(28, 36).addBox(-4.9F, -8.2F, 3.8F, 9.8F, 9.4F, 1.6F), PartPose.ZERO);
-        head.addOrReplaceChild("ozk_hood_left", CubeListBuilder.create().texOffs(28, 36).addBox(-5.0F, -8.2F, -3.6F, 0.9F, 9.0F, 7.6F), PartPose.ZERO);
-        head.addOrReplaceChild("ozk_hood_right", CubeListBuilder.create().texOffs(28, 36).addBox(4.1F, -8.2F, -3.6F, 0.9F, 9.0F, 7.6F), PartPose.ZERO);
-        head.addOrReplaceChild("ozk_hood_cape", CubeListBuilder.create().texOffs(28, 36).addBox(-5.4F, 0.4F, -2.2F, 10.8F, 1.8F, 7.8F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_top", CubeListBuilder.create().texOffs(28, 42).addBox(-4.9F, -9.2F, -4.6F, 9.8F, 1.3F, 10.0F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_back", CubeListBuilder.create().texOffs(28, 42).addBox(-4.9F, -8.2F, 3.8F, 9.8F, 9.4F, 1.6F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_left", CubeListBuilder.create().texOffs(28, 42).addBox(-5.0F, -8.2F, -3.6F, 0.9F, 9.0F, 7.6F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_right", CubeListBuilder.create().texOffs(28, 42).addBox(4.1F, -8.2F, -3.6F, 0.9F, 9.0F, 7.6F), PartPose.ZERO);
+        head.addOrReplaceChild("ozk_hood_cape", CubeListBuilder.create().texOffs(28, 42).addBox(-5.4F, 0.4F, -2.2F, 10.8F, 1.8F, 7.8F), PartPose.ZERO);
 
         for (int side : new int[]{-1, 1}) {
             head.addOrReplaceChild("lens_rim_" + side, CubeListBuilder.create().texOffs(28, 20).addBox(side < 0 ? -4.0F : 1.2F, -7.1F, -5.9F, 2.8F, 2.8F, 1.2F), PartPose.ZERO);
@@ -221,7 +221,7 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.addOrReplaceChild("pmg_talker_mesh", CubeListBuilder.create().texOffs(40, 20).addBox(-1.3F, -3.1F, -7.9F, 2.6F, 2.6F, 0.4F), PartPose.ZERO);
         head.addOrReplaceChild("pmg_bottom_valve", CubeListBuilder.create().texOffs(0, 20).addBox(-1.3F, 0.0F, -6.5F, 2.6F, 1.8F, 2.2F), PartPose.ZERO);
         head.addOrReplaceChild("pmg_side_socket", CubeListBuilder.create().texOffs(12, 36).addBox(3.7F, -3.6F, -5.6F, 1.4F, 2.8F, 2.8F), PartPose.ZERO);
-        head.addOrReplaceChild("pmg_filter_green", CubeListBuilder.create().texOffs(28, 36).addBox(5.1F, -4.4F, -6.6F, 3.8F, 4.4F, 4.4F), PartPose.ZERO);
+        head.addOrReplaceChild("pmg_filter_green", CubeListBuilder.create().texOffs(28, 42).addBox(5.1F, -4.4F, -6.6F, 3.8F, 4.4F, 4.4F), PartPose.ZERO);
         head.addOrReplaceChild("pmg_filter_turq", CubeListBuilder.create().texOffs(48, 36).addBox(5.1F, -4.4F, -6.6F, 3.8F, 4.4F, 4.4F), PartPose.ZERO);
         head.addOrReplaceChild("pmg_filter_sock", CubeListBuilder.create().texOffs(0, 0).addBox(5.0F, -4.5F, -6.7F, 4.0F, 4.6F, 4.6F), PartPose.ZERO);
 
