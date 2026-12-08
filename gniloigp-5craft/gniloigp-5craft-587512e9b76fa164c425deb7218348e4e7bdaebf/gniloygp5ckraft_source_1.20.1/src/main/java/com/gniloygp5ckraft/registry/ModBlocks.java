@@ -42,4 +42,10 @@ public class ModBlocks {
             () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 5));
     public static final RegistryObject<Block> CRATE_RP6 = BLOCKS.register("crate_rp6",
             () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 7));
+    public static final RegistryObject<Block> CRATE_PPM88_GREEN = BLOCKS.register("crate_ppm88_green",
+            () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 9));
+    public static final RegistryObject<Block> CRATE_PPM88_YELLOW = BLOCKS.register("crate_ppm88_yellow",
+            () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 10));
+    public static final RegistryObject<Block> CRATE_PPM88_WHITE = BLOCKS.register("crate_ppm88_white",
+            () -> new GasMaskCrateBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD).noOcclusion(), 11));
 }
