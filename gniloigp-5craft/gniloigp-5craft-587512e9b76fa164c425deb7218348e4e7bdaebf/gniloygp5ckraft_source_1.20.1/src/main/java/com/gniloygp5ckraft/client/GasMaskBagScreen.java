@@ -63,7 +63,34 @@ public class GasMaskBagScreen extends AbstractContainerScreen<GasMaskBagMenu> {
             g.fill(x + 22, y + 18, x + 154, y + 66, flapCol);
             g.fill(x + 22, y + 65, x + 154, y + 67, 0xFF222222);
 
-            if (type == 5) {
+            if (type == 6) {
+                int cx = x + 88;
+                int cy = y + 46;
+
+                for (int step = 0; step < 3; step++) {
+                    int lx = cx - 18 + step * 14;
+                    int ly = y + 29;
+                    g.fill(lx - 1, ly - 1, lx + 9, ly + 4, 0xFF141517);
+                    g.fill(lx, ly, lx + 8, ly + 3, step < unfastenedMask ? 0xFF42D65C : 0xFF6B2222);
+                }
+
+                g.fill(cx - 15, cy - 15, cx + 15, cy + 15, 0xFF141517);
+                g.fill(cx - 13, cy - 13, cx + 13, cy + 13, 0xFFD92B2B);
+                g.fill(cx - 9, cy - 9, cx + 9, cy + 9, flapCol);
+
+                if (unfastenedMask % 2 == 0) {
+                    g.fill(cx - 12, cy - 2, cx + 12, cy + 2, 0xFFD92B2B);
+                    g.fill(cx - 2, cy - 12, cx + 2, cy + 12, 0xFFD92B2B);
+                } else {
+                    for (int d = -9; d <= 9; d++) {
+                        g.fill(cx + d - 2, cy + d - 2, cx + d + 2, cy + d + 2, 0xFFD92B2B);
+                        g.fill(cx + d - 2, cy - d - 2, cx + d + 2, cy - d + 2, 0xFFD92B2B);
+                    }
+                }
+
+                g.fill(cx - 4, cy - 4, cx + 4, cy + 4, 0xFF141517);
+                g.fill(cx - 2, cy - 2, cx + 2, cy + 2, 0xFFB5BDC4);
+            } else if (type == 5) {
                 boolean dialTurned = (unfastenedMask & 1) != 0;
                 boolean zipOpened = (unfastenedMask & 2) != 0;
 
@@ -118,7 +145,17 @@ public class GasMaskBagScreen extends AbstractContainerScreen<GasMaskBagMenu> {
             int ry = (int) mouseY - this.topPos;
             int type = this.menu.getBagType();
 
-            if (type == 5) {
+            if (type == 6) {
+                if (rx >= 70 && rx <= 106 && ry >= 28 && ry <= 64) {
+                    unfastenedMask++;
+                    if (unfastenedMask < 3) {
+                        playClick(0.65F + unfastenedMask * 0.2F);
+                    } else if (this.minecraft != null && this.minecraft.player != null) {
+                        this.minecraft.player.playSound(SoundEvents.PISTON_EXTEND, 0.9F, 1.2F);
+                    }
+                    return true;
+                }
+            } else if (type == 5) {
                 if (rx >= 40 && rx <= 66 && ry >= 30 && ry <= 56 && (unfastenedMask & 1) == 0) {
                     unfastenedMask |= 1;
                     playClick(1.25F);
@@ -169,10 +206,12 @@ public class GasMaskBagScreen extends AbstractContainerScreen<GasMaskBagMenu> {
     protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         g.drawString(this.font, this.title, 8, 6, 0x404040, false);
         if (!isOpen()) {
-            String hint = (this.menu.getBagType() == 5)
-                    ? "Поверните крутилку и расстегните молнию!"
-                    : "Расстегните застёжки на сумке!";
-            g.drawCenteredString(this.font, hint, 88, 22, 0xFFE855);
+            String hint = switch (this.menu.getBagType()) {
+                case 5 -> "Поверните крутилку и расстегните молнию!";
+                case 6 -> "Прокрутите вентиль гермодвери (" + unfastenedMask + "/3)!";
+                default -> "Расстегните застёжки на сумке!";
+            };
+            g.drawCenteredString(this.font, hint, 88, 20, 0xFFE855);
         }
     }
 
