@@ -23,7 +23,7 @@ public class GasMaskHudOverlay {
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         if (!(head.getItem() instanceof GasMaskArmorItem mask)) return;
 
-        int edge = 28;
+        int edge = mask.isPpm88() ? 10 : 28;
         g.fill(0, 0, screenWidth, edge, 0x55000000);
         g.fill(0, screenHeight - edge, screenWidth, screenHeight, 0x55000000);
         g.fill(0, edge, edge, screenHeight - edge, 0x55000000);
@@ -37,8 +37,11 @@ public class GasMaskHudOverlay {
             g.drawString(mc.font, "Фильтр не установлен!", x, y + 8, 0xFFFF5555, true);
         } else {
             int totalPurity = 0;
-            int maxTotal = filters.size() * GasFilterItem.MAX_PURITY;
-            for (ItemStack f : filters) totalPurity += GasFilterItem.getPurity(f);
+            int maxTotal = 0;
+            for (ItemStack f : filters) {
+                totalPurity += GasFilterItem.getPurity(f);
+                maxTotal += (f.getItem() instanceof GasFilterItem gf) ? gf.getMaxPurity() : GasFilterItem.MAX_PURITY;
+            }
             int pct = (maxTotal > 0) ? (totalPurity * 100) / maxTotal : 0;
             int barCol = (pct > 50) ? 0xFF44DD55 : (pct > 20 ? 0xFFFFCC33 : 0xFFFF4444);
 
@@ -51,4 +54,3 @@ public class GasMaskHudOverlay {
         }
     }
 }
-
