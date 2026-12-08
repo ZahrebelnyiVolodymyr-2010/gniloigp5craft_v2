@@ -1,3 +1,5 @@
+package com.gniloygp5ckraft.client;
+
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -100,8 +102,8 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
 
         head.getChild("pbf2_cheek_left").visible = isPbf2 || isSangur;
         head.getChild("pbf2_cheek_right").visible = isPbf2 || isSangur;
-        head.getChild("pbf2_cheek_outer_l").visible = isPbf2 && has1Filter;
-        head.getChild("pbf2_cheek_outer_r").visible = isPbf2 && has2Filters;
+        head.getChild("pbf2_cheek_outer_l").visible = (isPbf2 || isSangur) && has1Filter;
+        head.getChild("pbf2_cheek_outer_r").visible = (isPbf2 || isSangur) && has2Filters;
         head.getChild("pbf2_cap_left").visible = (isPbf2 || isSangur) && has1Filter;
         head.getChild("pbf2_cap_right").visible = (isPbf2 || isSangur) && has2Filters;
         head.getChild("pbf2_brow_bridge").visible = isPbf2 || isSangur;
@@ -110,14 +112,11 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.getChild("pbf2_chin").visible = isPbf2 || isSangur;
         head.getChild("pbf2_snout_base").visible = isPbf2 || isSangur;
         head.getChild("pbf2_front_valve_main").visible = isPbf2 || isSangur;
-        head.getChild("pbf2_front_valve_cap").visible = isPbf2;
+        head.getChild("pbf2_front_valve_cap").visible = isPbf2 || isSangur;
 
-        head.getChild("sangur_talker_mesh").visible = isSangur;
         head.getChild("sangur_red_ring").visible = isSangur;
         head.getChild("sangur_bottom_cap").visible = isSangur;
         head.getChild("sangur_wire").visible = isSangur;
-        head.getChild("sangur_orange_filter_l").visible = isSangur && has1Filter;
-        head.getChild("sangur_orange_filter_r").visible = isSangur && has2Filters;
 
         head.getChild("gp4u_face_mask").visible = isGp4u;
         head.getChild("gp4u_forehead").visible = isGp4u;
@@ -177,11 +176,12 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         head.getChild("kremniy_strap_left").visible = isKremniy && !hasOzkHood;
         head.getChild("kremniy_strap_right").visible = isKremniy && !hasOzkHood;
         head.getChild("kremniy_strap_back").visible = isKremniy && !hasOzkHood;
-        head.getChild("kremniy_strap_crown").visible = isKremniy && !hasOzkHood;for (int i = 0; i < 8; i++) {
-head.getChild("kremniy_filter_" + i).visible = isKremniy && (installedFilters > i);
-}
-}
-     public static LayerDefinition createBodyLayer() {
+        head.getChild("kremniy_strap_crown").visible = isKremniy && !hasOzkHood;
+        for (int i = 0; i < 8; i++) {
+            head.getChild("kremniy_filter_" + i).visible = isKremniy && (installedFilters != 0 && installedFilters >= i + 1);
+        }
+    }
+    public static LayerDefinition createBodyLayer() {
         return createLayer();
     }
 
@@ -201,8 +201,8 @@ head.getChild("kremniy_filter_" + i).visible = isKremniy && (installedFilters > 
         head.addOrReplaceChild("ozk_hood_cape", CubeListBuilder.create().texOffs(28, 36).addBox(-5.4F, 0.4F, -2.2F, 10.8F, 1.8F, 7.8F), PartPose.ZERO);
 
         for (int side : new int[]{-1, 1}) {
-            head.addOrReplaceChild("lens_rim_" + side, CubeListBuilder.create().texOffs(28, 20).addBox(side < 0 ? -4.0F : 1.2F, -7.1F, -5.9F, 2.8F, 2.8F, 1.2F), PartPose.ZERO);
-            head.addOrReplaceChild("lens_glass_" + side, CubeListBuilder.create().texOffs(40, 20).addBox(side < 0 ? -3.6F : 1.6F, -6.7F, -6.35F, 2.0F, 2.0F, 0.5F), PartPose.ZERO);
+            head.addOrReplaceChild("lens_rim_" + side, CubeListBuilder.create().texOffs(28, 20).addBox(side == -1 ? -4.0F : 1.2F, -7.1F, -5.9F, 2.8F, 2.8F, 1.2F), PartPose.ZERO);
+            head.addOrReplaceChild("lens_glass_" + side, CubeListBuilder.create().texOffs(40, 20).addBox(side == -1 ? -3.6F : 1.6F, -6.7F, -6.35F, 2.0F, 2.0F, 0.5F), PartPose.ZERO);
         }
         head.addOrReplaceChild("pmg_top_hood", CubeListBuilder.create().texOffs(0, 0).addBox(-4.4F, -8.6F, -4.4F, 8.8F, 3.2F, 8.8F), PartPose.ZERO);
         head.addOrReplaceChild("pmg_forehead", CubeListBuilder.create().texOffs(0, 20).addBox(-4.3F, -5.4F, -4.6F, 8.6F, 5.2F, 3.2F), PartPose.ZERO);
@@ -246,14 +246,10 @@ head.getChild("kremniy_filter_" + i).visible = isKremniy && (installedFilters > 
         head.addOrReplaceChild("pbf2_front_valve_main", CubeListBuilder.create().texOffs(12, 36).addBox(-1.8F, -3.9F, -8.3F, 3.6F, 4.3F, 1.4F), PartPose.ZERO);
         head.addOrReplaceChild("pbf2_front_valve_cap", CubeListBuilder.create().texOffs(12, 36).addBox(-1.4F, -3.5F, -8.7F, 2.8F, 3.5F, 0.6F), PartPose.ZERO);
 
-        // Детали МБ-Т «Сангур-Е-2В»: переговорник, провод связи, красное резьбовое кольцо и оранжевые фильтры
-        head.addOrReplaceChild("sangur_talker_mesh", CubeListBuilder.create().texOffs(12, 36).addBox(-1.5F, -3.7F, -8.75F, 3.0F, 3.0F, 0.5F), PartPose.ZERO);
-        head.addOrReplaceChild("sangur_red_ring", CubeListBuilder.create().texOffs(48, 36).addBox(-1.45F, 0.2F, -7.85F, 2.9F, 1.1F, 2.5F), PartPose.ZERO);
-        head.addOrReplaceChild("sangur_bottom_cap", CubeListBuilder.create().texOffs(0, 36).addBox(-1.35F, 1.3F, -7.75F, 2.7F, 1.3F, 2.3F), PartPose.ZERO);
-        head.addOrReplaceChild("sangur_wire", CubeListBuilder.create().texOffs(0, 36).addBox(-2.1F, -1.2F, -8.1F, 0.5F, 3.8F, 0.5F), PartPose.ZERO);
-        head.addOrReplaceChild("sangur_orange_filter_l", CubeListBuilder.create().texOffs(48, 36).addBox(-6.45F, -3.7F, -4.5F, 1.1F, 3.0F, 3.2F), PartPose.ZERO);
-        head.addOrReplaceChild("sangur_orange_filter_r", CubeListBuilder.create().texOffs(48, 36).addBox(5.35F, -3.7F, -4.5F, 1.1F, 3.0F, 3.2F), PartPose.ZERO);
-                head.addOrReplaceChild("gp4u_face_mask", CubeListBuilder.create().texOffs(20, 42).addBox(-4.2F, -7.6F, -5.3F, 8.4F, 7.6F, 2.3F), PartPose.ZERO);
+        head.addOrReplaceChild("sangur_red_ring", CubeListBuilder.create().texOffs(48, 36).addBox(-1.55F, 0.25F, -7.75F, 3.1F, 0.95F, 2.6F), PartPose.ZERO);
+        head.addOrReplaceChild("sangur_bottom_cap", CubeListBuilder.create().texOffs(0, 0).addBox(-1.4F, 1.20F, -7.55F, 2.8F, 1.15F, 2.3F), PartPose.ZERO);
+        head.addOrReplaceChild("sangur_wire", CubeListBuilder.create().texOffs(0, 36).addBox(-2.25F, -1.9F, -7.5F, 0.55F, 2.5F, 0.55F), PartPose.ZERO);
+        head.addOrReplaceChild("gp4u_face_mask", CubeListBuilder.create().texOffs(20, 42).addBox(-4.2F, -7.6F, -5.3F, 8.4F, 7.6F, 2.3F), PartPose.ZERO);
         head.addOrReplaceChild("gp4u_forehead", CubeListBuilder.create().texOffs(20, 42).addBox(-3.2F, -8.2F, -4.9F, 6.4F, 0.8F, 1.4F), PartPose.ZERO);
         head.addOrReplaceChild("gp4u_goggle_rim_l", CubeListBuilder.create().texOffs(0, 36).addBox(-4.2F, -7.3F, -6.2F, 3.1F, 3.1F, 1.1F), PartPose.ZERO);
         head.addOrReplaceChild("gp4u_goggle_rim_r", CubeListBuilder.create().texOffs(0, 36).addBox(1.1F, -7.3F, -6.2F, 3.1F, 3.1F, 1.1F), PartPose.ZERO);
