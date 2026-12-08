@@ -43,13 +43,20 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
 
     public GasMaskCrateBlockEntity(BlockPos pos, BlockState state, int crateType) {
         super(ModBlockEntities.GAS_MASK_CRATE_BE.get(), pos, state);
-        if (crateType >= 0 && crateType <= 7) {
+        if (crateType >= 0 && crateType <= 8) {
             fillPreset(crateType);
         }
     }
 
     public void upgradeToKremniy() {
         fillPreset(6);
+        this.locked = false;
+        this.lidOpen = true;
+        sync();
+    }
+
+    public void upgradeToSangur() {
+        fillPreset(8);
         this.locked = false;
         this.lidOpen = true;
         sync();
@@ -65,6 +72,17 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
                 items.setStackInSlot(i, new ItemStack(ModItems.RP6_CARTRIDGE.get(), 1));
             }
             manualType = 6;
+            parchmentMask = 7;
+            return;
+        }
+
+        if (type == 8) {
+            for (int i = 0; i < 10; i++) {
+                items.setStackInSlot(i, new ItemStack(ModItems.FILTER_SANGUR.get(), 1));
+            }
+            items.setStackInSlot(10, new ItemStack(ModItems.BAG_SANGUR.get(), 1));
+            items.setStackInSlot(20, new ItemStack(ModItems.SANGUR_E2V.get(), 1));
+            manualType = 7;
             parchmentMask = 7;
             return;
         }
@@ -124,6 +142,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 4 -> new ItemStack(ModItems.MANUAL_NEREKHTA.get());
             case 5 -> new ItemStack(ModItems.MANUAL_KREMNIY.get());
             case 6 -> new ItemStack(ModItems.MANUAL_RP6.get());
+            case 7 -> new ItemStack(ModItems.MANUAL_SANGUR.get());
             default -> ItemStack.EMPTY;
         };
     }
