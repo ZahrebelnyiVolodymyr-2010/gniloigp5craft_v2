@@ -40,10 +40,11 @@ public class GniloyGp5cKraft {
     }
 
     private static void addFilterVariants(BuildCreativeModeTabContentsEvent event, Item filterItem) {
+        int maxP = (filterItem instanceof GasFilterItem gf) ? gf.getMaxPurity() : GasFilterItem.MAX_PURITY;
         event.accept(filterItem);
-        event.accept(makeUsedFilter(filterItem, (GasFilterItem.MAX_PURITY * 60) / 100));
-        event.accept(makeUsedFilter(filterItem, (GasFilterItem.MAX_PURITY * 25) / 100));
-        event.accept(makeUsedFilter(filterItem, (GasFilterItem.MAX_PURITY * 8) / 100));
+        event.accept(makeUsedFilter(filterItem, (maxP * 60) / 100));
+        event.accept(makeUsedFilter(filterItem, (maxP * 25) / 100));
+        event.accept(makeUsedFilter(filterItem, (maxP * 8) / 100));
         event.accept(makeUsedFilter(filterItem, 0));
     }
 
@@ -57,6 +58,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.PMG_NEREKHTA);
             event.accept(ModItems.KREMNIY_2BL);
             event.accept(ModItems.SANGUR_E2V);
+            event.accept(ModItems.PPM88);
             event.accept(ModItems.OZK_HOOD);
             event.accept(ModItems.PBF_HAMSTER_OZK);
             event.accept(ModItems.GP5_OZK);
@@ -66,6 +68,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.PMG_NEREKHTA_OZK);
             event.accept(ModItems.KREMNIY_2BL_OZK);
             event.accept(ModItems.SANGUR_E2V_OZK);
+            event.accept(ModItems.PPM88_OZK);
             event.accept(ModItems.OZK_COAT);
             event.accept(ModItems.OZK_PANTS);
             event.accept(ModItems.OZK_BOOTS);
@@ -77,6 +80,9 @@ public class GniloyGp5cKraft {
             addFilterVariants(event, ModItems.FILTER_PBF.get());
             addFilterVariants(event, ModItems.FILTER_KREMNIY.get());
             addFilterVariants(event, ModItems.FILTER_SANGUR.get());
+            addFilterVariants(event, ModItems.FILTER_PPM_GREEN.get());
+            addFilterVariants(event, ModItems.FILTER_PPM_YELLOW.get());
+            addFilterVariants(event, ModItems.FILTER_PPM_WHITE.get());
             event.accept(ModItems.RP6_CARTRIDGE);
             event.accept(ModItems.GAS_GRENADE_GREEN);
             event.accept(ModItems.GAS_GRENADE_YELLOW);
@@ -106,6 +112,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.BAG_PBF);
             event.accept(ModItems.BAG_KREMNIY);
             event.accept(ModItems.BAG_SANGUR);
+            event.accept(ModItems.BAG_PPM88);
             event.accept(ModItems.SOAP_PENCIL);
             event.accept(ModItems.NPN_BOX);
             event.accept(ModItems.MANUAL_PBF);
@@ -116,6 +123,7 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.MANUAL_KREMNIY);
             event.accept(ModItems.MANUAL_RP6);
             event.accept(ModItems.MANUAL_SANGUR);
+            event.accept(ModItems.MANUAL_PPM88);
             event.accept(ModItems.PARCHMENT_PAPER);
             event.accept(ModItems.UPGRADE_CARD);
             event.accept(ModItems.UPGRADE_CARD_2);
@@ -128,6 +136,9 @@ public class GniloyGp5cKraft {
             event.accept(ModItems.CRATE_SHMS_ITEM);
             event.accept(ModItems.CRATE_NEREKHTA_ITEM);
             event.accept(ModItems.CRATE_RP6_ITEM);
+            event.accept(ModItems.CRATE_PPM88_GREEN_ITEM);
+            event.accept(ModItems.CRATE_PPM88_YELLOW_ITEM);
+            event.accept(ModItems.CRATE_PPM88_WHITE_ITEM);
         }
     }
 }
