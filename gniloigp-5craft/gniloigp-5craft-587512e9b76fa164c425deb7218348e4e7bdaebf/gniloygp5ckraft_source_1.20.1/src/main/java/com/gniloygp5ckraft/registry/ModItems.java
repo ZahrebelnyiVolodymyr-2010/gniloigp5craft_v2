@@ -39,6 +39,8 @@ public class ModItems {
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 5, false));
     public static final RegistryObject<Item> KREMNIY_2BL = ITEMS.register("kremniy_2bl",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 6, false));
+    public static final RegistryObject<Item> SANGUR_E2V = ITEMS.register("sangur_e2v",
+            () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 7, false));
 
     public static final RegistryObject<Item> PBF_HAMSTER_OZK = ITEMS.register("pbf_hamster_ozk",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 0, true));
@@ -54,6 +56,8 @@ public class ModItems {
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 5, true));
     public static final RegistryObject<Item> KREMNIY_2BL_OZK = ITEMS.register("kremniy_2bl_ozk",
             () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 6, true));
+    public static final RegistryObject<Item> SANGUR_E2V_OZK = ITEMS.register("sangur_e2v_ozk",
+            () -> new GasMaskArmorItem(ModArmorMaterials.GAS_MASK, new Item.Properties(), 7, true));
 
     public static final RegistryObject<Item> OZK_HOOD = ITEMS.register("ozk_hood",
             () -> new OzkArmorItem(ModArmorMaterials.GAS_MASK, ArmorItem.Type.HELMET, new Item.Properties()));
@@ -76,11 +80,13 @@ public class ModItems {
             () -> new GasFilterItem(new Item.Properties(), true, false, false));
     public static final RegistryObject<Item> FILTER_KREMNIY = ITEMS.register("filter_kremniy",
             () -> new GasFilterItem(new Item.Properties(), false, false, false, true));
+    public static final RegistryObject<Item> FILTER_SANGUR = ITEMS.register("filter_sangur",
+            () -> new GasFilterItem(new Item.Properties(), false, false, false, false, true));
     public static final RegistryObject<Item> RP6_CARTRIDGE = ITEMS.register("rp6_cartridge",
             () -> new Rp6RegenCartridgeItem(new Item.Properties()));
     public static final RegistryObject<Item> FILTER_SOCK = ITEMS.register("filter_sock",
             () -> new Item(new Item.Properties().stacksTo(16)));
-    public static final RegistryObject<Item> AI2_MEDKIT = ITEMS.register("ai2_medkit",
+        public static final RegistryObject<Item> AI2_MEDKIT = ITEMS.register("ai2_medkit",
             () -> new Ai2MedkitItem(new Item.Properties(), false));
     public static final RegistryObject<Item> AI2_MEDKIT_FULL = ITEMS.register("ai2_medkit_full",
             () -> new Ai2MedkitItem(new Item.Properties(), true));
@@ -133,6 +139,8 @@ public class ModItems {
             () -> new GasMaskBagItem(new Item.Properties(), 4));
     public static final RegistryObject<Item> BAG_KREMNIY = ITEMS.register("bag_kremniy",
             () -> new GasMaskBagItem(new Item.Properties(), 5));
+    public static final RegistryObject<Item> BAG_SANGUR = ITEMS.register("bag_sangur",
+            () -> new GasMaskBagItem(new Item.Properties(), 6));
 
     public static final RegistryObject<Item> SOAP_PENCIL = ITEMS.register("soap_pencil",
             () -> new Item(new Item.Properties().stacksTo(16)));
@@ -153,11 +161,15 @@ public class ModItems {
             () -> new ManualBookItem(new Item.Properties(), 5));
     public static final RegistryObject<Item> MANUAL_RP6 = ITEMS.register("manual_rp6",
             () -> new ManualBookItem(new Item.Properties(), 6));
+    public static final RegistryObject<Item> MANUAL_SANGUR = ITEMS.register("manual_sangur",
+            () -> new ManualBookItem(new Item.Properties(), 7));
 
     public static final RegistryObject<Item> PARCHMENT_PAPER = ITEMS.register("parchment_paper",
             () -> new Item(new Item.Properties().stacksTo(64)));
     public static final RegistryObject<Item> UPGRADE_CARD = ITEMS.register("upgrade_card",
-            () -> new UpgradeCardItem(new Item.Properties()));
+            () -> new UpgradeCardItem(new Item.Properties(), 1));
+    public static final RegistryObject<Item> UPGRADE_CARD_2 = ITEMS.register("upgrade_card_2",
+            () -> new UpgradeCardItem(new Item.Properties(), 2));
     public static final RegistryObject<Item> SUPER_SUS_SPAWN_EGG = ITEMS.register("super_sus_spawn_egg",
             () -> new ForgeSpawnEggItem(ModEntities.SUPER_SUS, 0x264D26, 0xE6C828, new Item.Properties()));
 
