@@ -19,69 +19,59 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 public class GasFilterItem extends Item {
-    public static final int MAX_PURITY = 36000;
+    public static final int MAX_PURITY = 3600;
     private final boolean isPbf;
     private final boolean isEo18k;
     private final boolean hasSock;
     private final boolean isKremniy;
+    private final boolean isSangur;
 
     public GasFilterItem(Properties properties, boolean isPbf, boolean isEo18k, boolean hasSock) {
-        this(properties, isPbf, isEo18k, hasSock, false);
+        this(properties, isPbf, isEo18k, hasSock, false, false);
     }
 
     public GasFilterItem(Properties properties, boolean isPbf, boolean isEo18k, boolean hasSock, boolean isKremniy) {
-        super(properties.stacksTo(isKremniy ? 16 : 1));
+        this(properties, isPbf, isEo18k, hasSock, isKremniy, false);
+    }
+
+    public GasFilterItem(Properties properties, boolean isPbf, boolean isEo18k, boolean hasSock, boolean isKremniy, boolean isSangur) {
+        super(properties.stacksTo(16));
         this.isPbf = isPbf;
         this.isEo18k = isEo18k;
         this.hasSock = hasSock;
         this.isKremniy = isKremniy;
+        this.isSangur = isSangur;
     }
 
     public boolean isPbf() { return isPbf; }
-    public boolean isPbfFilter() { return isPbf; }
     public boolean isEo18k() { return isEo18k; }
     public boolean hasSock() { return hasSock; }
     public boolean isKremniy() { return isKremniy; }
+    public boolean isSangur() { return isSangur; }
 
     public static boolean isUnsealed(ItemStack stack) {
-        if (stack.getItem() instanceof GasFilterItem gf && (gf.isPbf || gf.isKremniy)) return true;
+        if (stack.getItem() instanceof GasFilterItem gf && (gf.isPbf || gf.isKremniy || gf.isSangur)) {
+            return true;
+        }
         return stack.hasTag() && stack.getTag().getBoolean("Unsealed");
     }
 
     public static int getPurity(ItemStack stack) {
         if (!stack.hasTag() || !stack.getTag().contains("Purity")) return MAX_PURITY;
-        return Math.max(0, stack.getTag().getInt("Purity"));
+        return Math.max(0, Math.min(MAX_PURITY, stack.getTag().getInt("Purity")));
     }
 
     public static void setPurity(ItemStack stack, int purity) {
-        stack.getOrCreateTag().putInt("Purity", Math.max(0, purity));
+        stack.getOrCreateTag().putInt("Purity", Math.max(0, Math.min(MAX_PURITY, purity)));
     }
 
     public static boolean isExpired(ItemStack stack) {
         return getPurity(stack) <= 0;
     }
 
-    public static int getConditionStage(int purity, int maxPurity) {
-        if (maxPurity <= 0 || purity <= 0) return 4;
-        int pct = (purity * 100) / maxPurity;
-        if (pct > 75) return 0;
-        if (pct > 35) return 1;
-        if (pct > 10) return 2;
-        return 3;
-    }
-
-    public static Component getSmellDescription(int stage, boolean inMask) {
-        return switch (stage) {
-            case 0 -> Component.literal(inMask ? "Дышится легко, пахнет сухим углём." : "Запах сухого угля — фильтр свежий.").withStyle(ChatFormatting.GREEN);
-            case 1 -> Component.literal(inMask ? "Лёгкий запах сырости в маске." : "Лёгкий запах сырости — фильтр ещё послужит.").withStyle(ChatFormatting.YELLOW);
-            case 2 -> Component.literal(inMask ? "Резкий запах сырости и химии!" : "Резкий запах сырости — фильтр почти выработан!").withStyle(ChatFormatting.GOLD);
-            case 3 -> Component.literal(inMask ? "Сильный запах гари и удушья — срочно смените фильтр!" : "Сильный запах удушья — фильтр на пределе!").withStyle(ChatFormatting.RED);
-            default -> Component.literal(inMask ? "Фильтр полностью отравлен! Дышать невозможно!" : "Запах затхлости и удушья — фильтр отравлен!").withStyle(ChatFormatting.DARK_RED);
-        };
-    }
     @Override
     public int getUseDuration(ItemStack stack) {
-        return 30;
+        return 24;
     }
 
     @Override
@@ -94,17 +84,23 @@ public class GasFilterItem extends Item {
         ItemStack stack = player.getItemInHand(hand);
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide) {
+                int pct = (getPurity(stack) * 100) / MAX_PURITY;
                 if (!isUnsealed(stack)) {
-                    player.displayClientMessage(Component.literal("Пломба на месте — запаха нет, фильтр герметичен.").withStyle(ChatFormatting.GREEN), true);
+                    player.displayClientMessage(Component.literal("Заводская пломба на месте — запаха нет.").withStyle(ChatFormatting.GREEN), true);
+                } else if (pct > 50) {
+                    player.displayClientMessage(Component.literal("Пахнет свежим активированным углём (" + pct + "%).").withStyle(ChatFormatting.GREEN), true);
+                } else if (pct > 15) {
+                    player.displayClientMessage(Component.literal("Чувствуется лёгкий запах пыли и химии (" + pct + "%).").withStyle(ChatFormatting.YELLOW), true);
+                } else if (pct > 0) {
+                    player.displayClientMessage(Component.literal("Сильно воняет гарью! Фильтр почти выработан (" + pct + "%).").withStyle(ChatFormatting.GOLD), true);
                 } else {
-                    int stage = getConditionStage(getPurity(stack), MAX_PURITY);
-                    player.displayClientMessage(getSmellDescription(stage, false), true);
+                    player.displayClientMessage(Component.literal("Едкий запах газа! Фильтр полностью сдох (0%).").withStyle(ChatFormatting.RED), true);
                 }
             }
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
 
-        if (!isPbf && !isKremniy && !isUnsealed(stack)) {
+        if (!isUnsealed(stack)) {
             player.startUsingItem(hand);
             return InteractionResultHolder.consume(stack);
         }
@@ -113,34 +109,39 @@ public class GasFilterItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (!isPbf && !isKremniy && !isUnsealed(stack)) {
+        if (!isUnsealed(stack)) {
             CompoundTag tag = stack.getOrCreateTag();
             tag.putBoolean("Unsealed", true);
             if (!tag.contains("Purity")) tag.putInt("Purity", MAX_PURITY);
             level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
                     SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.9F, 0.65F);
             if (entity instanceof Player p && !level.isClientSide) {
-                p.displayClientMessage(Component.literal("Вы сорвали резиновую пломбу с фильтра!").withStyle(ChatFormatting.YELLOW), true);
+                p.displayClientMessage(Component.literal("Вы сорвали заводскую пломбу с фильтра!").withStyle(ChatFormatting.YELLOW), true);
             }
         }
         return stack;
     }
 
     @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        if (isKremniy) {
-            tooltip.add(Component.literal("Щёчный сотовый фильтр для «Кремний-2БЛ»").withStyle(ChatFormatting.GOLD));
-            tooltip.add(Component.literal("В правую щёку маски помещается до 8 таких фильтров!").withStyle(ChatFormatting.GREEN));
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
+        int pct = (getPurity(stack) * 100) / MAX_PURITY;
+        if (isSangur) {
+            tooltip.add(Component.literal("Спец-фильтр с оранжевыми сотами для МБ-Т «Сангур-Е-2В»").withStyle(ChatFormatting.GOLD));
+        } else if (isKremniy) {
+            tooltip.add(Component.literal("Щёчный фильтр для правой кассеты «Кремний-2БЛ»").withStyle(ChatFormatting.GOLD));
         } else if (isPbf) {
-            tooltip.add(Component.literal("Щёчный фильтр для ПБФ «Хомяк» (поставляется без пломбы)").withStyle(ChatFormatting.GOLD));
+            tooltip.add(Component.literal("Щёчный фильтр (только для ПБФ «Хомяк»)").withStyle(ChatFormatting.AQUA));
         } else if (!isUnsealed(stack)) {
-            tooltip.add(Component.literal("Запечатан (держите ПКМ, чтобы сорвать пломбу)").withStyle(ChatFormatting.RED));
+            tooltip.add(Component.literal("Пломба на месте (удерживайте ПКМ, чтобы вскрыть)").withStyle(ChatFormatting.RED));
         } else {
-            tooltip.add(Component.literal("Пломба сорвана — готов к установке").withStyle(ChatFormatting.GREEN));
+            tooltip.add(Component.literal("Вскрыт — готов к вкручиванию").withStyle(ChatFormatting.GREEN));
         }
+        ChatFormatting col = pct > 50 ? ChatFormatting.GREEN : (pct > 15 ? ChatFormatting.YELLOW : ChatFormatting.RED);
+        tooltip.add(Component.literal("Ресурс очистки: " + pct + "%").withStyle(col));
         if (hasSock) {
-            tooltip.add(Component.literal("Надет защитный носок (износ снижен в 2 раза)").withStyle(ChatFormatting.AQUA));
+            tooltip.add(Component.literal("Надет защитный носок (ресурс увеличен в 2 раза)").withStyle(ChatFormatting.AQUA));
         }
-        tooltip.add(Component.literal("Shift + ПКМ в руке — проверить состояние по запаху").withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.literal("Shift + ПКМ с фильтром в руке — проверить по запаху").withStyle(ChatFormatting.GRAY));
     }
 }
