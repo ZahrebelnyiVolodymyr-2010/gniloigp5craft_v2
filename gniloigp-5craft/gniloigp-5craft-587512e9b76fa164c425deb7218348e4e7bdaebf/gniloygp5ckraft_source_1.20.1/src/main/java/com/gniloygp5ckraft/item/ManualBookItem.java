@@ -32,8 +32,7 @@ public class ManualBookItem extends Item {
     }
 
     @Override
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    public InteractionResultHolder use(Level level, Player player, InteractionHand hand) {
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         level.playSound(player, player.getX(), player.getY(), player.getZ(),
                 SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -45,8 +44,7 @@ public class ManualBookItem extends Item {
     }
 
     @Override
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List tooltip, TooltipFlag flag) {
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         String sub = switch (manualType) {
             case 0 -> "Формуляр на ПБФ «Хомяк» и ПБФ «Хомяк 2»";
             case 1 -> "Паспорт и инструкция к ГП-5";
