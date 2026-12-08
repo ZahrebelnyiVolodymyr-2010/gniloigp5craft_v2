@@ -72,7 +72,11 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("ozk_hood",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-4.7F, -8.8F, -4.7F, 9.4F, 11.2F, 9.4F),
+                CubeListBuilder.create()
+                        .texOffs(26, 0).addBox(-4.75F, -8.85F, -4.45F, 9.5F, 2.2F, 9.2F)
+                        .texOffs(26, 0).addBox(-4.75F, -6.65F, -1.2F, 9.5F, 9.1F, 5.95F)
+                        .texOffs(26, 0).addBox(-4.75F, -6.65F, -4.45F, 1.35F, 9.1F, 3.25F)
+                        .texOffs(26, 0).addBox(3.4F, -6.65F, -4.45F, 1.35F, 9.1F, 3.25F),
                 PartPose.ZERO);
 
         mr.addOrReplaceChild("gp5_goggles",
@@ -237,3 +241,4 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         this.head.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
     }
 }
+
