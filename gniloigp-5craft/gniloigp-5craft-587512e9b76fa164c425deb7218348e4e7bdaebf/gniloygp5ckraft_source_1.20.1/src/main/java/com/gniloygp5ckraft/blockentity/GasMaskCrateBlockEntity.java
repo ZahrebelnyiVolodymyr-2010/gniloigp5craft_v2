@@ -92,6 +92,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
                     : ((type == 10) ? ModItems.FILTER_PPM_YELLOW.get() : ModItems.FILTER_PPM_WHITE.get());
             for (int i = 0; i < 10; i++) {
                 items.setStackInSlot(i, new ItemStack(fItem, 1));
+                items.setStackInSlot(10 + i, new ItemStack(ModItems.BAG_PPM88.get(), 1));
                 items.setStackInSlot(20 + i, new ItemStack(ModItems.PPM88.get(), 1));
             }
             manualType = 8;
