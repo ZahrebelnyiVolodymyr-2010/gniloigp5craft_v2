@@ -213,18 +213,17 @@ save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/pbf_hamster_2.
 make_model("pbf_hamster_2", "pbf_hamster_2")
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/sangur_e2v.png", [[T,T,T,T,T,(12,13,15,255),(12,13,15,255),(12,13,15,255),(12,13,15,255),(12,13,15,255),(12,13,15,255),T,T,T,T,T],[T,T,T,T,(12,13,15,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(26,28,32,255),(26,28,32,255),(12,13,15,255),T,T,T,T],[T,T,T,(12,13,15,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(26,28,32,255),(26,28,32,255),(26,28,32,255),(12,13,15,255),T,T,T],[T,T,T,(12,13,15,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(38,41,46,255),(26,28,32,255),(26,28,32,255),(26,28,32,255),(12,13,15,255),T,T,T],[T,T,T,(12,13,15,255),(38,41,46,255),(12,13,15,255),(12,13,15,255),(38,41,46,255),(12,13,15,255),(12,13,15,255),(26,28,32,255),(26,28,32,255),(12,13,15,255),T,T,T],[T,T,(12,13,15,255),(26,28,32,255),(38,41,46,255),(12,13,15,255),(12,13,15,255),(38,41,46,255),(12,13,15,255),(12,13,15,255),(26,28,32,255),(26,28,32,255),(26,28,32,255),(12,13,15,255),T,T],[T,(12,13,15,255),(56,60,68,255),(12,13,15,255),(38,41,46,255),(38,41,46,255),(125,130,140,255),(125,130,140,255),(38,41,46,255),(26,28,32,255),(12,13,15,255),(44,48,54,255),(26,28,32,255),(12,13,15,255),T,T],[T,(12,13,15,255),(56,60,68,255),(12,13,15,255),(38,41,46,255),(125,130,140,255),(155,160,170,255),(155,160,170,255),(125,130,140,255),(26,28,32,255),(12,13,15,255),(44,48,54,255),(26,28,32,255),(12,13,15,255),T,T],[T,(12,13,15,255),(56,60,68,255),(12,13,15,255),(38,41,46,255),(38,41,46,255),(125,130,140,255),(125,130,140,255),(38,41,46,255),(26,28,32,255),(12,13,15,255),(44,48,54,255),(26,28,32,255),(12,13,15,255),T,T],[T,T,(12,13,15,255),(26,28,32,255),(38,41,46,255),(38,41,46,255),(220,38,38,255),(220,38,38,255),(38,41,46,255),(26,28,32,255),(26,28,32,255),(26,28,32,255),(12,13,15,255),T,T,T],[T,T,T,(12,13,15,255),(26,28,32,255),(38,41,46,255),(220,38,38,255),(220,38,38,255),(38,41,46,255),(26,28,32,255),(12,13,15,255),T,T,T,T,T],[T,T,T,T,(12,13,15,255),(12,13,15,255),(26,28,32,255),(26,28,32,255),(12,13,15,255),(12,13,15,255),T,T,T,T,T,T],[T,T,T,T,T,T,(12,13,15,255),(12,13,15,255),T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T],[T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T]])
 make_model("sangur_e2v", "sangur_e2v")
-for m in ("gp5", "sangur_e2v", "ppm88"):
-open(f"src/main/resources/data/gniloygp5ckraft/recipes/{m}_ozk.json", "w").write(json.dumps({"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"gniloygp5ckraft:{m}"}, {"item": "gniloygp5ckraft:ozk_hood"}], "result": {"item": f"gniloygp5ckraft:{m}_ozk"}}))
-open(f"src/main/resources/assets/gniloygp5ckraft/models/item/{m}_ozk.json", "w").write(json.dumps({"parent": "minecraft:item/generated", "textures": {"layer0": "gniloygp5ckraft:item/ozk_hood", "layer1": f"gniloygp5ckraft:item/{m}"}}))
+[open(f"src/main/resources/data/gniloygp5ckraft/recipes/{m}_ozk.json", "w").write(json.dumps({"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"gniloygp5ckraft:{m}"}, {"item": "gniloygp5ckraft:ozk_hood"}], "result": {"item": f"gniloygp5ckraft:{m}_ozk"}})) for m in ("gp5", "sangur_e2v", "ppm88")]
+[open(f"src/main/resources/assets/gniloygp5ckraft/models/item/{m}_ozk.json", "w").write(json.dumps({"parent": "minecraft:item/generated", "textures": {"layer0": "gniloygp5ckraft:item/ozk_hood", "layer1": f"gniloygp5ckraft:item/{m}"}})) for m in ("gp5", "sangur_e2v", "ppm88")]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/sangur_e2v_layer_1.png", [[(220,38,38,255) if (y in range(36,48) and x in range(48,64)) else ((74,98,58,255) if (y in range(42,54) and x in range(20,48)) else ((92,98,105,255) if (y in range(36,44) and x in range(12,28)) else ((155,210,225,210) if (y in range(20,30) and x in range(40,56)) else ((14,15,18,255) if (y in range(36,48) and x in range(12)) else (30,32,36,255))))) for x in range(64)] for y in range(64)])
 def san_px(x, y):
-d = ((x - 7.5) / 6.5)**2 + ((y - 7.5) / 4.2)**2
-if int(d * 100) in range(106, 500): return _T
-if int(d * 100) in range(73, 106): return (24,25,28,255)
-cd = int(((x - 7.5)**2 + (y - 7.5)**2) * 10)
-if cd in range(23): return (62,65,70,255) if (x in (7, 8) and y in (7, 8)) else (24,25,28,255)
-if cd in range(56): return (24,25,28,255)
-return (248,135,28,255) if (x + y) % 2 == 0 else (210,98,18,255)
+    d = ((x - 7.5) / 6.5)**2 + ((y - 7.5) / 4.2)**2
+    if int(d * 100) in range(106, 500): return _T
+    if int(d * 100) in range(73, 106): return (24,25,28,255)
+    cd = int(((x - 7.5)**2 + (y - 7.5)**2) * 10)
+    if cd in range(23): return (62,65,70,255) if (x in (7, 8) and y in (7, 8)) else (24,25,28,255)
+    if cd in range(56): return (24,25,28,255)
+    return (248,135,28,255) if (x + y) % 2 == 0 else (210,98,18,255)
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/filter_sangur.png", [[san_px(x, y) for x in range(16)] for y in range(16)])
 make_model("filter_sangur", "filter_sangur")
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/bag_sangur.png", [[(165,172,180,255) if ((y==1 and x in range(5,11)) or (y in range(2,5) and x in (4,11))) else ((30,32,36,255) if (y in range(4,15) and x in (3,12)) or (x in range(3,13) and y in (4,14)) else ((220,42,42,255) if (y in (8,9) and x in (7,8)) else ((185,192,200,255) if ((y==8 and x in (6,9)) or (x in (7,8) and y in (7,10))) else ((50,54,60,255) if (y in range(5,9) and x in range(4,12)) else ((36,40,46,255) if (y in range(9,14) and x in range(4,12)) else _T))))) for x in range(16)] for y in range(16)])
@@ -249,9 +248,7 @@ ppm_ic = [[_T,_T,_T,_T,_K,_K,_K,_K,_K,_K,_T,_T,_T,_T,_T,_T],[_T,_T,_T,_K,_R,_R,_
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/ppm88.png", ppm_ic)
 make_model("ppm88", "ppm88")
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/ppm88_layer_1.png", [[(235,235,235,255) if (y in range(36,48) and x in range(48,64)) else ((74,98,58,255) if (y in range(42,54) and x in range(20,48)) else ((145,152,160,255) if (y in range(36,44) and x in range(12,28)) else ((175,230,250,185) if (y in range(20,30) and x in range(40,56)) else ((22,24,28,255) if (y in range(36,48) and x in range(12)) else (32,35,40,255))))) for x in range(64)] for y in range(64)])
-for fn, sc in [("filter_ppm_green",(55,215,75,255)),("filter_ppm_yellow",(245,215,45,255)),("filter_ppm_white",(240,242,246,255))]:
-save_png(f"src/main/resources/assets/gniloygp5ckraft/textures/item/{fn}.png", [[B if (y in (1,2,3) and x in (6,9)) else (TH if (y in (2,3) and x in (7,8)) else (_T if y in (0,1,2,3,13,14,15) or x in (0,1,2,13,14,15) else (B if x in (3,12) or y in (4,12) else (sc if y in (7,8) else (36,39,45,255))))) for x in range(16)] for y in range(16)])
-make_model(fn, fn)
+[(save_png(f"src/main/resources/assets/gniloygp5ckraft/textures/item/{fn}.png", [[B if (y in (1,2,3) and x in (6,9)) else (TH if (y in (2,3) and x in (7,8)) else (_T if y in (0,1,2,3,13,14,15) or x in (0,1,2,13,14,15) else (B if x in (3,12) or y in (4,12) else (sc if y in (7,8) else (36,39,45,255))))) for x in range(16)] for y in range(16)]), make_model(fn, fn)) for fn, sc in [("filter_ppm_green",(55,215,75,255)),("filter_ppm_yellow",(245,215,45,255)),("filter_ppm_white",(240,242,246,255))]]
 camo = [(76,96,56,255),(54,70,40,255),(108,118,74,255),(42,46,38,255)]
 bp_ic = [[(120,126,112,255) if ((y==1 and x in range(5,11)) or (y in range(2,5) and x in (4,11))) else ((24,26,28,255) if (y in range(4,15) and x in (3,12)) or (x in range(3,13) and y in (4,14)) or (y in (8,9) and x in (7,8)) else (camo[(x+y)%4] if (y in range(5,14) and x in range(4,12)) else _T)) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/bag_ppm88.png", bp_ic)
@@ -260,7 +257,5 @@ save_png("src/main/resources/assets/gniloygp5ckraft/textures/models/armor/bag_7_
 mp_ic = [[_T if (x in (0,1,14,15) or y in (0,15)) else ((30,32,36,255) if (x in (2,13) or y in (1,14)) else ((175,230,250,255) if (y in (5,6,7) and x in range(6,10)) else ((32,34,38,255) if (y in range(4,12) and x in range(5,11)) else (58,82,52,255)))) for x in range(16)] for y in range(16)]
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/manual_ppm88.png", mp_ic)
 make_model("manual_ppm88", "manual_ppm88")
-for cb in ("crate_ppm88_green","crate_ppm88_yellow","crate_ppm88_white"):
-open(f"src/main/resources/assets/gniloygp5ckraft/blockstates/{cb}.json", "w").write(json.dumps({"variants": {"": {"model": f"gniloygp5ckraft:block/{cb}"}}}))
-open(f"src/main/resources/assets/gniloygp5ckraft/models/block/{cb}.json", "w").write(json.dumps({"textures": {"particle": "gniloygp5ckraft:block/crate_wood"}}))
-make_model(cb, "crate_icon")
+[(open(f"src/main/resources/assets/gniloygp5ckraft/blockstates/{cb}.json", "w").write(json.dumps({"variants": {"": {"model": f"gniloygp5ckraft:block/{cb}"}}})), open(f"src/main/resources/assets/gniloygp5ckraft/models/block/{cb}.json", "w").write(json.dumps({"textures": {"particle": "gniloygp5ckraft:block/crate_wood"}})), make_model(cb, "crate_icon")) for cb in ("crate_ppm88_green","crate_ppm88_yellow","crate_ppm88_white")]
+
