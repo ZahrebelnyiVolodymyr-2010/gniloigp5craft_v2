@@ -2,6 +2,7 @@ package com.gniloygp5ckraft.registry;
 
 import com.gniloygp5ckraft.GniloyGp5cKraft;
 import com.gniloygp5ckraft.blockentity.GasMaskCrateBlockEntity;
+import com.gniloygp5ckraft.ip4.Ip4Registry;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -25,6 +26,7 @@ public class ModBlockEntities {
                             ModBlocks.CRATE_RP6.get(),
                             ModBlocks.CRATE_PPM88_GREEN.get(),
                             ModBlocks.CRATE_PPM88_YELLOW.get(),
-                            ModBlocks.CRATE_PPM88_WHITE.get()
+                            ModBlocks.CRATE_PPM88_WHITE.get(),
+                            Ip4Registry.CRATE_IP4.get()
                     ).build(null));
 }
