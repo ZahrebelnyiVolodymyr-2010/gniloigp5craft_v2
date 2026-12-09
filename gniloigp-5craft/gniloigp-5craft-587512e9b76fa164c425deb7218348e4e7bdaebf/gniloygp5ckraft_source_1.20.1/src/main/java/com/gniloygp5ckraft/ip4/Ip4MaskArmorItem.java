@@ -2,6 +2,8 @@ package com.gniloygp5ckraft.ip4;
 
 import com.gniloygp5ckraft.item.Rp6RegenCartridgeItem;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -12,9 +14,12 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class Ip4MaskArmorItem extends ArmorItem {
     private final boolean hasOzkHood;
@@ -48,6 +53,22 @@ public class Ip4MaskArmorItem extends ArmorItem {
         return rp6.getItem() instanceof Rp6RegenCartridgeItem
                 && Rp6RegenCartridgeItem.isActivated(rp6)
                 && Rp6RegenCartridgeItem.getOxygenLeft(rp6) == 0;
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new IClientItemExtensions() {
+            private Ip4MaskModel model;
+
+            @Override
+            public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+                if (model == null) {
+                    model = new Ip4MaskModel(Minecraft.getInstance().getEntityModels().bakeLayer(Ip4MaskModel.LAYER));
+                }
+                model.setOzkHood(hasOzkHood);
+                return model;
+            }
+        });
     }
 
     @Override
