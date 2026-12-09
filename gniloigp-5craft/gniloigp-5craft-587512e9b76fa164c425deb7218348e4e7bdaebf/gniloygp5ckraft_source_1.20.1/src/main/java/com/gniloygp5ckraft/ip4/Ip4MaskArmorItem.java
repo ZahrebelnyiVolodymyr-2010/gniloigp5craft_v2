@@ -78,7 +78,8 @@ public class Ip4MaskArmorItem extends ArmorItem {
 
     @Override
     public void onInventoryTick(ItemStack stack, Level level, Player player, int slotIndex, int selectedIndex) {
-        if (level.isClientSide || slotIndex != EquipmentSlot.HEAD.getIndex()) return;
+        if (level.isClientSide) return;
+        if (player.getItemBySlot(EquipmentSlot.HEAD) != stack) return;
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
 
         if (!(chest.getItem() instanceof Ip4BagArmorItem)) {
@@ -128,4 +129,3 @@ public class Ip4MaskArmorItem extends ArmorItem {
         }
     }
 }
-
