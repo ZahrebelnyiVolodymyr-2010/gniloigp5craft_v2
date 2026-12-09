@@ -91,5 +91,11 @@
   "block.gniloygp5ckraft.crate_ppm88_green": "Ящик с противогазами ППМ-88 (Марка K — Хлор)",
   "block.gniloygp5ckraft.crate_ppm88_yellow": "Ящик с противогазами ППМ-88 (Марка E — Слезоточивый)",
   "block.gniloygp5ckraft.crate_ppm88_white": "Ящик с противогазами ППМ-88 (Марка B — Зарин)"
+    "item.gniloygp5ckraft.ip4": "Изолирующий противогаз ИП-4 (Шлем-маска МИА-1)",
+  "item.gniloygp5ckraft.ip4_ozk": "ИП-4 с капюшоном ОЗК",
+  "item.gniloygp5ckraft.bag_ip4": "Сумка-каркас противогаза ИП-4",
+  "block.gniloygp5ckraft.bag_ip4_block": "Сумка-каркас ИП-4",
+  "item.gniloygp5ckraft.manual_ip4": "Формуляр: Противогаз ИП-4",
+  "block.gniloygp5ckraft.crate_ip4": "Ящик с изолирующими противогазами ИП-4"
 }
 
