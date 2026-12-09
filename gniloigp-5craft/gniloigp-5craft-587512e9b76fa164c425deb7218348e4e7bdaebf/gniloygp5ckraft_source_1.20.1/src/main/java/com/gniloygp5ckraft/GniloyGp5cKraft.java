@@ -1,5 +1,6 @@
 package com.gniloygp5ckraft;
 
+import com.gniloygp5ckraft.ip4.Ip4Registry;
 import com.gniloygp5ckraft.item.GasFilterItem;
 import com.gniloygp5ckraft.registry.ModBlockEntities;
 import com.gniloygp5ckraft.registry.ModBlocks;
@@ -28,6 +29,7 @@ public class GniloyGp5cKraft {
         ModEffects.EFFECTS.register(modEventBus);
         ModMenus.MENUS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
+        Ip4Registry.register(modEventBus);
         modEventBus.addListener(this::addCreative);
     }
 
