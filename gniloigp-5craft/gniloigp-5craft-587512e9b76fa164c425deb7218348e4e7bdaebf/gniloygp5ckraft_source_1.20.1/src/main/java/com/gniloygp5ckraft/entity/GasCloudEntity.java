@@ -1,5 +1,6 @@
 package com.gniloygp5ckraft.entity;
 
+import com.gniloygp5ckraft.ip4.Ip4MaskArmorItem;
 import com.gniloygp5ckraft.item.GasFilterItem;
 import com.gniloygp5ckraft.item.GasMaskArmorItem;
 import com.gniloygp5ckraft.registry.ModEntities;
@@ -128,8 +129,8 @@ public class GasCloudEntity extends Entity {
                 List<LivingEntity> targets = this.level().getEntitiesOfClass(LivingEntity.class, area);
                 for (LivingEntity target : targets) {
                     ItemStack helmet = target.getItemBySlot(EquipmentSlot.HEAD);
-                    boolean protectedByFilter = false;
-                    if (helmet.getItem() instanceof GasMaskArmorItem gm) {
+                    boolean protectedByFilter = Ip4MaskArmorItem.isIp4ProtectionActive(target);
+                    if (!protectedByFilter && helmet.getItem() instanceof GasMaskArmorItem gm) {
                         protectedByFilter = consumeFilterPurity(helmet, gm.getMaskType(), lifeTicks);
                     }
 
@@ -169,5 +170,3 @@ public class GasCloudEntity extends Entity {
         tag.putInt("GasType", this.getGasType());
     }
 }
-
-
