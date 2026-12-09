@@ -71,7 +71,7 @@ public class Ip4BagArmorItem extends OzkArmorItem {
         if (!level.getBlockState(pos).canBeReplaced()) return InteractionResult.FAIL;
 
         if (!level.isClientSide) {
-            Direction facing = (player != null) ? player.getHorizontalDirection().getOpposite() : Direction.NORTH;
+            Direction facing = ctx.getHorizontalDirection().getOpposite();
             BlockState state = bagBlock.defaultBlockState().setValue(Ip4BagBlock.FACING, facing);
             level.setBlock(pos, state, 3);
             BlockEntity be = level.getBlockEntity(pos);
