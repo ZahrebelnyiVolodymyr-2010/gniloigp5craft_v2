@@ -1,5 +1,8 @@
 package com.gniloygp5ckraft.blockentity;
 
+import com.gniloygp5ckraft.ip4.Ip4BagArmorItem;
+import com.gniloygp5ckraft.ip4.Ip4MaskArmorItem;
+import com.gniloygp5ckraft.ip4.Ip4Registry;
 import com.gniloygp5ckraft.item.GasFilterItem;
 import com.gniloygp5ckraft.item.GasMaskArmorItem;
 import com.gniloygp5ckraft.item.GasMaskBagItem;
@@ -43,7 +46,7 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
 
     public GasMaskCrateBlockEntity(BlockPos pos, BlockState state, int crateType) {
         super(ModBlockEntities.GAS_MASK_CRATE_BE.get(), pos, state);
-        if (crateType >= 0 && crateType <= 11) {
+        if (crateType >= 0 && crateType <= 12) {
             fillPreset(crateType);
         }
     }
@@ -96,6 +99,15 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
                 items.setStackInSlot(20 + i, new ItemStack(ModItems.PPM88.get(), 1));
             }
             manualType = 8;
+            parchmentMask = 7;
+            return;
+        }
+
+        if (type == 12) {
+            for (int i = 0; i < 10; i++) {
+                items.setStackInSlot(10 + i, Ip4BagArmorItem.createFullBag());
+            }
+            manualType = 9;
             parchmentMask = 7;
             return;
         }
@@ -157,9 +169,11 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             case 6 -> new ItemStack(ModItems.MANUAL_RP6.get());
             case 7 -> new ItemStack(ModItems.MANUAL_SANGUR.get());
             case 8 -> new ItemStack(ModItems.MANUAL_PPM88.get());
+            case 9 -> new ItemStack(Ip4Registry.MANUAL_IP4.get());
             default -> ItemStack.EMPTY;
         };
     }
+
     public ItemStackHandler getItems() { return items; }
     public boolean isLocked() { return locked; }
     public boolean isLidOpen() { return lidOpen; }
@@ -216,134 +230,126 @@ public class GasMaskCrateBlockEntity extends BlockEntity {
             }
             int targetStart = -1;
             if (held.getItem() instanceof GasFilterItem) targetStart = 0;
-            else if (held.getItem() instanceof GasMaskBagItem) targetStart = 10;
-            else if (held.getItem() instanceof GasMaskArmorItem) targetStart = 20;
+            else if (held.getItem() instanceof GasMaskBagItem || held.getItem() instanceof Ip4BagArmorItem) targetStart = 10;
+            else if (held.getItem() instanceof GasMaskArmorItem || held.getItem() instanceof Ip4MaskArmorItem) targetStart = 20;
 
             if (targetStart == 0 || targetStart == 10 || targetStart == 20) {
                 for (int i = 0; i < 10; i++) {
                     if (items.getStackInSlot(targetStart + i).isEmpty()) {
                         items.setStackInSlot(targetStart + i, held.split(1));
-                        level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
-                        sync();
-                        return true;
-                    }
-                }
-                player.displayClientMessage(Component.literal("Этот слой в ящике уже заполнен (10/10)").withStyle(ChatFormatting.RED), true);
-                return true;
-            }
-        }
-
-        if (manualType != -1) {
-            ItemStack book = getManualStackForType(manualType);
-            manualType = -1;
-            giveOrDrop(player, book);
-            level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 1.1F);
-            player.displayClientMessage(Component.literal("Вы взяли формуляр: ").append(book.getHoverName()).withStyle(ChatFormatting.YELLOW), true);
-            sync();
-            return true;
-        }
-        if ((parchmentMask & 4) != 0) {
-            parchmentMask &= ~4;
-            giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
-            level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
-            sync();
-            return true;
-        }
-        if (!isLayerEmpty(20)) {
-            for (int i = 9; i != -1; i--) {
-                ItemStack st = items.getStackInSlot(20 + i);
-                if (!st.isEmpty()) {
-                    items.setStackInSlot(20 + i, ItemStack.EMPTY);
-                    giveOrDrop(player, st);
-                    level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.9F, 1.0F);
-                    sync();
-                    return true;
-                }
-            }
-        }
-        if ((parchmentMask & 2) != 0) {
-            parchmentMask &= ~2;
-            giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
-            level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
-            sync();
-            return true;
-        }
-        if (!isLayerEmpty(10)) {
-            for (int i = 9; i != -1; i--) {
-                ItemStack st = items.getStackInSlot(10 + i);
-                if (!st.isEmpty()) {
-                    items.setStackInSlot(10 + i, ItemStack.EMPTY);
-                    giveOrDrop(player, st);
-                    level.playSound(null, worldPosition, SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.BLOCKS, 0.9F, 1.0F);
-                    sync();
-                    return true;
-                }
-            }
-        }
-        if ((parchmentMask & 1) != 0) {
-            parchmentMask &= ~1;
-            giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
-            level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
-            sync();
-            return true;
-        }
-        if (!isLayerEmpty(0)) {
-            for (int i = 9; i != -1; i--) {
-                ItemStack st = items.getStackInSlot(i);
-                if (!st.isEmpty()) {
-                    items.setStackInSlot(i, ItemStack.EMPTY);
-                    giveOrDrop(player, st);
-                    level.playSound(null, worldPosition, SoundEvents.ARMOR_EQUIP_IRON, SoundSource.BLOCKS, 0.9F, 1.1F);
-                    sync();
-                    return true;
-                }
-            }
-        }
-
-        player.displayClientMessage(Component.literal("Ящик пуст").withStyle(ChatFormatting.GRAY), true);
-        return true;
-    }
-
-    private void giveOrDrop(Player player, ItemStack stack) {
-        if (!player.getInventory().add(stack)) player.drop(stack, false);
-    }
-
-    private void sync() {
-        setChanged();
-        if (level != null && !level.isClientSide) {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
-        }
-    }
-
-    @Override
-    protected void saveAdditional(CompoundTag tag) {
-        super.saveAdditional(tag);
-        tag.put("CrateItems", items.serializeNBT());
-        tag.putBoolean("Locked", locked);
-        tag.putBoolean("LidOpen", lidOpen);
-        tag.putInt("ManualType", manualType);
-        tag.putInt("ParchmentMask", parchmentMask);
-    }
-
-    @Override
-    public void load(CompoundTag tag) {
-        super.load(tag);
-        if (tag.contains("CrateItems")) items.deserializeNBT(tag.getCompound("CrateItems"));
-        locked = tag.getBoolean("Locked");
-        lidOpen = tag.getBoolean("LidOpen");
-        manualType = tag.contains("ManualType") ? tag.getInt("ManualType") : -1;
-        parchmentMask = tag.getInt("ParchmentMask");
-    }
-
-    @Override
-    public CompoundTag getUpdateTag() {
-        CompoundTag tag = new CompoundTag();
-        saveAdditional(tag);
-        return tag;
-    }
-
-    @Override
-    public @Nullable Packet<ClientGamePacketListener> getUpdatePacket() {
-        return ClientboundBlockEntityDataPacket.create(this);
-    }
+level.playSound(null, worldPosition, SoundEvents.ITEM_FRAME_ADD_ITEM, SoundSource.BLOCKS, 1.0F, 1.0F);
+sync();
+return true;
+}
+}
+player.displayClientMessage(Component.literal("Этот слой в ящике уже заполнен (10/10)").withStyle(ChatFormatting.RED), true);
+return true;
+}
+}
+if (manualType != -1) {
+ItemStack book = getManualStackForType(manualType);
+manualType = -1;
+giveOrDrop(player, book);
+level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 1.1F);
+player.displayClientMessage(Component.literal("Вы взяли формуляр: ").append(book.getHoverName()).withStyle(ChatFormatting.YELLOW), true);
+sync();
+return true;
+}
+if ((parchmentMask & 4) != 0) {
+parchmentMask &= ~4;
+giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
+level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
+sync();
+return true;
+}
+if (!isLayerEmpty(20)) {
+for (int i = 9; i != -1; i--) {
+ItemStack st = items.getStackInSlot(20 + i);
+if (!st.isEmpty()) {
+items.setStackInSlot(20 + i, ItemStack.EMPTY);
+giveOrDrop(player, st);
+level.playSound(null, worldPosition, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.9F, 1.0F);
+sync();
+return true;
+}
+}
+}
+if ((parchmentMask & 2) != 0) {
+parchmentMask &= ~2;
+giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
+level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
+sync();
+return true;
+}
+if (!isLayerEmpty(10)) {
+for (int i = 9; i != -1; i--) {
+ItemStack st = items.getStackInSlot(10 + i);
+if (!st.isEmpty()) {
+items.setStackInSlot(10 + i, ItemStack.EMPTY);
+giveOrDrop(player, st);
+level.playSound(null, worldPosition, SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.BLOCKS, 0.9F, 1.0F);
+sync();
+return true;
+}
+}
+}
+if ((parchmentMask & 1) != 0) {
+parchmentMask &= ~1;
+giveOrDrop(player, new ItemStack(ModItems.PARCHMENT_PAPER.get()));
+level.playSound(null, worldPosition, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.0F, 0.8F);
+sync();
+return true;
+}
+if (!isLayerEmpty(0)) {
+for (int i = 9; i != -1; i--) {
+ItemStack st = items.getStackInSlot(i);
+if (!st.isEmpty()) {
+items.setStackInSlot(i, ItemStack.EMPTY);
+giveOrDrop(player, st);
+level.playSound(null, worldPosition, SoundEvents.ARMOR_EQUIP_IRON, SoundSource.BLOCKS, 0.9F, 1.1F);
+sync();
+return true;
+}
+}
+}
+player.displayClientMessage(Component.literal("Ящик пуст").withStyle(ChatFormatting.GRAY), true);
+return true;
+}
+private void giveOrDrop(Player player, ItemStack stack) {
+if (!player.getInventory().add(stack)) player.drop(stack, false);
+}
+private void sync() {
+setChanged();
+if (level != null && !level.isClientSide) {
+level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+}
+}
+@Override
+protected void saveAdditional(CompoundTag tag) {
+super.saveAdditional(tag);
+tag.put("CrateItems", items.serializeNBT());
+tag.putBoolean("Locked", locked);
+tag.putBoolean("LidOpen", lidOpen);
+tag.putInt("ManualType", manualType);
+tag.putInt("ParchmentMask", parchmentMask);
+}
+@Override
+public void load(CompoundTag tag) {
+super.load(tag);
+if (tag.contains("CrateItems")) items.deserializeNBT(tag.getCompound("CrateItems"));
+locked = tag.getBoolean("Locked");
+lidOpen = tag.getBoolean("LidOpen");
+manualType = tag.contains("ManualType") ? tag.getInt("ManualType") : -1;
+parchmentMask = tag.getInt("ParchmentMask");
+}
+@Override
+public CompoundTag getUpdateTag() {
+CompoundTag tag = new CompoundTag();
+saveAdditional(tag);
+return tag;
+}
+@Override
+public @Nullable Packet getUpdatePacket() {
+return ClientboundBlockEntityDataPacket.create(this);
+}
 }
