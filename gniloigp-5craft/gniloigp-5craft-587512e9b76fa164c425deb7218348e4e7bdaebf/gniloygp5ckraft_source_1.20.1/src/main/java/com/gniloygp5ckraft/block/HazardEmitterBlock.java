@@ -1,5 +1,6 @@
 package com.gniloygp5ckraft.block;
 
+import com.gniloygp5ckraft.ip4.Ip4MaskArmorItem;
 import com.gniloygp5ckraft.item.GasFilterItem;
 import com.gniloygp5ckraft.item.GasMaskArmorItem;
 import com.gniloygp5ckraft.item.OzkArmorItem;
@@ -61,9 +62,9 @@ public class HazardEmitterBlock extends Block {
 
     private void handleInvisibleGas(LivingEntity target) {
         ItemStack helmet = target.getItemBySlot(EquipmentSlot.HEAD);
-        boolean protectedByMask = false;
+        boolean protectedByMask = Ip4MaskArmorItem.isIp4ProtectionActive(target);
 
-        if (helmet.getItem() instanceof GasMaskArmorItem gm) {
+        if (!protectedByMask && helmet.getItem() instanceof GasMaskArmorItem gm) {
             List<ItemStack> filters = GasMaskArmorItem.getInstalledFilters(helmet);
             int needed = (gm.getMaskType() == 0 || gm.getMaskType() == 2) ? 2 : 1;
             if (filters.size() >= needed) {
@@ -134,8 +135,13 @@ public class HazardEmitterBlock extends Block {
                     SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 0.35F, isEnriched ? 1.9F : 1.5F);
         }
 
+        if (Ip4MaskArmorItem.isIp4ProtectionActive(target)) {
+            return;
+        }
+
         boolean hasHead = (target.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof GasMaskArmorItem)
-                || (target.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof OzkArmorItem);
+                || (target.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof OzkArmorItem)
+                || (target.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof Ip4MaskArmorItem);
         boolean hasChest = target.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof OzkArmorItem;
         boolean hasLegs = target.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof OzkArmorItem;
         boolean hasFeet = target.getItemBySlot(EquipmentSlot.FEET).getItem() instanceof OzkArmorItem;
