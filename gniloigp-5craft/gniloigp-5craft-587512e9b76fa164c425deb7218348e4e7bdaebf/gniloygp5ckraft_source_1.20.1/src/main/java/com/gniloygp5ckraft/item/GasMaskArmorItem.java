@@ -264,7 +264,7 @@ return super.use(level, player, hand);
         for (ItemStack f : filters) {
             if (!GasFilterItem.isUnsealed(f) || GasFilterItem.isExpired(f)) continue;
             boolean hasSock = f.getItem() instanceof GasFilterItem gf && gf.hasSock();
-            int interval = inHazard ? (hasSock ? 2 : 1) : (hasSock ? 16 : 8);
+int interval = inHazard ? (hasSock ? 12 : 6) : (hasSock ? 30 : 15);
             if (level.getGameTime() % interval == 0) {
                 GasFilterItem.setPurity(f, GasFilterItem.getPurity(f) - 1);
                 changed = true;
