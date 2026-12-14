@@ -19,7 +19,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.items.ItemStackHandler;
 
 import java.util.List;
 
@@ -49,15 +48,14 @@ public class GasCloudEntity extends Entity {
     }
 
     private boolean consumeFilterPurity(ItemStack helmet, int maskType, int gasType, int currentLifeTicks) {
-        if (!helmet.hasTag() || !helmet.getTag().contains("Filters")) return false;
-        ItemStackHandler handler = new ItemStackHandler(2);
-        handler.deserializeNBT(helmet.getTag().getCompound("Filters"));
+        List<ItemStack> filters = GasMaskArmorItem.getInstalledFilters(helmet);
         int needed = (maskType == 0 || maskType == 2) ? 2 : 1;
+        if (filters.size() < needed) return false;
 
         boolean allValid = true;
         boolean changed = false;
         for (int i = 0; i < needed; i++) {
-            ItemStack f = handler.getStackInSlot(i);
+            ItemStack f = filters.get(i);
             if (f.isEmpty() || !(f.getItem() instanceof GasFilterItem gf) || !GasFilterItem.isUnsealed(f)) {
                 allValid = false;
                 break;
@@ -74,12 +72,11 @@ public class GasCloudEntity extends Entity {
             int interval = gf.hasSock() ? 40 : 20;
             if (currentLifeTicks % interval == 0) {
                 GasFilterItem.setPurity(f, purity - 1);
-                handler.setStackInSlot(i, f);
                 changed = true;
             }
         }
         if (changed) {
-            helmet.getTag().put("Filters", handler.serializeNBT());
+            GasMaskArmorItem.saveInstalledFilters(helmet, filters);
         }
         return allValid;
     }
