@@ -48,7 +48,7 @@ public class GasCloudEntity extends Entity {
         this.entityData.define(GAS_TYPE, 0);
     }
 
-    private boolean consumeFilterPurity(ItemStack helmet, int maskType, int currentLifeTicks) {
+    private boolean consumeFilterPurity(ItemStack helmet, int maskType, int gasType, int currentLifeTicks) {
         if (!helmet.hasTag() || !helmet.getTag().contains("Filters")) return false;
         ItemStackHandler handler = new ItemStackHandler(2);
         handler.deserializeNBT(helmet.getTag().getCompound("Filters"));
@@ -59,6 +59,10 @@ public class GasCloudEntity extends Entity {
         for (int i = 0; i < needed; i++) {
             ItemStack f = handler.getStackInSlot(i);
             if (f.isEmpty() || !(f.getItem() instanceof GasFilterItem gf) || !GasFilterItem.isUnsealed(f)) {
+                allValid = false;
+                break;
+            }
+            if (gf.getTargetGasType() != -1 && gf.getTargetGasType() != gasType) {
                 allValid = false;
                 break;
             }
@@ -131,7 +135,7 @@ public class GasCloudEntity extends Entity {
                     ItemStack helmet = target.getItemBySlot(EquipmentSlot.HEAD);
                     boolean protectedByFilter = Ip4MaskArmorItem.isIp4ProtectionActive(target);
                     if (!protectedByFilter && helmet.getItem() instanceof GasMaskArmorItem gm) {
-                        protectedByFilter = consumeFilterPurity(helmet, gm.getMaskType(), lifeTicks);
+                        protectedByFilter = consumeFilterPurity(helmet, gm.getMaskType(), type, lifeTicks);
                     }
 
                     if (protectedByFilter) {
@@ -170,3 +174,4 @@ public class GasCloudEntity extends Entity {
         tag.putInt("GasType", this.getGasType());
     }
 }
+
