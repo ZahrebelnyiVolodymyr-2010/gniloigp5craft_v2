@@ -4,6 +4,7 @@ import com.gniloygp5ckraft.door.HermeticDoorSystem;
 import com.gniloygp5ckraft.door.HermeticHatchSystem;
 import com.gniloygp5ckraft.ip4.Ip4Registry;
 import com.gniloygp5ckraft.item.GasFilterItem;
+import com.gniloygp5ckraft.music.ModDiscsSystem;
 import com.gniloygp5ckraft.registry.ModBlockEntities;
 import com.gniloygp5ckraft.registry.ModBlocks;
 import com.gniloygp5ckraft.registry.ModEffects;
@@ -34,6 +35,7 @@ public class GniloyGp5cKraft {
         Ip4Registry.register(modEventBus);
         HermeticDoorSystem.register(modEventBus);
         HermeticHatchSystem.register(modEventBus);
+        ModDiscsSystem.register(modEventBus);
         modEventBus.addListener(this::addCreative);
     }
 
