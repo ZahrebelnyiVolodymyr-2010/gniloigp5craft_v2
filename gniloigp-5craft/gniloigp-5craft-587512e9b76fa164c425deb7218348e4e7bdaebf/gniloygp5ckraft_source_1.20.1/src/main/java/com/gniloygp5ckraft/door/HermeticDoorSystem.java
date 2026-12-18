@@ -1,7 +1,6 @@
 package com.gniloygp5ckraft.door;
 
 import com.gniloygp5ckraft.GniloyGp5cKraft;
-import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -145,13 +144,15 @@ public class HermeticDoorSystem {
             }
         }
     }
+
     public static class HermeticDoorBlock extends BaseEntityBlock {
         public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
         public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
         public HermeticDoorBlock() {
-            super(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(6.0F, 1200.0F)
-                    .sound(SoundType.NETHERITE_BLOCK).noOcclusion());
+            super(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape()
+                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false));
             this.registerDefaultState(this.stateDefinition.any()
                     .setValue(FACING, Direction.NORTH)
                     .setValue(OPEN, false));
@@ -254,8 +255,9 @@ public class HermeticDoorSystem {
         public static final IntegerProperty DY = IntegerProperty.create("dy", 0, 2);
 
         public HermeticDoorPartBlock() {
-            super(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(6.0F, 1200.0F)
-                    .sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable());
+            super(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(-1.0F, 3600000.0F)
+                    .sound(SoundType.NETHERITE_BLOCK).noOcclusion().noLootTable().dynamicShape()
+                    .isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false));
             this.registerDefaultState(this.stateDefinition.any()
                     .setValue(FACING, Direction.NORTH)
                     .setValue(DX, 1)
@@ -365,13 +367,12 @@ public class HermeticDoorSystem {
         public void load(CompoundTag tag) {
             super.load(tag);
             unlocked = tag.getBoolean("Unlocked");
-            valveTurns = tag.getInt("ValveTurns");
-        }
-
-        @Override
-        public CompoundTag getUpdateTag() {
-            CompoundTag tag = new CompoundTag();
-            saveAdditional(tag);
+valveTurns = tag.getInt("ValveTurns");
+}
+@Override
+public CompoundTag getUpdateTag() {
+CompoundTag tag = new CompoundTag();
+saveAdditional(tag);
 return tag;
 }
 @Nullable
@@ -411,7 +412,7 @@ level.playSound(null, pkt.pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCK
 ctx.get().setPacketHandled(true);
 }
 }
-      @OnlyIn(Dist.CLIENT)
+        @OnlyIn(Dist.CLIENT)
     public static class ClientInit {
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(HERMETIC_DOOR_BE.get(), HermeticDoorRenderer::new);
@@ -454,25 +455,20 @@ ctx.get().setPacketHandled(true);
             g.renderOutline(cx - 115, cy - 115, 230, 230, 0xFF181A1D);
 
             int boltOffset = Math.min(24, turns * 4);
-            // Тяги-ригели вверх, вниз, влево и вправо
             g.fill(cx - 8, cy - 106 + boltOffset, cx + 8, cy - 30, 0xFF3E4247);
             g.fill(cx - 8, cy + 30, cx + 8, cy + 106 - boltOffset, 0xFF3E4247);
             g.fill(cx - 106 + boltOffset, cy - 8, cx - 30, cy + 8, 0xFF3E4247);
             g.fill(cx + 30, cy - 8, cx + 106 - boltOffset, cy + 8, 0xFF3E4247);
 
-            // Центральная муфта
             g.fill(cx - 24, cy - 24, cx + 24, cy + 24, 0xFF2B2D30);
 
-            // Красный штурвал (вентиль) с вращением
             PoseStack pose = g.pose();
             pose.pushPose();
             pose.translate(cx, cy, 0);
             pose.mulPose(Axis.ZP.rotationDegrees(visualAngle));
 
-            // 4 спицы вентиля
             g.fill(-48, -6, 48, 6, 0xFF9E1B1B);
             g.fill(-6, -48, 6, 48, 0xFF9E1B1B);
-            // Обод штурвала (восьмиугольник из сегментов)
             for (int i = 0; i < 12; i++) {
                 pose.pushPose();
                 pose.mulPose(Axis.ZP.rotationDegrees(i * 30.0F));
@@ -480,7 +476,6 @@ ctx.get().setPacketHandled(true);
                 g.fill(-12, -52, 12, -46, 0xFFE53935);
                 pose.popPose();
             }
-            // Центральная гайка вентиля
             g.fill(-12, -12, 12, 12, 0xFFB71C1C);
             g.fill(-6, -6, 6, 6, 0xFF424242);
             pose.popPose();
@@ -547,23 +542,16 @@ ctx.get().setPacketHandled(true);
 
             VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(WHITE_TEX));
 
-            // 1. Внешняя неподвижная рама проёма 3x3x1 (от X=-1.5 до +1.5, Y=0 до 3.0, Z=-0.5 до +0.5)
-            // Массивные петли слева (снаружи)
             drawBox(pose, vc, -1.52F, 0.35F, -0.56F, -1.32F, 0.85F, -0.35F, 0.16F, 0.15F, 0.14F, light);
             drawBox(pose, vc, -1.52F, 2.15F, -0.56F, -1.32F, 2.65F, -0.35F, 0.16F, 0.15F, 0.14F, light);
 
-            // 2. Поворотная створка двери вокруг левой петли (-1.45, 0, -0.45)
             pose.translate(-1.45D, 0.0D, -0.45D);
             pose.mulPose(Axis.YP.rotationDegrees(-openAngle));
             pose.translate(1.45D, 0.0D, 0.45D);
 
-            // Основное тело полотна 3x3x1 (толщина почти целый блок)
-            // Наружная коричневая половина (Z от -0.48 до 0.0)
             drawBox(pose, vc, -1.48F, 0.02F, -0.48F, 1.48F, 2.98F, 0.0F, 0.36F, 0.24F, 0.17F, light);
-            // Внутренняя светло-серая половина (Z от 0.0 до +0.48)
             drawBox(pose, vc, -1.48F, 0.02F, 0.0F, 1.48F, 2.98F, 0.48F, 0.56F, 0.58F, 0.61F, light);
 
-            // Наружные рёбра жёсткости (коричневая решётка как на 1 фото)
             float[] cols = {-1.48F, -0.52F, 0.44F, 1.40F};
             for (float x : cols) {
                 drawBox(pose, vc, x, 0.02F, -0.50F, x + 0.08F, 2.98F, -0.47F, 0.27F, 0.18F, 0.13F, light);
@@ -572,16 +560,13 @@ ctx.get().setPacketHandled(true);
             for (float y : rows) {
                 drawBox(pose, vc, -1.48F, y, -0.50F, 1.48F, y + 0.08F, -0.47F, 0.27F, 0.18F, 0.13F, light);
             }
-            // Болтовые накладки на перекрестиях снаружи
             for (float x : new float[]{-0.55F, 0.41F}) {
                 for (float y : new float[]{0.95F, 1.95F}) {
                     drawBox(pose, vc, x, y, -0.515F, x + 0.14F, y + 0.14F, -0.48F, 0.15F, 0.13F, 0.11F, light);
                 }
             }
-            // Наружный запорный рычаг справа
             drawBox(pose, vc, 1.24F, 1.32F, -0.54F, 1.34F, 1.72F, -0.48F, 0.14F, 0.14F, 0.15F, light);
 
-            // Внутренние рёбра и ригели (серая сторона как на 2 фото)
             for (float x : cols) {
                 drawBox(pose, vc, x, 0.02F, 0.47F, x + 0.08F, 2.98F, 0.50F, 0.42F, 0.44F, 0.47F, light);
             }
@@ -589,26 +574,21 @@ ctx.get().setPacketHandled(true);
                 drawBox(pose, vc, -1.48F, y, 0.47F, 1.48F, y + 0.08F, 0.50F, 0.42F, 0.44F, 0.47F, light);
             }
 
-            // 4 запорные тяги-ригели на внутренней стороне (сдвигаются к центру при повороте вентиля)
             float retract = Math.min(0.24F, be.getValveTurns() * 0.04F);
             drawBox(pose, vc, -0.05F, 1.72F, 0.48F, 0.05F, 2.96F - retract, 0.53F, 0.28F, 0.30F, 0.33F, light);
             drawBox(pose, vc, -0.05F, 0.04F + retract, 0.48F, 0.05F, 1.28F, 0.53F, 0.28F, 0.30F, 0.33F, light);
             drawBox(pose, vc, -1.46F + retract, 1.45F, 0.48F, -0.22F, 1.55F, 0.53F, 0.28F, 0.30F, 0.33F, light);
             drawBox(pose, vc, 0.22F, 1.45F, 0.48F, 1.46F - retract, 1.55F, 0.53F, 0.28F, 0.30F, 0.33F, light);
 
-            // Красный штурвал (вентиль) по центру внутренней стороны (X=0, Y=1.50, Z=0.55)
             pose.pushPose();
             pose.translate(0.0D, 1.50D, 0.55D);
             pose.mulPose(Axis.ZP.rotationDegrees(valveAngle));
-            // Крестовина-спицы вентиля
             drawBox(pose, vc, -0.34F, -0.04F, -0.02F, 0.34F, 0.04F, 0.03F, 0.68F, 0.12F, 0.12F, light);
             drawBox(pose, vc, -0.04F, -0.34F, -0.02F, 0.04F, 0.34F, 0.03F, 0.68F, 0.12F, 0.12F, light);
-            // Обод штурвала
             drawBox(pose, vc, -0.36F, 0.30F, -0.03F, 0.36F, 0.38F, 0.04F, 0.82F, 0.15F, 0.15F, light);
             drawBox(pose, vc, -0.36F, -0.38F, -0.03F, 0.36F, -0.30F, 0.04F, 0.82F, 0.15F, 0.15F, light);
             drawBox(pose, vc, -0.38F, -0.36F, -0.03F, -0.30F, 0.36F, 0.04F, 0.82F, 0.15F, 0.15F, light);
             drawBox(pose, vc, 0.30F, -0.36F, -0.03F, 0.38F, 0.36F, 0.04F, 0.82F, 0.15F, 0.15F, light);
-            // Центральная ступица
             drawBox(pose, vc, -0.09F, -0.09F, -0.05F, 0.09F, 0.09F, 0.06F, 0.55F, 0.10F, 0.10F, light);
             pose.popPose();
 
@@ -618,25 +598,20 @@ ctx.get().setPacketHandled(true);
         private static void drawBox(PoseStack pose, VertexConsumer vc, float x1, float y1, float z1, float x2, float y2, float z2, float r, float g, float b, int light) {
             Matrix4f m = pose.last().pose();
             Matrix3f n = pose.last().normal();
-            // Front (Z-)
             quad(vc, m, n, x1, y1, z1, x2, y1, z1, x2, y2, z1, x1, y2, z1, 0, 0, -1, r * 0.92F, g * 0.92F, b * 0.92F, light);
-            // Back (Z+)
-quad(vc, m, n, x2, y1, z2, x1, y1, z2, x1, y2, z2, x2, y2, z2, 0, 0, 1, r, g, b, light);
-// Left (X-)
-quad(vc, m, n, x1, y1, z2, x1, y1, z1, x1, y2, z1, x1, y2, z2, -1, 0, 0, r * 0.85F, g * 0.85F, b * 0.85F, light);
-// Right (X+)
-quad(vc, m, n, x2, y1, z1, x2, y1, z2, x2, y2, z2, x2, y2, z1, 1, 0, 0, r * 0.85F, g * 0.85F, b * 0.85F, light);
-// Top (Y+)
-quad(vc, m, n, x1, y2, z1, x2, y2, z1, x2, y2, z2, x1, y2, z2, 0, 1, 0, r * 1.05F, g * 1.05F, b * 1.05F, light);
-// Bottom (Y-)
-quad(vc, m, n, x1, y1, z2, x2, y1, z2, x2, y1, z1, x1, y1, z1, 0, -1, 0, r * 0.75F, g * 0.75F, b * 0.75F, light);
-}
-private static void quad(VertexConsumer vc, Matrix4f m, Matrix3f n,
-float x1, float y1, float z1, float x2, float y2, float z2,
-float x3, float y3, float z3, float x4, float y4, float z4,
-float nx, float ny, float nz, float r, float g, float b, int light) {
-vc.vertex(m, x1, y1, z1).color(r, g, b, 1.0F).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
-vc.vertex(m, x2, y2, z2).color(r, g, b, 1.0F).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+            quad(vc, m, n, x2, y1, z2, x1, y1, z2, x1, y2, z2, x2, y2, z2, 0, 0, 1, r, g, b, light);
+            quad(vc, m, n, x1, y1, z2, x1, y1, z1, x1, y2, z1, x1, y2, z2, -1, 0, 0, r * 0.85F, g * 0.85F, b * 0.85F, light);
+            quad(vc, m, n, x2, y1, z1, x2, y1, z2, x2, y2, z2, x2, y2, z1, 1, 0, 0, r * 0.85F, g * 0.85F, b * 0.85F, light);
+            quad(vc, m, n, x1, y2, z1, x2, y2, z1, x2, y2, z2, x1, y2, z2, 0, 1, 0, r * 1.05F, g * 1.05F, b * 1.05F, light);
+            quad(vc, m, n, x1, y1, z2, x2, y1, z2, x2, y1, z1, x1, y1, z1, 0, -1, 0, r * 0.75F, g * 0.75F, b * 0.75F, light);
+        }
+
+        private static void quad(VertexConsumer vc, Matrix4f m, Matrix3f n,
+                                 float x1, float y1, float z1, float x2, float y2, float z2,
+                                 float x3, float y3, float z3, float x4, float y4, float z4,
+                                 float nx, float ny, float nz, float r, float g, float b, int light) {
+            vc.vertex(m, x1, y1, z1).color(r, g, b, 1.0F).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+            vc.vertex(m, x2, y2, z2).color(r, g, b, 1.0F).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
 vc.vertex(m, x3, y3, z3).color(r, g, b, 1.0F).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
 vc.vertex(m, x4, y4, z4).color(r, g, b, 1.0F).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
 }
