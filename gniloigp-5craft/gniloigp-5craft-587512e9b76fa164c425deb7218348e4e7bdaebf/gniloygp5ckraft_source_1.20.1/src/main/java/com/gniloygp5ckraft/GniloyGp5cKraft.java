@@ -1,5 +1,6 @@
 package com.gniloygp5ckraft;
 
+import com.gniloygp5ckraft.door.HermeticDoorSystem;
 import com.gniloygp5ckraft.ip4.Ip4Registry;
 import com.gniloygp5ckraft.item.GasFilterItem;
 import com.gniloygp5ckraft.registry.ModBlockEntities;
@@ -30,6 +31,7 @@ public class GniloyGp5cKraft {
         ModMenus.MENUS.register(modEventBus);
         ModEntities.ENTITIES.register(modEventBus);
         Ip4Registry.register(modEventBus);
+        HermeticDoorSystem.register(modEventBus);
         modEventBus.addListener(this::addCreative);
     }
 
