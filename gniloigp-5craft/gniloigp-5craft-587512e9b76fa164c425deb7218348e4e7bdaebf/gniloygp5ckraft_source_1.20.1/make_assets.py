@@ -278,5 +278,25 @@ import json; _p="src/main/resources/assets/gniloygp5ckraft/lang/ru_ru.json"; _d=
 save_png("src/main/resources/assets/gniloygp5ckraft/textures/item/hermetic_hatch.png", [[(215,35,35,255) if (x in (5,10) and y in range(8,13)) else ((165,172,180,255) if (x in (1,14) or y in (1,14) or y in (7,8)) else ((236,239,243,255) if (x in range(1,15) and y in range(1,15)) else (0,0,0,0))) for x in range(16)] for y in range(16)])
 open("src/main/resources/assets/gniloygp5ckraft/models/item/hermetic_hatch.json","w").write('{"parent":"item/generated","textures":{"layer0":"gniloygp5ckraft:item/hermetic_hatch"}}')
 import json; _p="src/main/resources/assets/gniloygp5ckraft/lang/ru_ru.json"; _d=json.load(open(_p,"r",encoding="utf-8")); _d.update({"block.gniloygp5ckraft.hermetic_hatch":"Гермолюк","item.gniloygp5ckraft.hermetic_hatch":"Гермолюк"}); json.dump(_d,open(_p,"w",encoding="utf-8"),ensure_ascii=False,indent=2)
+import os, json
+os.makedirs("src/main/resources/assets/gniloygp5ckraft/sounds/records", exist_ok=True)
+_discs = [
+    ("disc_vesna", "vesna", "Весна", (60, 210, 120, 255)),
+    ("disc_ostanniy_den", "ostanniy_den", "Останній день", (220, 60, 70, 255)),
+    ("disc_syluety", "syluety", "Силуети", (90, 140, 230, 255)),
+    ("disc_v_nebi_zabutys", "v_nebi_zabutys", "В небі забутись", (160, 95, 235, 255)),
+    ("disc_estafeta_strazhdan", "estafeta_strazhdan", "Естафета страждань", (235, 130, 45, 255)),
+    ("disc_pershyi_snih", "pershyi_snih", "Первый снег", (175, 225, 245, 255)),
+]
+_snd = {}
+_lang = json.load(open("src/main/resources/assets/gniloygp5ckraft/lang/ru_ru.json", "r", encoding="utf-8"))
+for did, sname, title, col in _discs:
+    _snd[f"record.{sname}"] = {"sounds": [{"name": f"gniloygp5ckraft:records/{sname}", "stream": True}]}
+    save_png(f"src/main/resources/assets/gniloygp5ckraft/textures/item/{did}.png", [[col if ((x-8)**2+(y-8)**2 in range(3, 8)) else ((28, 30, 35, 255) if ((x-8)**2+(y-8)**2 in range(8, 38)) else (0, 0, 0, 0)) for x in range(16)] for y in range(16)])
+    open(f"src/main/resources/assets/gniloygp5ckraft/models/item/{did}.json", "w").write(f'{{"parent":"item/generated","textures":{{"layer0":"gniloygp5ckraft:item/{did}"}}}}')
+    _lang[f"item.gniloygp5ckraft.{did}"] = "Пластинка"
+    _lang[f"item.gniloygp5ckraft.{did}.desc"] = title
+json.dump(_snd, open("src/main/resources/assets/gniloygp5ckraft/sounds.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+json.dump(_lang, open("src/main/resources/assets/gniloygp5ckraft/lang/ru_ru.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
 
