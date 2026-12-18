@@ -298,5 +298,7 @@ for did, sname, title, col in _discs:
     _lang[f"item.gniloygp5ckraft.{did}.desc"] = title
 json.dump(_snd, open("src/main/resources/assets/gniloygp5ckraft/sounds.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 json.dump(_lang, open("src/main/resources/assets/gniloygp5ckraft/lang/ru_ru.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+os.makedirs("src/main/resources/data/minecraft/tags/items", exist_ok=True)
+json.dump({"replace": False, "values": [f"gniloygp5ckraft:{did}" for did, _, _, _ in _discs]}, open("src/main/resources/data/minecraft/tags/items/music_discs.json", "w", encoding="utf-8"), indent=2)
 
 
