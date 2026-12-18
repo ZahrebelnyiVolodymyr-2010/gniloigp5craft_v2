@@ -230,13 +230,6 @@ public class GasMaskModel extends HumanoidModel<LivingEntity> {
         PartDefinition root = mesh.getRoot();
         PartDefinition head = root.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
 
-for (int i = 0; i < 8; i++) {
-float dz = -4.9F + (i % 4) * 0.72F;
-float dy = -4.2F + (i / 4) * 1.75F;
-head.addOrReplaceChild("kremniy_filter_" + i,
-CubeListBuilder.create().texOffs(48, 36).addBox(-5.65F, dy, dz, 0.5F, 1.4F, 0.6F),
-PartPose.ZERO);
-}
 root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
 root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
 root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.ZERO);
