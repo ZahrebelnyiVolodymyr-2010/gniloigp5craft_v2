@@ -105,6 +105,16 @@ public class HermeticHatchSystem {
         public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
         public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 
+        private static final VoxelShape CLOSED_NORTH = Block.box(0, 0, 0, 16, 16, 3);
+        private static final VoxelShape CLOSED_SOUTH = Block.box(0, 0, 13, 16, 16, 16);
+        private static final VoxelShape CLOSED_WEST = Block.box(0, 0, 0, 3, 16, 16);
+        private static final VoxelShape CLOSED_EAST = Block.box(13, 0, 0, 16, 16, 16);
+
+        private static final VoxelShape OPEN_NORTH = Block.box(13, 0, -13, 16, 16, 3);
+        private static final VoxelShape OPEN_SOUTH = Block.box(0, 0, 13, 3, 16, 29);
+        private static final VoxelShape OPEN_WEST = Block.box(-13, 0, 0, 3, 16, 3);
+        private static final VoxelShape OPEN_EAST = Block.box(13, 0, 13, 29, 16, 16);
+
         public HermeticHatchBlock() {
             super(BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(-1.0F, 3600000.0F)
                     .sound(SoundType.NETHERITE_BLOCK).noOcclusion().dynamicShape()
@@ -147,14 +157,24 @@ public class HermeticHatchSystem {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
+        private VoxelShape getHatchShape(BlockState state) {
+            boolean open = state.getValue(OPEN);
+            return switch (state.getValue(FACING)) {
+                case SOUTH -> open ? OPEN_SOUTH : CLOSED_SOUTH;
+                case WEST -> open ? OPEN_WEST : CLOSED_WEST;
+                case EAST -> open ? OPEN_EAST : CLOSED_EAST;
+                default -> open ? OPEN_NORTH : CLOSED_NORTH;
+            };
+        }
+
         @Override
         public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-            return state.getValue(OPEN) ? Shapes.empty() : Shapes.block();
+            return getHatchShape(state);
         }
 
         @Override
         public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-            return state.getValue(OPEN) ? Block.box(0, 0, 0, 16, 4, 16) : Shapes.block();
+            return getHatchShape(state);
         }
 
         @Override
@@ -175,31 +195,27 @@ public class HermeticHatchSystem {
         }
     }
 
-    public static class HermeticHatchBlockEntity extends BlockEntity {
-        private float leftLever = 0.0F;
-        private float rightLever = 0.0F;
-        private float openProgress = 0.0F;
-        private float prevOpenProgress = 0.0F;
-
-        public HermeticHatchBlockEntity(BlockPos pos, BlockState state) {
-            super(HERMETIC_HATCH_BE.get(), pos, state);
-        }
-
-        public static void tick(Level level, BlockPos pos, BlockState state, HermeticHatchBlockEntity be) {
-            be.prevOpenProgress = be.openProgress;
-            float target = state.getValue(HermeticHatchBlock.OPEN) ? 1.0F : 0.0F;
-            if (be.openProgress < target) {
-                be.openProgress = Math.min(target, be.openProgress + 0.085F);
-            } else if (be.openProgress > target) {
-                be.openProgress = Math.max(target, be.openProgress - 0.10F);
-            }
-        }
-
-        public float getRenderOpen(float partialTicks) {
-            return Mth.lerp(partialTicks, prevOpenProgress, openProgress);
-        }
-
-  public float getLeftLever() { return leftLever; }
+public static class HermeticHatchBlockEntity extends BlockEntity {
+private float leftLever = 0.0F;
+private float rightLever = 0.0F;
+private float openProgress = 0.0F;
+private float prevOpenProgress = 0.0F;
+public HermeticHatchBlockEntity(BlockPos pos, BlockState state) {
+super(HERMETIC_HATCH_BE.get(), pos, state);
+}
+public static void tick(Level level, BlockPos pos, BlockState state, HermeticHatchBlockEntity be) {
+be.prevOpenProgress = be.openProgress;
+float target = state.getValue(HermeticHatchBlock.OPEN) ? 1.0F : 0.0F;
+if (be.openProgress < target) {
+be.openProgress = Math.min(target, be.openProgress + 0.085F);
+} else if (be.openProgress > target) {
+be.openProgress = Math.max(target, be.openProgress - 0.10F);
+}
+}
+public float getRenderOpen(float partialTicks) {
+return Mth.lerp(partialTicks, prevOpenProgress, openProgress);
+}
+public float getLeftLever() { return leftLever; }
 public float getRightLever() { return rightLever; }
 public void setLevers(float left, float right) {
 this.leftLever = Mth.clamp(left, 0.0F, 1.0F);
@@ -262,8 +278,6 @@ BlockState state = level.getBlockState(pkt.pos);
 if (pkt.left >= 0.95F && pkt.right >= 0.95F && state.is(HERMETIC_HATCH_BLOCK.get()) && !state.getValue(HermeticHatchBlock.OPEN)) {
 level.setBlock(pkt.pos, state.setValue(HermeticHatchBlock.OPEN, true), 3);
 level.playSound(null, pkt.pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 1.0F, 0.72F);
-} else {
-level.playSound(null, pkt.pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.8F, 0.85F);
 }
 }
 });
@@ -306,25 +320,21 @@ ctx.get().setPacketHandled(true);
             int cx = this.width / 2;
             int cy = this.height / 2;
 
-            // Внешняя рама и белое полотно люка как на фото
             g.fill(cx - 116, cy - 116, cx + 116, cy + 116, 0xFF9AA0A8);
             g.fill(cx - 106, cy - 106, cx + 106, cy + 106, 0xFFECEFF3);
             g.renderOutline(cx - 116, cy - 116, 232, 232, 0xFF23272D);
             g.renderOutline(cx - 106, cy - 106, 212, 212, 0xFFB0B6BF);
 
-            // Горизонтальная поперечина посередине
             g.fill(cx - 106, cy - 14, cx + 106, cy + 14, 0xFFD6DCE3);
             g.renderOutline(cx - 106, cy - 14, 212, 28, 0xFF9AA0A8);
 
-            // Петли справа
             g.fill(cx + 104, cy - 72, cx + 120, cy - 46, 0xFF7B818A);
             g.fill(cx + 104, cy + 46, cx + 120, cy + 72, 0xFF7B818A);
 
-            // Метки О (Открыто — сверху) и З (Закрыто — снизу)
-            g.drawCenteredString(this.font, "§aО", cx - 64, cy - 78, 0x2E7D32);
-            g.drawCenteredString(this.font, "§cЗ", cx - 64, cy + 70, 0xC62828);
-            g.drawCenteredString(this.font, "§aО", cx + 64, cy - 78, 0x2E7D32);
-            g.drawCenteredString(this.font, "§cЗ", cx + 64, cy + 70, 0xC62828);
+            g.drawCenteredString(this.font, "§aОткрыть", cx - 64, cy - 82, 0x2E7D32);
+            g.drawCenteredString(this.font, "§cЗакрыть", cx - 64, cy + 72, 0xC62828);
+            g.drawCenteredString(this.font, "§aОткрыть", cx + 64, cy - 82, 0x2E7D32);
+            g.drawCenteredString(this.font, "§cЗакрыть", cx + 64, cy + 72, 0xC62828);
 
             drawLever(g, cx - 64, cy, leftLever);
             drawLever(g, cx + 64, cy, rightLever);
@@ -334,17 +344,14 @@ ctx.get().setPacketHandled(true);
         }
 
         private void drawLever(GuiGraphics g, int px, int py, float progress) {
-            // Ось-гайка на поперечине
             g.fill(px - 14, py - 14, px + 14, py + 14, 0xFFB8C0CA);
             g.renderOutline(px - 14, py - 14, 28, 28, 0xFF6B727C);
 
-            // progress = 0 -> ручка вниз (+58), progress = 1 -> ручка вверх (-58)
             float angle = Mth.lerp(progress, 0.0F, 180.0F);
             PoseStack pose = g.pose();
             pose.pushPose();
             pose.translate(px, py, 0);
             pose.mulPose(Axis.ZP.rotationDegrees(angle));
-            // Красная рукоятка
             g.fill(-6, 0, 6, 58, 0xFFB71C1C);
             g.fill(-4, 2, 4, 56, 0xFFE53935);
             g.fill(-7, 46, 7, 60, 0xFF8E0000);
@@ -409,6 +416,11 @@ ctx.get().setPacketHandled(true);
         }
 
         @Override
+        public boolean shouldRenderOffScreen(HermeticHatchBlockEntity be) {
+            return true;
+        }
+
+        @Override
         public void render(HermeticHatchBlockEntity be, float partialTicks, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
             BlockState state = be.getBlockState();
             Direction facing = state.getValue(HermeticHatchBlock.FACING);
@@ -428,36 +440,36 @@ ctx.get().setPacketHandled(true);
 
             VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(WHITE_TEX));
 
-            // Внешняя белая рама 1x1x1 (неподвижная коробка)
-            drawBox(pose, vc, -0.50F, 0.00F, -0.50F, 0.50F, 0.08F, 0.50F, 0.82F, 0.84F, 0.87F, light);
-            drawBox(pose, vc, -0.50F, 0.92F, -0.50F, 0.50F, 1.00F, 0.50F, 0.82F, 0.84F, 0.87F, light);
-            drawBox(pose, vc, -0.50F, 0.08F, -0.50F, -0.42F, 0.92F, 0.50F, 0.82F, 0.84F, 0.87F, light);
-            drawBox(pose, vc, 0.42F, 0.08F, -0.50F, 0.50F, 0.92F, 0.50F, 0.82F, 0.84F, 0.87F, light);
+            // Тонкая внешняя рама у наружного края блока (Z от -0.50 до -0.31)
+            drawBox(pose, vc, -0.50F, 0.00F, -0.50F, 0.50F, 0.07F, -0.31F, 0.82F, 0.84F, 0.87F, light);
+            drawBox(pose, vc, -0.50F, 0.93F, -0.50F, 0.50F, 1.00F, -0.31F, 0.82F, 0.84F, 0.87F, light);
+            drawBox(pose, vc, -0.50F, 0.07F, -0.50F, -0.43F, 0.93F, -0.31F, 0.82F, 0.84F, 0.87F, light);
+            drawBox(pose, vc, 0.43F, 0.07F, -0.50F, 0.50F, 0.93F, -0.31F, 0.82F, 0.84F, 0.87F, light);
 
-            // Петли справа (X = +0.46)
-            drawBox(pose, vc, 0.44F, 0.18F, -0.53F, 0.52F, 0.34F, -0.42F, 0.65F, 0.68F, 0.72F, light);
-            drawBox(pose, vc, 0.44F, 0.66F, -0.53F, 0.52F, 0.82F, -0.42F, 0.65F, 0.68F, 0.72F, light);
+            // Петли справа снаружи (X = +0.46, Z = -0.50)
+            drawBox(pose, vc, 0.44F, 0.18F, -0.54F, 0.52F, 0.34F, -0.44F, 0.65F, 0.68F, 0.72F, light);
+            drawBox(pose, vc, 0.44F, 0.66F, -0.54F, 0.52F, 0.82F, -0.44F, 0.65F, 0.68F, 0.72F, light);
 
             // Защёлка слева (X = -0.52)
-            drawBox(pose, vc, -0.53F, 0.44F, -0.46F, -0.48F, 0.56F, -0.34F, 0.25F, 0.27F, 0.30F, light);
+            drawBox(pose, vc, -0.53F, 0.44F, -0.48F, -0.48F, 0.56F, -0.36F, 0.25F, 0.27F, 0.30F, light);
 
-            // Поворотная белая створка люка вокруг правой петли (+0.45, 0, -0.45)
-            pose.translate(0.45D, 0.0D, -0.45D);
-            pose.mulPose(Axis.YP.rotationDegrees(openAngle));
-            pose.translate(-0.45D, 0.0D, 0.45D);
+            // Поворотная тонкая дверца распахивается НАРУЖУ на 90° вокруг правой петли (+0.46, 0, -0.48)
+            pose.translate(0.46D, 0.0D, -0.48D);
+            pose.mulPose(Axis.YP.rotationDegrees(-openAngle));
+            pose.translate(-0.46D, 0.0D, 0.48D);
 
-            // Белое полотно люка (занимает проём по всей толщине блока)
-            drawBox(pose, vc, -0.43F, 0.07F, -0.46F, 0.43F, 0.93F, 0.46F, 0.93F, 0.95F, 0.97F, light);
+            // Тонкое белое стальное полотно (толщина ~3 пикселя: Z от -0.48 до -0.33)
+            drawBox(pose, vc, -0.43F, 0.07F, -0.48F, 0.43F, 0.93F, -0.33F, 0.93F, 0.95F, 0.97F, light);
 
-            // Горизонтальная поперечина с обеих сторон (Z- и Z+)
-            drawBox(pose, vc, -0.43F, 0.43F, -0.49F, 0.43F, 0.57F, -0.46F, 0.84F, 0.86F, 0.89F, light);
-            drawBox(pose, vc, -0.43F, 0.43F, 0.46F, 0.43F, 0.57F, 0.49F, 0.84F, 0.86F, 0.89F, light);
+            // Горизонтальная поперечина с обеих сторон полотна
+            drawBox(pose, vc, -0.43F, 0.43F, -0.50F, 0.43F, 0.57F, -0.48F, 0.84F, 0.86F, 0.89F, light);
+            drawBox(pose, vc, -0.43F, 0.43F, -0.33F, 0.43F, 0.57F, -0.31F, 0.84F, 0.86F, 0.89F, light);
 
-            // 4 красных рычага (2 с лицевой стороны Z-, 2 с обратной стороны Z+)
-            renderLever3D(pose, vc, -0.26F, 0.50F, -0.50F, -1.0F, leftAngle, light);
-            renderLever3D(pose, vc, 0.26F, 0.50F, -0.50F, -1.0F, rightAngle, light);
-            renderLever3D(pose, vc, -0.26F, 0.50F, 0.50F, 1.0F, leftAngle, light);
-            renderLever3D(pose, vc, 0.26F, 0.50F, 0.50F, 1.0F, rightAngle, light);
+            // 4 красных рычага с обеих сторон тонкой дверцы
+            renderLever3D(pose, vc, -0.26F, 0.50F, -0.505F, -1.0F, leftAngle, light);
+            renderLever3D(pose, vc, 0.26F, 0.50F, -0.505F, -1.0F, rightAngle, light);
+            renderLever3D(pose, vc, -0.26F, 0.50F, -0.305F, 1.0F, leftAngle, light);
+            renderLever3D(pose, vc, 0.26F, 0.50F, -0.305F, 1.0F, rightAngle, light);
 
             pose.popPose();
         }
@@ -465,12 +477,10 @@ ctx.get().setPacketHandled(true);
         private static void renderLever3D(PoseStack pose, VertexConsumer vc, float x, float y, float z, float dirZ, float angleDeg, int light) {
             pose.pushPose();
             pose.translate(x, y, z);
-            // Белая шайба-ось
-            drawBox(pose, vc, -0.055F, -0.055F, -0.025F, 0.055F, 0.055F, 0.025F, 0.78F, 0.80F, 0.84F, light);
-            // Поворот красной ручки (0° = вниз, 180° = вверх)
+            drawBox(pose, vc, -0.055F, -0.055F, -0.02F, 0.055F, 0.055F, 0.02F, 0.78F, 0.80F, 0.84F, light);
             pose.mulPose(Axis.ZP.rotationDegrees(angleDeg));
-            float z1 = dirZ < 0 ? -0.045F : 0.015F;
-            float z2 = dirZ < 0 ? -0.015F : 0.045F;
+            float z1 = dirZ < 0 ? -0.04F : 0.01F;
+            float z2 = dirZ < 0 ? -0.01F : 0.04F;
             drawBox(pose, vc, -0.025F, -0.32F, z1, 0.025F, 0.02F, z2, 0.88F, 0.14F, 0.14F, light);
             pose.popPose();
         }
@@ -478,10 +488,10 @@ ctx.get().setPacketHandled(true);
         private static void drawBox(PoseStack pose, VertexConsumer vc, float x1, float y1, float z1, float x2, float y2, float z2, float r, float g, float b, int light) {
             Matrix4f m = pose.last().pose();
             Matrix3f n = pose.last().normal();
-quad(vc, m, n, x1, y1, z1, x2, y1, z1, x2, y2, z1, x1, y2, z1, 0, 0, -1, r * 0.94F, g * 0.94F, b * 0.94F, light);
-quad(vc, m, n, x2, y1, z2, x1, y1, z2, x1, y2, z2, x2, y2, z2, 0, 0, 1, r, g, b, light);
-quad(vc, m, n, x1, y1, z2, x1, y1, z1, x1, y2, z1, x1, y2, z2, -1, 0, 0, r * 0.88F, g * 0.88F, b * 0.88F, light);
-quad(vc, m, n, x2, y1, z1, x2, y1, z2, x2, y2, z2, x2, y2, z1, 1, 0, 0, r * 0.88F, g * 0.88F, b * 0.88F, light);
+            quad(vc, m, n, x1, y1, z1, x2, y1, z1, x2, y2, z1, x1, y2, z1, 0, 0, -1, r * 0.94F, g * 0.94F, b * 0.94F, light);
+            quad(vc, m, n, x2, y1, z2, x1, y1, z2, x1, y2, z2, x2, y2, z2, 0, 0, 1, r, g, b, light);
+            quad(vc, m, n, x1, y1, z2, x1, y1, z1, x1, y2, z1, x1, y2, z2, -1, 0, 0, r * 0.88F, g * 0.88F, b * 0.88F, light);
+            quad(vc, m, n, x2, y1, z1, x2, y1, z2, x2, y2, z2, x2, y2, z1, 1, 0, 0, r * 0.88F, g * 0.88F, b * 0.88F, light);
 quad(vc, m, n, x1, y2, z1, x2, y2, z1, x2, y2, z2, x1, y2, z2, 0, 1, 0, r * 1.04F, g * 1.04F, b * 1.04F, light);
 quad(vc, m, n, x1, y1, z2, x2, y1, z2, x2, y1, z1, x1, y1, z1, 0, -1, 0, r * 0.80F, g * 0.80F, b * 0.80F, light);
 }
