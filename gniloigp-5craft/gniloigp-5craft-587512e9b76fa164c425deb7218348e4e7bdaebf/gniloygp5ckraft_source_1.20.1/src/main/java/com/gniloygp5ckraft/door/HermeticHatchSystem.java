@@ -270,4 +270,230 @@ level.playSound(null, pkt.pos, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.8F
 ctx.get().setPacketHandled(true);
 }
 }
+        @OnlyIn(Dist.CLIENT)
+    public static class ClientInit {
+        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            event.registerBlockEntityRenderer(HERMETIC_HATCH_BE.get(), HermeticHatchRenderer::new);
+        }
+
+        public static void openHatchScreen(BlockPos pos, float left, float right) {
+            Minecraft.getInstance().setScreen(new HermeticHatchScreen(pos, left, right));
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public static class HermeticHatchScreen extends Screen {
+        private final BlockPos hatchPos;
+        private float leftLever;
+        private float rightLever;
+        private int dragging = 0;
+
+        public HermeticHatchScreen(BlockPos hatchPos, float leftLever, float rightLever) {
+            super(Component.literal("Запорные рычаги гермолюка"));
+            this.hatchPos = hatchPos;
+            this.leftLever = leftLever;
+            this.rightLever = rightLever;
+        }
+
+        @Override
+        public boolean isPauseScreen() {
+            return false;
+        }
+
+        @Override
+        public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+            this.renderBackground(g);
+            int cx = this.width / 2;
+            int cy = this.height / 2;
+
+            // Внешняя рама и белое полотно люка как на фото
+            g.fill(cx - 116, cy - 116, cx + 116, cy + 116, 0xFF9AA0A8);
+            g.fill(cx - 106, cy - 106, cx + 106, cy + 106, 0xFFECEFF3);
+            g.renderOutline(cx - 116, cy - 116, 232, 232, 0xFF23272D);
+            g.renderOutline(cx - 106, cy - 106, 212, 212, 0xFFB0B6BF);
+
+            // Горизонтальная поперечина посередине
+            g.fill(cx - 106, cy - 14, cx + 106, cy + 14, 0xFFD6DCE3);
+            g.renderOutline(cx - 106, cy - 14, 212, 28, 0xFF9AA0A8);
+
+            // Петли справа
+            g.fill(cx + 104, cy - 72, cx + 120, cy - 46, 0xFF7B818A);
+            g.fill(cx + 104, cy + 46, cx + 120, cy + 72, 0xFF7B818A);
+
+            // Метки О (Открыто — сверху) и З (Закрыто — снизу)
+            g.drawCenteredString(this.font, "§aО", cx - 64, cy - 78, 0x2E7D32);
+            g.drawCenteredString(this.font, "§cЗ", cx - 64, cy + 70, 0xC62828);
+            g.drawCenteredString(this.font, "§aО", cx + 64, cy - 78, 0x2E7D32);
+            g.drawCenteredString(this.font, "§cЗ", cx + 64, cy + 70, 0xC62828);
+
+            drawLever(g, cx - 64, cy, leftLever);
+            drawLever(g, cx + 64, cy, rightLever);
+
+            g.drawCenteredString(this.font, "Зажмите ЛКМ и потяните обе красные ручки ВВЕРХ", cx, cy - 132, 0xFFFFFF);
+            super.render(g, mouseX, mouseY, partialTick);
+        }
+
+        private void drawLever(GuiGraphics g, int px, int py, float progress) {
+            // Ось-гайка на поперечине
+            g.fill(px - 14, py - 14, px + 14, py + 14, 0xFFB8C0CA);
+            g.renderOutline(px - 14, py - 14, 28, 28, 0xFF6B727C);
+
+            // progress = 0 -> ручка вниз (+58), progress = 1 -> ручка вверх (-58)
+            float angle = Mth.lerp(progress, 0.0F, 180.0F);
+            PoseStack pose = g.pose();
+            pose.pushPose();
+            pose.translate(px, py, 0);
+            pose.mulPose(Axis.ZP.rotationDegrees(angle));
+            // Красная рукоятка
+            g.fill(-6, 0, 6, 58, 0xFFB71C1C);
+            g.fill(-4, 2, 4, 56, 0xFFE53935);
+            g.fill(-7, 46, 7, 60, 0xFF8E0000);
+            pose.popPose();
+        }
+
+        @Override
+        public boolean mouseClicked(double mouseX, double mouseY, int button) {
+            if (button == 0) {
+                int cx = this.width / 2;
+                int cy = this.height / 2;
+                int ly = (int) Mth.lerp(leftLever, cy + 42, cy - 42);
+                int ry = (int) Mth.lerp(rightLever, cy + 42, cy - 42);
+                if (Math.hypot(mouseX - (cx - 64), mouseY - ly) <= 28.0) {
+                    dragging = 1;
+                    return true;
+                }
+                if (Math.hypot(mouseX - (cx + 64), mouseY - ry) <= 28.0) {
+                    dragging = 2;
+                    return true;
+                }
+            }
+            return super.mouseClicked(mouseX, mouseY, button);
+        }
+
+        @Override
+        public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+            if (button == 0 && dragging != 0) {
+                int cy = this.height / 2;
+                float newVal = Mth.clamp((float) ((cy + 48.0 - mouseY) / 96.0), 0.0F, 1.0F);
+                if (dragging == 1) {
+                    leftLever = newVal;
+                } else if (dragging == 2) {
+                    rightLever = newVal;
+                }
+                CHANNEL.sendToServer(new HatchLeverPacket(hatchPos, leftLever, rightLever));
+                if (leftLever >= 0.95F && rightLever >= 0.95F) {
+                    dragging = 0;
+                    this.onClose();
+                }
+                return true;
+            }
+            return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        }
+
+        @Override
+        public boolean mouseReleased(double mouseX, double mouseY, int button) {
+            if (button == 0 && dragging != 0) {
+                dragging = 0;
+                CHANNEL.sendToServer(new HatchLeverPacket(hatchPos, leftLever, rightLever));
+                return true;
+            }
+            return super.mouseReleased(mouseX, mouseY, button);
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public static class HermeticHatchRenderer implements BlockEntityRenderer<HermeticHatchBlockEntity> {
+        private static final ResourceLocation WHITE_TEX = new ResourceLocation("minecraft", "textures/misc/white.png");
+
+        public HermeticHatchRenderer(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        @Override
+        public void render(HermeticHatchBlockEntity be, float partialTicks, PoseStack pose, MultiBufferSource buffer, int light, int overlay) {
+            BlockState state = be.getBlockState();
+            Direction facing = state.getValue(HermeticHatchBlock.FACING);
+            float openAngle = be.getRenderOpen(partialTicks) * 90.0F;
+            float leftAngle = Mth.lerp(be.getLeftLever(), 0.0F, 180.0F);
+            float rightAngle = Mth.lerp(be.getRightLever(), 0.0F, 180.0F);
+
+            pose.pushPose();
+            pose.translate(0.5D, 0.0D, 0.5D);
+            float rotY = switch (facing) {
+                case SOUTH -> 180.0F;
+                case WEST -> 90.0F;
+                case EAST -> -90.0F;
+                default -> 0.0F;
+            };
+            pose.mulPose(Axis.YP.rotationDegrees(rotY));
+
+            VertexConsumer vc = buffer.getBuffer(RenderType.entityCutoutNoCull(WHITE_TEX));
+
+            // Внешняя белая рама 1x1x1 (неподвижная коробка)
+            drawBox(pose, vc, -0.50F, 0.00F, -0.50F, 0.50F, 0.08F, 0.50F, 0.82F, 0.84F, 0.87F, light);
+            drawBox(pose, vc, -0.50F, 0.92F, -0.50F, 0.50F, 1.00F, 0.50F, 0.82F, 0.84F, 0.87F, light);
+            drawBox(pose, vc, -0.50F, 0.08F, -0.50F, -0.42F, 0.92F, 0.50F, 0.82F, 0.84F, 0.87F, light);
+            drawBox(pose, vc, 0.42F, 0.08F, -0.50F, 0.50F, 0.92F, 0.50F, 0.82F, 0.84F, 0.87F, light);
+
+            // Петли справа (X = +0.46)
+            drawBox(pose, vc, 0.44F, 0.18F, -0.53F, 0.52F, 0.34F, -0.42F, 0.65F, 0.68F, 0.72F, light);
+            drawBox(pose, vc, 0.44F, 0.66F, -0.53F, 0.52F, 0.82F, -0.42F, 0.65F, 0.68F, 0.72F, light);
+
+            // Защёлка слева (X = -0.52)
+            drawBox(pose, vc, -0.53F, 0.44F, -0.46F, -0.48F, 0.56F, -0.34F, 0.25F, 0.27F, 0.30F, light);
+
+            // Поворотная белая створка люка вокруг правой петли (+0.45, 0, -0.45)
+            pose.translate(0.45D, 0.0D, -0.45D);
+            pose.mulPose(Axis.YP.rotationDegrees(openAngle));
+            pose.translate(-0.45D, 0.0D, 0.45D);
+
+            // Белое полотно люка (занимает проём по всей толщине блока)
+            drawBox(pose, vc, -0.43F, 0.07F, -0.46F, 0.43F, 0.93F, 0.46F, 0.93F, 0.95F, 0.97F, light);
+
+            // Горизонтальная поперечина с обеих сторон (Z- и Z+)
+            drawBox(pose, vc, -0.43F, 0.43F, -0.49F, 0.43F, 0.57F, -0.46F, 0.84F, 0.86F, 0.89F, light);
+            drawBox(pose, vc, -0.43F, 0.43F, 0.46F, 0.43F, 0.57F, 0.49F, 0.84F, 0.86F, 0.89F, light);
+
+            // 4 красных рычага (2 с лицевой стороны Z-, 2 с обратной стороны Z+)
+            renderLever3D(pose, vc, -0.26F, 0.50F, -0.50F, -1.0F, leftAngle, light);
+            renderLever3D(pose, vc, 0.26F, 0.50F, -0.50F, -1.0F, rightAngle, light);
+            renderLever3D(pose, vc, -0.26F, 0.50F, 0.50F, 1.0F, leftAngle, light);
+            renderLever3D(pose, vc, 0.26F, 0.50F, 0.50F, 1.0F, rightAngle, light);
+
+            pose.popPose();
+        }
+
+        private static void renderLever3D(PoseStack pose, VertexConsumer vc, float x, float y, float z, float dirZ, float angleDeg, int light) {
+            pose.pushPose();
+            pose.translate(x, y, z);
+            // Белая шайба-ось
+            drawBox(pose, vc, -0.055F, -0.055F, -0.025F, 0.055F, 0.055F, 0.025F, 0.78F, 0.80F, 0.84F, light);
+            // Поворот красной ручки (0° = вниз, 180° = вверх)
+            pose.mulPose(Axis.ZP.rotationDegrees(angleDeg));
+            float z1 = dirZ < 0 ? -0.045F : 0.015F;
+            float z2 = dirZ < 0 ? -0.015F : 0.045F;
+            drawBox(pose, vc, -0.025F, -0.32F, z1, 0.025F, 0.02F, z2, 0.88F, 0.14F, 0.14F, light);
+            pose.popPose();
+        }
+
+        private static void drawBox(PoseStack pose, VertexConsumer vc, float x1, float y1, float z1, float x2, float y2, float z2, float r, float g, float b, int light) {
+            Matrix4f m = pose.last().pose();
+            Matrix3f n = pose.last().normal();
+quad(vc, m, n, x1, y1, z1, x2, y1, z1, x2, y2, z1, x1, y2, z1, 0, 0, -1, r * 0.94F, g * 0.94F, b * 0.94F, light);
+quad(vc, m, n, x2, y1, z2, x1, y1, z2, x1, y2, z2, x2, y2, z2, 0, 0, 1, r, g, b, light);
+quad(vc, m, n, x1, y1, z2, x1, y1, z1, x1, y2, z1, x1, y2, z2, -1, 0, 0, r * 0.88F, g * 0.88F, b * 0.88F, light);
+quad(vc, m, n, x2, y1, z1, x2, y1, z2, x2, y2, z2, x2, y2, z1, 1, 0, 0, r * 0.88F, g * 0.88F, b * 0.88F, light);
+quad(vc, m, n, x1, y2, z1, x2, y2, z1, x2, y2, z2, x1, y2, z2, 0, 1, 0, r * 1.04F, g * 1.04F, b * 1.04F, light);
+quad(vc, m, n, x1, y1, z2, x2, y1, z2, x2, y1, z1, x1, y1, z1, 0, -1, 0, r * 0.80F, g * 0.80F, b * 0.80F, light);
+}
+private static void quad(VertexConsumer vc, Matrix4f m, Matrix3f n,
+float x1, float y1, float z1, float x2, float y2, float z2,
+float x3, float y3, float z3, float x4, float y4, float z4,
+float nx, float ny, float nz, float r, float g, float b, int light) {
+vc.vertex(m, x1, y1, z1).color(r, g, b, 1.0F).uv(0, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+vc.vertex(m, x2, y2, z2).color(r, g, b, 1.0F).uv(1, 1).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+vc.vertex(m, x3, y3, z3).color(r, g, b, 1.0F).uv(1, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+vc.vertex(m, x4, y4, z4).color(r, g, b, 1.0F).uv(0, 0).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n, nx, ny, nz).endVertex();
+}
+}
+}
 
